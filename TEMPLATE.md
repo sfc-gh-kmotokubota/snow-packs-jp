@@ -1,13 +1,13 @@
-# Snow Pack template
+# Snow Pack テンプレート
 
-This is the shape of a Snow Pack repository: which files it has, what goes in each, and where each topic lives. The rules every pack must meet are in [CONTRIBUTING.md](CONTRIBUTING.md); this page doesn't repeat them.
+Snow Pack リポジトリの全体像です。どのファイルがあり、それぞれに何を書き、各トピックをどこに置くかを示します。すべてのパックが満たすべきルールは [CONTRIBUTING.md](CONTRIBUTING.md) にあり、このページでは繰り返しません。
 
-Two published packs follow this template and are the worked examples:
+公開済みの 2 つのパックがこのテンプレートに沿っており、実例として参照できます：
 
-- [Workforce Intelligence](https://github.com/sfc-gh-ooral/sfguide-workforce-intelligence) ([build guide](https://github.com/sfc-gh-ooral/sfguide-workforce-intelligence/blob/main/BUILD-GUIDE.md))
-- [Auto Finance Portfolio Analytics](https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics) ([build guide](https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics/blob/main/BUILD-GUIDE.md))
+- [Workforce Intelligence](https://github.com/sfc-gh-ooral/sfguide-workforce-intelligence)（[ビルドガイド](https://github.com/sfc-gh-ooral/sfguide-workforce-intelligence/blob/main/BUILD-GUIDE.md)）
+- [Auto Finance Portfolio Analytics](https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics)（[ビルドガイド](https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics/blob/main/BUILD-GUIDE.md)）
 
-## Repository layout
+## リポジトリ構成
 
 ```text
 README.md            Run it: quick start, deploy, objects, cost, limitations, owner
@@ -24,66 +24,85 @@ docs/images/         Screenshots for the landing page
 docs/DESIGN.md       Palette, type, layout, and motion choices
 ```
 
-Any stack works. The worked examples use Next.js with a split data layer (`lib/<topic>-data.ts` interface, a sample source, and a Snowflake source); a Streamlit pack would keep the same files outside `app/`.
+各ファイルの役割：
 
-`BUILD-GUIDE.md` sits in the repository root, not in `docs/`. GitHub Pages serves `docs/`, and Markdown there isn't rendered.
+| ファイル | 内容 |
+|---|---|
+| `README.md` | 実行する：クイックスタート、デプロイ、オブジェクト、コスト、制限事項、オーナー |
+| `BUILD-GUIDE.md` | 理解して応用する：アーキテクチャ、KPI、CoCo での構築、自社データへのマッピング |
+| `LICENSE` | Apache 2.0 |
+| `app/` `components/` `lib/` | アプリ本体。Sample と Live のデータソースを 1 つのインターフェースの背後に持つ |
+| `sql/setup.sql` | Snowflake のオブジェクトと合成データ。上から下まで実行 |
+| `sql/cleanup.sql` | セットアップで作成したものをすべて削除 |
+| `data/README.md` | 合成データの生成方法と、仕込んだストーリー |
+| `scripts/` | データ生成、ホスト版サンプルのビルド、スクリーンショット撮影 |
+| `docs/index.html` | GitHub Pages のランディングページ |
+| `docs/try/` | ホストしたサンプル（Sample モード）。公開する場合 |
+| `docs/images/` | ランディングページ用のスクリーンショット |
+| `docs/DESIGN.md` | 配色、書体、レイアウト、モーションの方針 |
 
-## One home for each topic
+技術スタックは自由です。実例では Next.js を使い、データ層を分割しています（`lib/<topic>-data.ts` のインターフェース、サンプルのソース、Snowflake のソース）。Streamlit のパックでも、`app/` 以外は同じファイル構成を保ちます。
 
-Write each topic in full in one place. Everywhere else, give at most one sentence and a link.
+`BUILD-GUIDE.md` は `docs/` ではなくリポジトリのルートに置きます。GitHub Pages は `docs/` を配信し、そこにある Markdown はレンダリングされないためです。
 
-| Topic | Home | Elsewhere |
+<a id="one-home-for-each-topic"></a>
+
+## 各トピックの置き場所は 1 か所
+
+各トピックは 1 か所にだけ詳しく書きます。それ以外の場所では、多くても 1 文とリンクにとどめます。
+
+| トピック | 置き場所 | それ以外の場所 |
 |---|---|---|
-| Pitch, scenario, screenshots | `docs/index.html` | README: a one-line summary and the link |
-| Prerequisites, quick start, live deploy steps | README | BUILD-GUIDE links to them; never copy commands |
-| Objects created, cost and time, known limitations | README | BUILD-GUIDE links to them |
-| Customize with Cortex Code (2–3 prompts) | README | BUILD-GUIDE has the full walkthrough |
-| Architecture, data flow, how governance is enforced, method notes | BUILD-GUIDE | README "How it works": 3–5 bullets and a link |
-| KPI definitions and formulas | BUILD-GUIDE | The app and landing page show values, not definitions |
-| Build with CoCo, map your data, validation | BUILD-GUIDE | — |
-| Data files, generator, seed, planted stories | `data/README.md` | BUILD-GUIDE's KPI table names the story; README links |
-| Design choices | `docs/DESIGN.md` | — |
-| Rules (Must and Should), catalog schema | [CONTRIBUTING.md](CONTRIBUTING.md) | — |
+| ピッチ、シナリオ、スクリーンショット | `docs/index.html` | README：1 行の概要とリンク |
+| 前提条件、クイックスタート、ライブデプロイ手順 | README | BUILD-GUIDE からリンク。コマンドは決してコピーしない |
+| 作成されるオブジェクト、コストと所要時間、既知の制限事項 | README | BUILD-GUIDE からリンク |
+| Customize with Cortex Code（2〜3 個のプロンプト） | README | BUILD-GUIDE に完全なウォークスルー |
+| アーキテクチャ、データフロー、ガバナンスの実現方法、手法の補足 | BUILD-GUIDE | README の「How it works」：3〜5 個の箇条書きとリンク |
+| KPI の定義と計算式 | BUILD-GUIDE | アプリとランディングページは値を示し、定義は載せない |
+| CoCo での構築、自社データへのマッピング、検証 | BUILD-GUIDE | — |
+| データファイル、生成スクリプト、シード、仕込んだストーリー | `data/README.md` | BUILD-GUIDE の KPI 表でストーリー名を示す。README からリンク |
+| デザインの方針 | `docs/DESIGN.md` | — |
+| ルール（Must と Should）、カタログのスキーマ | [CONTRIBUTING.md](CONTRIBUTING.md) | — |
 
-## README outline
+## README の構成
 
-1. Title, one-line outcome, links to the landing page and hosted example, one screenshot, disclaimer.
-2. **What's inside**: screens and the Snowflake capability behind each, in a short table.
-3. **Prerequisites**, **Quick start** (Sample mode), and **Live mode** steps.
-4. **Objects created** and **Expected cost and time**.
-5. **Known limitations**.
-6. **Customize with Cortex Code**: 2–3 prompts, then "For the full walkthrough, see [BUILD-GUIDE.md](BUILD-GUIDE.md)."
-7. **How it works**: 3–5 bullets and a link to BUILD-GUIDE.
-8. **License and disclaimer**, then the owner and review lines:
+1. タイトル、1 行の成果、ランディングページとホストしたサンプルへのリンク、スクリーンショット 1 枚、免責事項。
+2. **What's inside**：各画面と、それを支える Snowflake の機能を短い表で。
+3. **Prerequisites**（前提条件）、**Quick start**（Sample モード）、**Live mode** の手順。
+4. **Objects created**（作成されるオブジェクト）と **Expected cost and time**（想定コストと所要時間）。
+5. **Known limitations**（既知の制限事項）。
+6. **Customize with Cortex Code**：2〜3 個のプロンプトのあとに「完全なウォークスルーは [BUILD-GUIDE.md](BUILD-GUIDE.md) を参照してください。」
+7. **How it works**：3〜5 個の箇条書きと BUILD-GUIDE へのリンク。
+8. **License and disclaimer**（ライセンスと免責事項）、その後にオーナーとレビューの行：
 
 ```text
 Owner: Your Name · Last reviewed: Month YYYY · Reviewed by: Reviewer Name
 ```
 
-`Reviewed by` names a person, other than the owner, who checked the pack's domain logic and wording. Leave it off until someone has.
+`Reviewed by` には、オーナー以外でパックのドメインロジックと表現を確認した人の名前を書きます。誰かが確認するまでは省略してください。
 
-## BUILD-GUIDE outline
+## BUILD-GUIDE の構成
 
-The build guide is for anyone deploying the pack and adapting it with Cortex Code (CoCo): what the pack is made of, how its numbers are defined, and how to make it your own. Keep it about the build, in plain language.
+ビルドガイドは、パックをデプロイし、Cortex Code（CoCo）で応用するすべての人のためのものです。パックが何で構成されているか、数値がどう定義されているか、どうすれば自分たちのものにできるかを説明します。構築に関する内容に絞り、平易な言葉で書いてください。
 
-1. **Outcome and users.** The business problem, who uses the app day to day, and the decision each one makes. A short table works.
-2. **Architecture.** A Mermaid diagram (GitHub renders it, so no image to keep current) from source data through Snowflake objects to the app, then a table of Snowflake capabilities and where each is used. Explain how governance is enforced and any method that needs it (for example, how a gap is adjusted). Name objects; the full list stays in the README.
-3. **KPIs.** One table: KPI, definition, formula, source object, screen, and what the synthetic data shows. Use the exact formula the code or semantic view uses, and check every value against the data. Name the planted story; its details stay in `data/README.md`.
-4. **Build it with CoCo.** Phases from first look to production-shaped, each with a CoCo prompt and a "done when" check. Typical phases: understand the pack, deploy as-is, map your data, adapt the KPIs and screens, tighten governance, validate.
-5. **Map your data.** A worksheet table: pack table or column, what it means, your source, notes. List only the columns the KPIs and policies depend on.
-6. **Validate.** How to reconcile the KPIs with numbers you already trust, and which guardrails to test before anyone relies on it.
+1. **成果と利用者。** ビジネス課題、日常的にアプリを使う人、それぞれが行う意思決定。短い表が分かりやすいです。
+2. **アーキテクチャ。** ソースデータから Snowflake のオブジェクトを経てアプリに至る Mermaid 図（GitHub がレンダリングするので、画像を更新し続ける必要がない）と、Snowflake の機能とその使用箇所の表。ガバナンスをどのように実現しているか、またそれが必要な手法（例：ギャップをどう補正するか）を説明します。オブジェクト名は挙げますが、完全な一覧は README に置きます。
+3. **KPI。** 1 つの表に、KPI、定義、計算式、ソースオブジェクト、画面、合成データで何が見えるかをまとめます。コードまたは semantic view が使う計算式をそのまま記載し、すべての値をデータと照合してください。仕込んだストーリーの名前を示し、詳細は `data/README.md` に置きます。
+4. **Build it with CoCo。** 最初の確認から本番に近い形までを段階に分け、それぞれに CoCo のプロンプトと「完了の条件」を付けます。典型的な段階：パックを理解する、そのままデプロイする、自社データをマッピングする、KPI と画面を調整する、ガバナンスを強化する、検証する。
+5. **自社データのマッピング。** ワークシート形式の表：パックのテーブルまたはカラム、その意味、自社のソース、備考。KPI とポリシーが依存するカラムだけを列挙します。
+6. **検証。** すでに信頼している数値と KPI をどう突き合わせるか、また誰かが頼りにする前にどのガードレールをテストすべきか。
 
-Aim for a guide someone reads in 10 minutes. If one section grows past a screen or two, tighten it before splitting it into another file.
+10 分で読めるガイドを目指してください。1 つのセクションが 1〜2 画面を超えるようなら、別ファイルに分ける前にまず内容を絞り込みます。
 
-### Example KPI rows
+### KPI 行の例
 
-From [Auto Finance Portfolio Analytics](https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics/blob/main/BUILD-GUIDE.md):
+[Auto Finance Portfolio Analytics](https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics/blob/main/BUILD-GUIDE.md) より：
 
-| KPI | Definition | Formula | Source | Screen | On the synthetic data |
+| KPI | 定義 | 計算式 | ソース | 画面 | 合成データでの結果 |
 |---|---|---|---|---|---|
-| 30+ DPD rate | Share of open contracts 30 or more days past due at month-end | `SUM(dpd30_flag) / SUM(open_flag)` | `AUTO_FINANCE_SV` (`payments`) | Overview, Credit risk | 580–619 band: 4.0% to 10.1% in 12 months (story 1) |
-| Look-to-book rate | Funded contracts divided by approved applications | `SUM(funded_flag) / SUM(approved_flag)` | `AUTO_FINANCE_SV` (`applications`) | Overview | About 41% on weekends, 63% on weekdays (story 5) |
+| 30+ DPD 率 | 月末時点で 30 日以上延滞している有効契約の割合 | `SUM(dpd30_flag) / SUM(open_flag)` | `AUTO_FINANCE_SV` (`payments`) | Overview, Credit risk | 580〜619 のスコア帯：12 か月で 4.0% から 10.1% へ（ストーリー 1） |
+| ルック・トゥ・ブック率 | 承認済み申込に対する実行済み契約の割合 | `SUM(funded_flag) / SUM(approved_flag)` | `AUTO_FINANCE_SV` (`applications`) | Overview | 週末は約 41%、平日は 63%（ストーリー 5） |
 
-## Before you open a pull request
+## プルリクエストを作成する前に
 
-Run the checklist in [CONTRIBUTING.md](CONTRIBUTING.md#10-before-you-submit), and check that no topic above is written in full in two files.
+[CONTRIBUTING.md](CONTRIBUTING.md#10-before-you-submit) のチェックリストを実行し、上記のどのトピックも 2 つのファイルで詳しく書かれていないことを確認してください。

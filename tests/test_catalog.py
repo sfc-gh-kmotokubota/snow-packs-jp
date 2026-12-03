@@ -29,6 +29,29 @@ PLACEHOLDER = {
 }
 
 
+# Mirror app.js: display labels for the English industry/function keys.
+LABELS = {
+    "Banking": "銀行", "Insurance": "保険", "Capital Markets": "証券・市場", "Wealth Management": "ウェルスマネジメント",
+    "Asset Management": "資産運用", "Payments": "決済・カード", "Financial Services": "金融横断",
+    "Compliance": "コンプライアンス", "Risk": "リスク管理", "Operations": "業務・オペレーション", "Sales": "営業・マーケティング",
+    "Finance": "財務・経理", "Investments": "投資", "Underwriting": "引受審査", "Human Resources": "人事",
+    "Claims": "保険金支払", "Advisory": "アドバイザリー",
+}
+OUTCOME_TITLES = {
+    "catch-financial-crime": ["金融犯罪を見抜く", "Catch financial crime"], "prove-compliance": ["コンプライアンスを証明する", "Prove compliance"],
+    "manage-risk": ["リスクを管理する", "Manage risk"], "serve-clients": ["顧客サービスを高める", "Serve clients better"],
+}
+
+
+def searchable(pack, query):
+    """Mirror app.js search: every whitespace-separated term must appear in the pack's text, Japanese or English."""
+    fields = [pack["title"], pack.get("titleEn", ""), pack["summary"], pack.get("summaryEn", ""), pack.get("jpNote", ""),
+              pack["industry"], LABELS.get(pack["industry"], pack["industry"]), pack["function"], LABELS.get(pack["function"], pack["function"]),
+              *OUTCOME_TITLES.get(pack.get("outcome"), []), *pack["features"], *pack.get("tags", [])]
+    content = " ".join(fields).lower()
+    return all(term in content for term in query.lower().split())
+
+
 def in_industry(pack, value):
     """Mirror app.js: Financial Services packs also appear under every specific industry."""
     return not value or pack["industry"] == value or pack["industry"] == "Financial Services"
@@ -83,7 +106,7 @@ class CatalogTests(unittest.TestCase):
 
     def open(self):
         self.page.goto(self.url)
-        self.page.wait_for_function("document.querySelector('#results-status').textContent.includes('in the collection')")
+        self.page.wait_for_function("document.querySelector('#results-status').textContent.includes('表示中')")
 
     def count(self, expected):
         self.assertEqual(self.page.locator("[data-pack-id]").count(), expected)
@@ -96,39 +119,42 @@ class CatalogTests(unittest.TestCase):
             card = self.page.locator(f'[data-pack-id="{pack["id"]}"]')
             if pack.get("workInProgress"):
                 self.assertEqual(card.locator("a, button, .feature-tags, time").count(), 0)
-                self.assertTrue(card.get_by_text("Work in progress", exact=True).is_visible())
+                self.assertTrue(card.get_by_text("準備中", exact=True).is_visible())
                 continue
             self.assertEqual(card.locator(".card-actions .primary").get_attribute("href"), pack["pagesUrl"])
             self.assertEqual(card.locator(".repo-link").get_attribute("href"), pack["repoUrl"])
-            self.assertEqual(card.get_by_role("link", name="Try", exact=False).count(), int(bool(pack["demoUrl"])))
+            self.assertEqual(card.get_by_role("link", name="を試す", exact=False).count(), int(bool(pack["demoUrl"])))
         self.assertEqual(self.page.locator('[data-pack-id="snow-owl"], a[href*="snow-owl"], a[href*="effective-adventure"]').count(), 0)
         self.assertTrue(all(url.startswith(self.url) for url in self.requests), self.requests)
 
     def test_search_title_summary_feature_case_and_whitespace(self):
         self.open()
-        for term, expected in [("loss triangle", 1), ("escalations", 1), ("  CORTEX   ANALYST  ", 29), ("Cortex", 42), ("MATCH_RECOGNIZE", 2), ("time travel", 3), ("structuring", 1), ("aggregation policies", 3), ("", len(self.catalog)), ("due diligence", 1)]:
+        for term, at_least in [("loss triangle", 1), ("escalations", 1), ("  CORTEX   ANALYST  ", 29), ("Cortex", 42), ("MATCH_RECOGNIZE", 2), ("time travel", 3), ("structuring", 1), ("aggregation policies", 3), ("", len(self.catalog)), ("due diligence", 1), ("マネロン", 1), ("不正", 2)]:
             self.page.get_by_role("searchbox").fill(term)
+            expected = sum(searchable(pack, term) for pack in self.catalog)
+            self.assertGreaterEqual(expected, at_least, term)  # English terms keep matching via titleEn/summaryEn
             self.count(expected)
 
     def test_each_filter_and_combined_filters(self):
         self.open()
-        for field, label in [("industry", "Industry"), ("function", "Function")]:
+        for field, label in [("industry", "業種"), ("function", "業務領域")]:
             select = self.page.get_by_label(label, exact=True)
             values = select.locator("option").evaluate_all("nodes => nodes.map(n => n.value)")
-            self.assertEqual(values, [""] + sorted({pack[field] for pack in self.catalog}))
+            order = list(LABELS)
+            self.assertEqual(values, [""] + sorted({pack[field] for pack in self.catalog}, key=lambda v: (order.index(v) if v in order else len(order), v)))
             for value in values:
                 select.select_option(value)
                 expected = len([pack for pack in self.catalog if matches(pack, field, value)])
                 self.count(expected)
                 if value:
-                    self.assertIn(f"{value} ({expected})", select.locator("option:checked").inner_text())
+                    self.assertIn(f"{LABELS.get(value, value)} ({expected})", select.locator("option:checked").inner_text())
             select.select_option("")
-        self.page.get_by_label("Industry", exact=True).select_option("Insurance")
-        self.page.get_by_label("Function", exact=True).select_option("Investments")
+        self.page.get_by_label("業種", exact=True).select_option("Insurance")
+        self.page.get_by_label("業務領域", exact=True).select_option("Investments")
         self.count(0)
         self.assertTrue(self.page.locator("#empty-state").is_visible())
         self.assertEqual(self.page.locator(".pack-card").count(), 0)
-        self.page.get_by_role("button", name="Show all packs").click()
+        self.page.get_by_role("button", name="すべてのパックを表示").click()
         self.count(len(self.catalog))
         self.assertTrue(self.page.get_by_role("searchbox").evaluate("node => node === document.activeElement"))
 
@@ -137,7 +163,7 @@ class CatalogTests(unittest.TestCase):
         self.page.get_by_role("searchbox").fill("no-such-pack-987")
         self.count(0)
         self.assertTrue(self.page.locator("#empty-state").is_visible())
-        self.page.get_by_role("button", name="Reset filters").click()
+        self.page.get_by_role("button", name="フィルターをリセット").click()
         self.count(len(self.catalog))
         self.assertFalse(self.page.locator("#empty-state").is_visible())
 
@@ -158,13 +184,13 @@ class CatalogTests(unittest.TestCase):
     def test_keyboard_and_accessibility_structure(self):
         self.open()
         self.page.keyboard.press("Tab")
-        self.assertEqual(self.page.locator(":focus").inner_text(), "Skip to main content")
+        self.assertEqual(self.page.locator(":focus").inner_text(), "メインコンテンツへスキップ")
         self.page.keyboard.press("Enter")
         self.assertTrue(self.page.url.endswith("#main"))
         self.assertEqual(self.page.locator("h1").count(), 1)
         self.assertEqual(self.page.locator("main").count(), 1)
         self.assertEqual(self.page.get_by_role("searchbox").get_attribute("id"), "search")
-        select = self.page.get_by_label("Industry", exact=True)
+        select = self.page.get_by_label("業種", exact=True)
         select.focus()
         select.select_option("Insurance")
         self.count(sum(in_industry(pack, "Insurance") for pack in self.catalog))
@@ -177,7 +203,7 @@ class CatalogTests(unittest.TestCase):
         self.page.locator("#load-error").wait_for(state="visible")
         self.assertTrue(self.page.get_by_role("searchbox").is_disabled())
         self.page.unroute("**/packs.json")
-        self.page.get_by_role("button", name="Try again", exact=True).click()
+        self.page.get_by_role("button", name="再試行", exact=True).click()
         self.page.wait_for_function("expected => document.querySelectorAll('[data-pack-id]').length === expected", arg=len(self.catalog))
         self.assertFalse(self.page.locator("#load-error").is_visible())
 
@@ -203,9 +229,9 @@ class CatalogTests(unittest.TestCase):
         self.open()
         self.count(len(self.catalog) + 1)
         self.assertEqual(self.page.locator("#pack-grid img:not(.preview-frame img)").count(), 0)
-        self.page.get_by_label("Industry", exact=True).select_option("Retail")
+        self.page.get_by_label("業種", exact=True).select_option("Retail")
         self.count(1 + sum(pack["industry"] == "Financial Services" for pack in self.catalog))  # plus cross-industry packs
-        self.assertEqual(self.page.get_by_role("link", name="Try <img src=x onerror=alert(1)> (opens in a new tab)", exact=True).get_attribute("href"), new_pack["demoUrl"])
+        self.assertEqual(self.page.get_by_role("link", name="<img src=x onerror=alert(1)>を試す（新しいタブで開きます）", exact=True).get_attribute("href"), new_pack["demoUrl"])
         self.page.get_by_role("searchbox").fill("testkeyword")
         self.count(1)
 
@@ -216,7 +242,7 @@ class CatalogTests(unittest.TestCase):
             page.goto(self.url)
             fallback = page.locator("noscript .message-box")
             self.assertTrue(fallback.is_visible())
-            self.assertIn("Enable JavaScript to explore the pack collection", fallback.inner_text())
+            self.assertIn("パックの閲覧・検索・業種での絞り込みには JavaScript を有効にしてください", fallback.inner_text())
             self.assertEqual(page.locator('a[href*="github.com/sfc-gh-ooral/snow-packs"]').count(), 0)
         finally:
             context.close()
@@ -228,7 +254,7 @@ class CatalogTests(unittest.TestCase):
         copy = self.page.locator("body").inner_text().lower()
         for phrase in ["solution engineers", "customers ask", "landing page", "contribute a pack", "propose a pack", "field-built", "maturity", "demo", "poc-ready", "pilot-ready"]:
             self.assertNotIn(phrase, copy)
-        for heading in ["See what could change.", "Try it with sample data.", "Make it work for you."]:
+        for heading in ["何が変わるかを見る。", "サンプルデータで試す。", "自社向けに仕上げる。"]:
             self.assertTrue(self.page.get_by_role("heading", name=heading, exact=True).is_visible())
         self.assertEqual(self.page.get_by_role("navigation").count(), 0)
         self.assertEqual(self.page.locator(".repo-link").count(), sum(not pack.get("workInProgress") for pack in self.catalog))
@@ -236,7 +262,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_only_industry_and_function_dimensions(self):
         self.open()
-        self.assertEqual(self.page.locator("#filters label").all_text_contents(), ["Industry", "Function"])
+        self.assertEqual(self.page.locator("#filters label").all_text_contents(), ["業種", "業務領域"])
         self.assertEqual(self.page.locator(".maturity, [data-filter='maturity']").count(), 0)
         for pack in self.catalog:
             self.assertNotIn("maturity", pack)
@@ -252,7 +278,7 @@ class CatalogTests(unittest.TestCase):
         self.open()
         self.assertEqual(self.page.locator(".pack-card").count(), 47)
         self.assertEqual(self.page.locator(".wip-label").count(), 1)
-        self.assertIn("1 work in progress", self.page.locator("#results-status").inner_text())
+        self.assertIn("準備中 1", self.page.locator("#results-status").inner_text())
         self.page.get_by_role("searchbox").fill("example planned pack")
         self.count(1)
         self.assertTrue(self.page.get_by_role("heading", name="Example Planned Pack").is_visible())
@@ -268,7 +294,7 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("reviewed", self.page.locator("#pack-grid").inner_text().lower())
         self.assertNotIn("latest pack review", self.page.locator("body").inner_text().lower())
         for toggle in self.page.locator(".preview-toggle").all():
-            self.assertEqual(" ".join(toggle.inner_text().split()), "▶ Preview")
+            self.assertEqual(" ".join(toggle.inner_text().split()), "▶ プレビュー")
             self.assertTrue(toggle.evaluate("node => node.closest('.card-top') !== null"))
         for scheme in ["light", "dark"]:
             self.page.emulate_media(color_scheme=scheme)
@@ -280,7 +306,7 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(planned.locator(".wip-label").evaluate("node => getComputedStyle(node).textTransform"), "uppercase")
             self.assertGreater(planned.locator(".wip-label").bounding_box()["width"], planned.bounding_box()["width"] * .7)
             self.assertEqual(planned.locator("a, button").count(), 0)
-        self.page.get_by_label("Industry", exact=True).select_option("Insurance")
+        self.page.get_by_label("業種", exact=True).select_option("Insurance")
         insurance = [pack for pack in self.catalog if in_industry(pack, "Insurance") and not pack.get("workInProgress")]
         first_insurance = min(insurance, key=lambda pack: pack.get("featured", 10**6))["id"]  # a featured match leads
         self.assertEqual(self.page.locator(".pack-card").first.get_attribute("data-pack-id"), first_insurance)
@@ -292,7 +318,7 @@ class CatalogTests(unittest.TestCase):
             if pack.get("workInProgress") or pack["demoUrl"]:
                 continue
             note = self.page.locator(f'[data-pack-id="{pack["id"]}"] .example-note').inner_text()
-            expected = "in your Snowflake account" if pack.get("setup") == "snowflake" else "locally"
+            expected = "Snowflake アカウントで試せます" if pack.get("setup") == "snowflake" else "ローカルで試せます"
             self.assertIn(expected, note)
 
     def test_preview_carousel(self):
@@ -334,7 +360,7 @@ class CatalogTests(unittest.TestCase):
         try:
             page = context.new_page()
             page.goto(self.url)
-            page.wait_for_function("document.querySelector('#results-status').textContent.includes('in the collection')")
+            page.wait_for_function("document.querySelector('#results-status').textContent.includes('表示中')")
             card = page.locator(f'[data-pack-id="{next(p for p in self.catalog if p.get("images") and not p.get("demoUrl"))["id"]}"]')
             card.locator(".preview-toggle").tap()
             card.locator(".preview-panel").wait_for(state="visible")
@@ -364,10 +390,10 @@ class CatalogTests(unittest.TestCase):
 
     def test_hero_wall_can_be_paused(self):
         self.open()
-        art, pause = self.page.locator(".hero-art"), self.page.get_by_role("button", name="Pause animation")
+        art, pause = self.page.locator(".hero-art"), self.page.get_by_role("button", name="アニメーションを停止")
         self.page.wait_for_function("document.querySelector('.hero-art').classList.contains('show-wall')", timeout=5000)
         pause.click()
-        play = self.page.get_by_role("button", name="Play animation")
+        play = self.page.get_by_role("button", name="アニメーションを再生")
         self.assertEqual(play.get_attribute("aria-pressed"), "true")
         self.assertEqual(self.page.locator(".wall-track-1").evaluate("node => getComputedStyle(node).animationPlayState"), "paused")
         self.page.wait_for_timeout(15000)  # longer than one wall round: the crossfade stopped too
@@ -381,7 +407,7 @@ class CatalogTests(unittest.TestCase):
         cross = {pack["id"] for pack in self.catalog if pack["industry"] == "Financial Services"}
         self.assertTrue(cross)
         for industry in ["Banking", "Insurance", "Payments"]:
-            self.page.get_by_label("Industry", exact=True).select_option(industry)
+            self.page.get_by_label("業種", exact=True).select_option(industry)
             shown = set(self.page.locator("[data-pack-id]").evaluate_all("nodes => nodes.map(n => n.dataset.packId)"))
             self.assertTrue(cross <= shown, industry)
             self.assertEqual(len(shown), sum(in_industry(pack, industry) for pack in self.catalog))
@@ -389,19 +415,19 @@ class CatalogTests(unittest.TestCase):
     def test_wip_wording_only_when_catalog_has_wip(self):
         self.page.route("**/packs.json", lambda route: route.fulfill(json=self.published))
         self.open()
-        self.assertNotIn("work in progress", self.page.locator("#results-status").inner_text())
+        self.assertNotIn("準備中", self.page.locator("#results-status").inner_text())
         self.assertTrue(self.page.locator("#wip-note").is_hidden())
         self.page.unroute("**/packs.json")
         self.open()
-        self.assertIn("1 work in progress", self.page.locator("#results-status").inner_text())
+        self.assertIn("準備中 1", self.page.locator("#results-status").inner_text())
         self.assertTrue(self.page.locator("#wip-note").is_visible())
 
     def test_footer_disclaimers_and_site_date(self):
         self.open()
         footer = self.page.locator(".site-footer").inner_text()
-        for text in ["synthetic or publicly available data", "Nothing here is legal, regulatory, compliance, or financial advice",
-                     "AI-generated output can be inaccurate", "credits and storage", "trademarks of Snowflake Inc.",
-                     "Each pack has its own license"]:
+        for text in ["合成データまたは公開データ", "法務・規制・コンプライアンス・財務上の助言ではありません",
+                     "AI が生成した出力は不正確な場合がある", "クレジットとストレージ", "Snowflake Inc. の商標",
+                     "各パックには個別のライセンス", "日本の法令・ガイドラインへの適合を保証するものではありません"]:
             self.assertIn(text, footer)
         newest = max(pack["updated"] for pack in self.published)
         self.assertGreaterEqual(self.page.locator(".site-footer time").get_attribute("datetime")[:7], newest)
@@ -422,15 +448,15 @@ class CatalogTests(unittest.TestCase):
         for pack in [p for p in self.catalog if not p.get("workInProgress")]:
             card = self.page.locator(f'[data-pack-id="{pack["id"]}"]')
             if pack.get("demoUrl"):
-                try_it = card.locator(".card-top").get_by_role("link", name=f'Try {pack["title"]} (opens in a new tab)')
+                try_it = card.locator(".card-top").get_by_role("link", name=f'{pack["title"]}を試す（新しいタブで開きます）')
                 self.assertEqual(try_it.get_attribute("href"), pack["demoUrl"])
-                self.assertEqual(try_it.inner_text().strip(), "▶ Try it!")
+                self.assertEqual(try_it.inner_text().strip(), "▶ 試す")
                 self.assertEqual(card.locator(".preview-toggle").count(), 0)
             else:
                 self.assertEqual(card.locator(".preview-toggle").count(), 1 if pack.get("images") else 0)
             for a in card.locator("a").all():  # every link leaves the site in a new tab
                 self.assertEqual((a.get_attribute("target"), a.get_attribute("rel")), ("_blank", "noopener noreferrer"))
-                self.assertTrue(a.get_attribute("aria-label").endswith("(opens in a new tab)"))
+                self.assertTrue(a.get_attribute("aria-label").endswith("（新しいタブで開きます）"))
         self.assertEqual(self.page.locator("header nav").count(), 0)
         self.assertEqual(self.page.locator(".hero-footnote").count(), 0)
 
@@ -448,7 +474,7 @@ class CatalogTests(unittest.TestCase):
         planned = [i for i in order if by_id[i].get("workInProgress")]
         self.assertEqual(order[-len(planned):], planned)
         # Filters keep the same rules: featured matches still lead.
-        self.page.get_by_label("Industry", exact=True).select_option("Banking")
+        self.page.get_by_label("業種", exact=True).select_option("Banking")
         filtered = self.page.locator("#pack-grid [data-pack-id]").evaluate_all("nodes => nodes.map(n => n.dataset.packId)")
         banking_featured = [i for i in featured if in_industry(by_id[i], "Banking")]
         self.assertEqual(filtered[:len(banking_featured)], banking_featured)
@@ -487,14 +513,16 @@ class CatalogTests(unittest.TestCase):
         crime.click()
         self.assertEqual(crime.get_attribute("aria-pressed"), "true")
         self.count(len(expected))
-        self.page.get_by_label("Industry", exact=True).select_option("Capital Markets")
+        self.page.get_by_label("業種", exact=True).select_option("Capital Markets")
         self.count(sum(in_industry(pack, "Capital Markets") for pack in expected))
         crime.click()  # clicking the active tile clears it
         self.assertEqual(crime.get_attribute("aria-pressed"), "false")
         self.count(sum(in_industry(pack, "Capital Markets") for pack in self.catalog))
-        self.page.get_by_role("button", name="Reset filters").click()
+        self.page.get_by_role("button", name="フィルターをリセット").click()
         self.count(len(self.catalog))
-        self.page.get_by_role("searchbox").fill("prove compliance")  # outcome titles are searchable
+        self.page.get_by_role("searchbox").fill("prove compliance")  # outcome titles are searchable, in English too
+        self.count(sum(pack.get("outcome") == "prove-compliance" for pack in self.catalog))
+        self.page.get_by_role("searchbox").fill("コンプライアンスを証明する")
         self.count(sum(pack.get("outcome") == "prove-compliance" for pack in self.catalog))
 
     def test_detail_drawer(self):
@@ -514,14 +542,14 @@ class CatalogTests(unittest.TestCase):
         prompt = dialog.locator(".coco-prompt").inner_text()
         self.assertIn(pack["repoUrl"], prompt)
         self.assertNotIn("demo", prompt.lower())
-        self.assertEqual(dialog.get_by_role("link", name=f'View {pack["title"]}').get_attribute("href"), pack["pagesUrl"])
+        self.assertEqual(dialog.get_by_role("link", name=f'{pack["title"]}のパックを見る').get_attribute("href"), pack["pagesUrl"])
         self.assertIn(f'pack={pack["id"]}', self.page.url)
         self.page.keyboard.press("Escape")
         dialog.wait_for(state="hidden")
         # The dialog's close event (which clears ?pack=) fires just after it hides.
         self.page.wait_for_function("!location.search.includes('pack=')")
         self.assertTrue(trigger.evaluate("node => node === document.activeElement"))
-        card.get_by_role("button", name=f'{pack["title"]} details').click()
+        card.get_by_role("button", name=f'{pack["title"]}の詳細').click()
         dialog.wait_for(state="visible")
         self.page.mouse.click(5, 300)  # backdrop click closes
         dialog.wait_for(state="hidden")
@@ -533,27 +561,27 @@ class CatalogTests(unittest.TestCase):
         pack = next(pack for pack in self.catalog if not pack.get("workInProgress"))
         self.page.locator(f'[data-pack-id="{pack["id"]}"] .title-button').click()
         dialog = self.page.locator("#pack-dialog")
-        dialog.get_by_role("button", name="Copy prompt").click()
+        dialog.get_by_role("button", name="プロンプトをコピー").click()
         self.assertIn(pack["repoUrl"], self.page.evaluate("navigator.clipboard.readText()"))
-        dialog.get_by_role("button", name="Copy link").click()
+        dialog.get_by_role("button", name="リンクをコピー").click()
         self.assertEqual(self.page.evaluate("navigator.clipboard.readText()"), f'{self.url}?pack={pack["id"]}')
-        self.assertIn("copied", self.page.locator("#copy-status").inner_text())
+        self.assertIn("コピーしました", self.page.locator("#copy-status").inner_text())
 
     def test_shareable_urls(self):
         self.context.grant_permissions(["clipboard-read", "clipboard-write"])
         self.open()
         self.page.locator('.outcome-tile[data-outcome="catch-financial-crime"]').click()
-        self.page.get_by_label("Industry", exact=True).select_option("Banking")
+        self.page.get_by_label("業種", exact=True).select_option("Banking")
         self.page.get_by_role("searchbox").fill("alerts")
         self.assertIn("outcome=catch-financial-crime", self.page.url)
         self.assertIn("industry=Banking", self.page.url)
         self.assertIn("q=alerts", self.page.url)
-        self.page.get_by_role("button", name="Copy link to this view").click()
+        self.page.get_by_role("button", name="この表示のリンクをコピー").click()
         shared = self.page.evaluate("navigator.clipboard.readText()")
         expected = self.page.locator("[data-pack-id]").count()
         fresh = self.context.new_page()
         fresh.goto(shared)
-        fresh.wait_for_function("document.querySelector('#results-status').textContent.includes('in the collection')")
+        fresh.wait_for_function("document.querySelector('#results-status').textContent.includes('表示中')")
         self.assertEqual(fresh.locator("[data-pack-id]").count(), expected)
         self.assertEqual(fresh.get_by_role("searchbox").input_value(), "alerts")
         self.assertEqual(fresh.locator('.outcome-tile[data-outcome="catch-financial-crime"]').get_attribute("aria-pressed"), "true")
@@ -567,7 +595,7 @@ class CatalogTests(unittest.TestCase):
         bogus = self.context.new_page()
         placeholder = next(pack for pack in self.catalog if pack.get("workInProgress"))
         bogus.goto(f'{self.url}?industry=<script>&outcome=nope&function=Fake&pack={placeholder["id"]}')
-        bogus.wait_for_function("document.querySelector('#results-status').textContent.includes('in the collection')")
+        bogus.wait_for_function("document.querySelector('#results-status').textContent.includes('表示中')")
         self.assertEqual(bogus.locator("[data-pack-id]").count(), len(self.catalog))
         self.assertFalse(bogus.locator("#pack-dialog").is_visible())
         bogus.close()
@@ -621,7 +649,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.page.locator(".pack-owner").count(), len(published))
         self.assertEqual(self.page.locator(".wip-card .pack-owner").count(), 0)
         card = self.page.locator(f'[data-pack-id="{published[0]["id"]}"]')
-        self.assertEqual(card.locator(".pack-owner").inner_text(), f'By {published[0]["author"]}')
+        self.assertEqual(card.locator(".pack-owner").inner_text(), f'作成：{published[0]["author"]}')
         people = {p["author"] for p in published}
         self.assertEqual(self.page.locator("#contributors .contributor").count(), len(people))
         self.assertTrue(self.page.locator("#contributors").is_visible())
@@ -673,7 +701,7 @@ class CatalogTests(unittest.TestCase):
             for field in ["industry", "function", "pagesUrl", "repoUrl"]:
                 self.assertIn(pack[field], rows[0])
             if pack.get("workInProgress"):
-                self.assertIn("Work in progress", rows[0])
+                self.assertIn("準備中", rows[0])
         self.assertTrue((ROOT / ".nojekyll").exists())
 
 

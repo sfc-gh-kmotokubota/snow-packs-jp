@@ -1,34 +1,34 @@
-## Outcome and scope
+## 成果と範囲
 
-Describe the business problem and what this change adds or fixes.
+ビジネス課題と、この変更で追加・修正する内容を説明してください。
 
-## Contribution guide checklist
+## コントリビューションガイドのチェックリスト
 
-For catalog additions, follow [CONTRIBUTING.md](../CONTRIBUTING.md), complete every item, or explain an exception below. For site-only changes, mark pack-specific items not applicable.
+カタログへの追加の場合は [CONTRIBUTING.md](../CONTRIBUTING.md) に従い、すべての項目を満たすか、例外を下に説明してください。サイトのみの変更の場合は、パック固有の項目を「該当なし」としてください。
 
-- [ ] GitHub Pages landing page explains the problem and vision, and shows the finished product with captioned screenshots of the running app. Screenshots reviewed for real data and secrets.
-- [ ] The app runs in no-account mode on synthetic data from a fresh clone (`setup` is `local`), and in live mode against Snowflake with self-contained setup and cleanup.
-- [ ] 2–8 card preview screenshots added at `assets/packs/<id>-<n>.jpg`, listed in `images` with descriptive `alt` captions.
-- [ ] Apache 2.0 `LICENSE` is present, and a least-privilege option is offered (not only ACCOUNTADMIN).
-- [ ] In-app callouts name the Snowflake capability behind each component and identify mocked behavior.
-- [ ] README includes prerequisites and deploy steps for a customer's own account.
-- [ ] README includes a Customize with Cortex Code section with example prompts.
-- [ ] No customer names, logos, data, identifiers, identifiable business logic, or secrets (including history, screenshots, and URLs).
-- [ ] Named owner and last-reviewed date are present.
-- [ ] Validation notes include test dates and environments; limitations, costs, and cleanup are documented.
-- [ ] One `packs.json` entry and the matching README catalog row are added/updated.
-- [ ] Links were verified while signed out; restricted links are labeled and enforce access at the destination.
-- [ ] `demoUrl` is empty if no hosted example exists; no temporary login URLs are included.
-- [ ] Pack licensing and disclaimer are documented.
+- [ ] GitHub Pages のランディングページで課題とビジョンを説明し、動作中のアプリのキャプション付きスクリーンショットで完成品を示している。スクリーンショットに実データや秘密情報が含まれていないか確認済み。
+- [ ] 新しく clone した状態から、アプリが合成データでアカウント不要モードで動作し（`setup` は `local`）、自己完結したセットアップとクリーンアップで Snowflake に接続するライブモードでも動作する。
+- [ ] カードプレビュー用スクリーンショットを 2〜8 枚 `assets/packs/<id>-<n>.jpg` に追加し、説明的な `alt` キャプション付きで `images` に記載した。
+- [ ] Apache 2.0 の `LICENSE` があり、最小権限のオプションを用意している（ACCOUNTADMIN だけではない）。
+- [ ] アプリ内の表示で、各コンポーネントを支える Snowflake の機能を示し、モックの挙動を明示している。
+- [ ] README に、お客様自身のアカウント向けの前提条件とデプロイ手順がある。
+- [ ] README に、プロンプト例を含む Customize with Cortex Code セクションがある。
+- [ ] 顧客名、ロゴ、データ、識別子、特定可能なビジネスロジック、秘密情報を含まない（履歴、スクリーンショット、URL を含む）。
+- [ ] オーナー名と最終レビュー日がある。
+- [ ] 検証メモにテスト日と環境を記載し、制限事項、コスト、クリーンアップを文書化している。
+- [ ] `packs.json` のエントリ 1 件と、対応する README のカタログ行を追加・更新した（日本語版では日本語の `title` / `summary` / `images[].alt`、原文の `titleEn` / `summaryEn`、`jpNote` を含む）。
+- [ ] サインアウトした状態でリンクを確認した。制限付きのリンクにはラベルを付け、リンク先でアクセス制御を強制している。
+- [ ] ホストしたサンプルがない場合は `demoUrl` を空にしており、一時的なログイン URL を含めていない。
+- [ ] パックのライセンスと免責事項を記載している。
 
-## Verification
+## 動作確認
 
-- [ ] JSON is valid; JavaScript passes syntax checks.
-- [ ] Search, Industry/Function filters, reset, and empty results work.
-- [ ] Mobile (375px), light/dark mode, and keyboard navigation were checked.
-- [ ] No third-party scripts, analytics, customer content, or official logo assets were added.
+- [ ] JSON が有効で、JavaScript が構文チェックに通る。
+- [ ] 検索、Industry / Function フィルター、リセット、結果 0 件の表示が動作する。
+- [ ] モバイル（375px）、ライト / ダークモード、キーボード操作を確認した。
+- [ ] サードパーティのスクリプト、アナリティクス、顧客のコンテンツ、公式ロゴのアセットを追加していない。
 
-Owner:
-Last reviewed:
-Deployment test date/environment (or explicitly state not tested):
-Exceptions and known gaps:
+オーナー：
+最終レビュー日：
+デプロイテストの日付 / 環境（未テストの場合はその旨を明記）：
+例外と既知のギャップ：

@@ -1,248 +1,705 @@
 [
   {
     "id": "kyc-onboarding-workbench",
-    "title": "KYC Onboarding Workbench",
-    "summary": "Help compliance teams take each new customer from application to decision in one place, with AI-read identity documents, explainable risk scores, fuzzy watchlist screening, and an audit-ready decision trail.",
+    "title": "KYC 口座開設審査ワークベンチ",
+    "titleEn": "KYC Onboarding Workbench",
+    "summary": "新規顧客の申込から審査判断までをコンプライアンス部門が一か所で完結できるよう支援。AIによる本人確認書類の読み取り、根拠を説明できるリスクスコア、あいまい一致によるウォッチリスト照合、監査に耐える判断履歴を提供。",
+    "summaryEn": "Help compliance teams take each new customer from application to decision in one place, with AI-read identity documents, explainable risk scores, fuzzy watchlist screening, and an audit-ready decision trail.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "catch-financial-crime",
-    "features": ["Streamlit in Snowflake", "Cortex AI_EXTRACT", "Cortex AI_COMPLETE", "JAROWINKLER_SIMILARITY", "Dynamic Data Masking", "Row Access Policies"],
-    "tags": ["know your customer", "due diligence", "onboarding", "sanctions screening", "identity verification", "PEP"],
+    "features": [
+      "Streamlit in Snowflake",
+      "Cortex AI_EXTRACT",
+      "Cortex AI_COMPLETE",
+      "JAROWINKLER_SIMILARITY",
+      "Dynamic Data Masking",
+      "Row Access Policies"
+    ],
+    "tags": [
+      "know your customer",
+      "due diligence",
+      "onboarding",
+      "sanctions screening",
+      "identity verification",
+      "PEP",
+      "KYC",
+      "本人確認",
+      "口座開設",
+      "犯収法",
+      "反社チェック",
+      "制裁リスト照合",
+      "PEPs",
+      "eKYC",
+      "顧客リスク評価",
+      "マスキング"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/kyc-onboarding-workbench-1.jpg", "alt": "Overview: onboarding KPIs, daily applications by status, and the open work queue on synthetic data" },
-      { "src": "assets/packs/kyc-onboarding-workbench-2.jpg", "alt": "Identity check: Cortex AI_EXTRACT reads a synthetic license and flags a surname mismatch with the application" },
-      { "src": "assets/packs/kyc-onboarding-workbench-3.jpg", "alt": "Explainable risk score: each point traced to a named factor, with what-if weights for the whole book" },
-      { "src": "assets/packs/kyc-onboarding-workbench-4.jpg", "alt": "Screening: JAROWINKLER_SIMILARITY matches against sanctions, PEP, and adverse-media lists, with corroborating fields" },
-      { "src": "assets/packs/kyc-onboarding-workbench-5.jpg", "alt": "Analyst decision: a Cortex AI_COMPLETE case summary grounded in the case facts, next to the open alerts" },
-      { "src": "assets/packs/kyc-onboarding-workbench-6.jpg", "alt": "Governance: the same applicant records viewed as an auditor, with masking applied to tax IDs, birth dates, and document numbers" }
+      {
+        "src": "assets/packs/kyc-onboarding-workbench-1.jpg",
+        "alt": "概要：合成データによる口座開設KPI、ステータス別の日次申込件数、未処理の作業キュー"
+      },
+      {
+        "src": "assets/packs/kyc-onboarding-workbench-2.jpg",
+        "alt": "本人確認：Cortex AI_EXTRACT が合成の運転免許証を読み取り、申込内容との姓の不一致を検出"
+      },
+      {
+        "src": "assets/packs/kyc-onboarding-workbench-3.jpg",
+        "alt": "説明可能なリスクスコア：各点数を名前付きの要因まで追跡でき、全件に対する重みのWhat-if分析も可能"
+      },
+      {
+        "src": "assets/packs/kyc-onboarding-workbench-4.jpg",
+        "alt": "スクリーニング：JAROWINKLER_SIMILARITY による制裁リスト・PEPs・ネガティブニュースリストとの照合と、裏付けとなる項目の表示"
+      },
+      {
+        "src": "assets/packs/kyc-onboarding-workbench-5.jpg",
+        "alt": "担当者の判断：案件の事実に基づく Cortex AI_COMPLETE の案件要約を、未対応アラートと並べて表示"
+      },
+      {
+        "src": "assets/packs/kyc-onboarding-workbench-6.jpg",
+        "alt": "ガバナンス：同じ申込者レコードを監査担当者として表示し、納税者番号・生年月日・書類番号にマスキングを適用"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-kyc-onboarding-workbench/",
     "demoUrl": "https://sfc-gh-jacho.github.io/sfguide-kyc-onboarding-workbench/try/",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-kyc-onboarding-workbench",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本では犯罪収益移転防止法に基づく取引時確認や、金融庁「マネロン・テロ資金供与対策ガイドライン」が求める顧客リスク評価・継続的顧客管理の出発点として活用できる。日本で利用する際は、本人確認書類をマイナンバーカードや運転免許証等に置き換え、氏名のカナ・漢字表記揺れを考慮した照合や、反社データベース・国内外の制裁リストとの照合を想定した合成データへの調整が必要。マイナンバー等の機微情報は個人情報保護法・番号法を踏まえたマスキング設計とすることが望ましい。"
   },
   {
     "id": "loss-triangle-suite",
     "featured": 5,
-    "title": "Loss Triangle Suite",
-    "summary": "Make reserve reviews more consistent by exploring loss development, comparing insurance segments, and investigating anomalies with AI-assisted actuarial Q&A.",
+    "title": "損害進展三角形（ロストライアングル）分析スイート",
+    "titleEn": "Loss Triangle Suite",
+    "summary": "損害進展の分析、保険セグメント間の比較、AIを活用したアクチュアリー向けQ&Aによる異常調査を通じて、責任準備金レビューの一貫性向上を支援。",
+    "summaryEn": "Make reserve reviews more consistent by exploring loss development, comparing insurance segments, and investigating anomalies with AI-assisted actuarial Q&A.",
     "industry": "Insurance",
     "function": "Finance",
     "outcome": "manage-risk",
-    "features": ["Cortex Agents", "Cortex Analyst", "Semantic Views", "Cortex AI_COMPLETE", "Snowflake SQL"],
+    "features": [
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Semantic Views",
+      "Cortex AI_COMPLETE",
+      "Snowflake SQL"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/loss-triangle-suite-1.jpg", "alt": "Portfolio dashboard: reserve KPIs, paid loss development by accident year, and anomaly flags computed in Snowflake views" },
-      { "src": "assets/packs/loss-triangle-suite-2.jpg", "alt": "Cortex Agent with Cortex Analyst answering a reserve question over the semantic view, with the supporting triangle" },
-      { "src": "assets/packs/loss-triangle-suite-3.jpg", "alt": "Triangle explorer: cumulative paid losses with age-to-age factors and selected development factors" },
-      { "src": "assets/packs/loss-triangle-suite-4.jpg", "alt": "Segment analysis comparing development patterns across tiers, with insights written by AI_COMPLETE" },
-      { "src": "assets/packs/loss-triangle-suite-5.jpg", "alt": "Consistency test applying uniform selection rules across triangles and comparing prior and current ultimates" }
+      {
+        "src": "assets/packs/loss-triangle-suite-1.jpg",
+        "alt": "ポートフォリオダッシュボード：準備金KPI、事故年度別の支払損害進展、Snowflake ビューで算出した異常フラグ"
+      },
+      {
+        "src": "assets/packs/loss-triangle-suite-2.jpg",
+        "alt": "Cortex Analyst を利用する Cortex Agent が Semantic View 上で準備金に関する質問に回答し、根拠となる三角形を提示"
+      },
+      {
+        "src": "assets/packs/loss-triangle-suite-3.jpg",
+        "alt": "三角形エクスプローラー：累計支払保険金と年度間進展係数（Age-to-Age）、選択進展係数"
+      },
+      {
+        "src": "assets/packs/loss-triangle-suite-4.jpg",
+        "alt": "ティア間で進展パターンを比較するセグメント分析と、AI_COMPLETE が作成したインサイト"
+      },
+      {
+        "src": "assets/packs/loss-triangle-suite-5.jpg",
+        "alt": "三角形全体に統一的な選択ルールを適用し、前回と今回の最終損害見込額を比較する一貫性テスト"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-loss-triangle-analysis/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-loss-triangle-analysis/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-loss-triangle-analysis",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "tags": [
+      "支払備金",
+      "IBNR",
+      "責任準備金",
+      "損害進展",
+      "チェインラダー",
+      "アクチュアリー",
+      "損害保険",
+      "最終損害見込",
+      "異常検知"
+    ],
+    "jpNote": "日本の損害保険会社では、保険業法に基づく支払備金（IBNR備金を含む）の積立や、保険計理人による検証業務の効率化・一貫性確保の出発点として活用できる。日本で利用する際は、円建ての金額、自動車・火災・賠償責任など国内の保険種目区分、事故年度・決算年度の慣行に合わせた合成データへの調整が必要。経済価値ベースのソルベンシー規制（ESR）への対応を見据えた準備金評価の説明にも応用し得るが、詳細は日本の関連規制に合わせた調整が必要。"
   },
   {
     "id": "contact-driver-analytics",
-    "title": "Contact Driver Analytics",
-    "summary": "Find opportunities to reduce repeat contacts and escalations by connecting call drivers, sentiment trends, and transcript insights in one view.",
+    "title": "問い合わせ要因（コンタクトドライバー）分析",
+    "titleEn": "Contact Driver Analytics",
+    "summary": "通話の問い合わせ要因、感情の推移、通話記録から得られるインサイトを一つの画面でつなげ、再問い合わせやエスカレーションの削減機会の発見を支援。",
+    "summaryEn": "Find opportunities to reduce repeat contacts and escalations by connecting call drivers, sentiment trends, and transcript insights in one view.",
     "industry": "Financial Services",
     "function": "Operations",
     "outcome": "serve-clients",
-    "features": ["Cortex AI_COMPLETE", "AI_CLASSIFY", "Sentiment Analysis", "Snowflake SQL"],
+    "features": [
+      "Cortex AI_COMPLETE",
+      "AI_CLASSIFY",
+      "Sentiment Analysis",
+      "Snowflake SQL"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/contact-driver-analytics-1.jpg", "alt": "Dashboard: weekly call volume, sentiment, and escalation KPIs with a 13-week trend and calls by line of business" },
-      { "src": "assets/packs/contact-driver-analytics-2.jpg", "alt": "Top contact drivers by line of business, product, segment, and caller, with sentiment and resolution rate" },
-      { "src": "assets/packs/contact-driver-analytics-3.jpg", "alt": "Transcript explorer: Cortex sentiment, AI_CLASSIFY driver label, and AI_COMPLETE call summary beside the full conversation" },
-      { "src": "assets/packs/contact-driver-analytics-4.jpg", "alt": "AI insights: executive summary, key findings, and recommendations that AI_COMPLETE writes from driver statistics" }
+      {
+        "src": "assets/packs/contact-driver-analytics-1.jpg",
+        "alt": "ダッシュボード：週次の通話件数・感情・エスカレーションのKPIと13週間の推移、事業ライン別の通話件数"
+      },
+      {
+        "src": "assets/packs/contact-driver-analytics-2.jpg",
+        "alt": "事業ライン・商品・顧客セグメント・発信者別の主要な問い合わせ要因と、感情および解決率"
+      },
+      {
+        "src": "assets/packs/contact-driver-analytics-3.jpg",
+        "alt": "通話記録エクスプローラー：Cortex による感情分析、AI_CLASSIFY による要因ラベル、AI_COMPLETE による通話要約を会話全文と並べて表示"
+      },
+      {
+        "src": "assets/packs/contact-driver-analytics-4.jpg",
+        "alt": "AIインサイト：AI_COMPLETE が要因統計から作成したエグゼクティブサマリー、主な発見、推奨事項"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-contact-driver-analytics/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-contact-driver-analytics/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-contact-driver-analytics",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "tags": [
+      "コールセンター",
+      "VOC",
+      "顧客の声",
+      "通話分析",
+      "感情分析",
+      "問い合わせ削減",
+      "エスカレーション",
+      "苦情分析",
+      "顧客体験"
+    ],
+    "jpNote": "日本の金融機関では、金融庁が重視する顧客本位の業務運営や苦情等対応態勢の高度化に向けた、コールセンターのVOC分析出発点として活用できる。日本で利用する際は、日本語の通話テキスト（音声認識結果）を用いた合成データ、国内の商品体系や部門構成に合わせたラベル設計、日本語での感情・分類精度の確認が必要。通話記録に含まれる個人情報は個人情報保護法を踏まえたマスキング等の配慮が望ましい。"
   },
   {
     "id": "insurance-sales-agent",
-    "title": "Insurance Sales Performance Agent",
-    "summary": "Help insurance sales teams explain loss ratios, dealer performance, and market share in plain English, alongside the reports they already use.",
+    "title": "保険営業パフォーマンス・エージェント",
+    "titleEn": "Insurance Sales Performance Agent",
+    "summary": "保険営業チームが、損害率・代理店実績・市場シェアを、普段使っているレポートと並べて平易な言葉で説明できるよう支援。",
+    "summaryEn": "Help insurance sales teams explain loss ratios, dealer performance, and market share in plain English, alongside the reports they already use.",
     "industry": "Insurance",
     "function": "Sales",
     "outcome": "serve-clients",
-    "features": ["Cortex Agents", "Cortex Analyst", "Semantic Views", "AI_COMPLETE", "Row Access Policies"],
-    "tags": ["dealer", "vehicle service contract", "GAP", "tire and wheel", "loss ratio", "attach rate", "market share", "verified queries", "sales"],
+    "features": [
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Semantic Views",
+      "AI_COMPLETE",
+      "Row Access Policies"
+    ],
+    "tags": [
+      "dealer",
+      "vehicle service contract",
+      "GAP",
+      "tire and wheel",
+      "loss ratio",
+      "attach rate",
+      "market share",
+      "verified queries",
+      "sales",
+      "保険代理店",
+      "営業支援",
+      "損害率",
+      "市場シェア",
+      "代理店管理",
+      "営業分析",
+      "生成AI",
+      "自然言語分析",
+      "行アクセス制御"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/insurance-sales-agent-1.jpg", "alt": "Territory overview: written premium, contracts, attach rate, loss ratio, and market share with year-over-year changes; Southeast contracts down 13.8% (semantic view metrics)" },
-      { "src": "assets/packs/insurance-sales-agent-2.jpg", "alt": "Cortex Agent explaining the Southeast decline with three named dealers, a chart, the SQL used, and a verified query badge" },
-      { "src": "assets/packs/insurance-sales-agent-3.jpg", "alt": "Dealer detail: GAP loss ratio split into frequency and severity, plus an AI_COMPLETE visit prep brief saved to My insights" },
-      { "src": "assets/packs/insurance-sales-agent-4.jpg", "alt": "My insights: pinned agent answers and visit briefs with the rep's notes, ready to export" },
-      { "src": "assets/packs/insurance-sales-agent-5.jpg", "alt": "Dealer explorer Movers tab ranking the biggest decliners and gainers year over year" },
-      { "src": "assets/packs/insurance-sales-agent-6.jpg", "alt": "Rep view: a row access policy limits the dealer explorer to one territory" }
+      {
+        "src": "assets/packs/insurance-sales-agent-1.jpg",
+        "alt": "テリトリー概要：収入保険料、契約件数、付帯率、損害率、市場シェアと前年比の変化。南東部の契約件数は13.8%減（Semantic View のメトリクス）"
+      },
+      {
+        "src": "assets/packs/insurance-sales-agent-2.jpg",
+        "alt": "Cortex Agent が南東部の減少を3つの代理店名、チャート、使用したSQL、検証済みクエリのバッジとともに説明"
+      },
+      {
+        "src": "assets/packs/insurance-sales-agent-3.jpg",
+        "alt": "代理店詳細：GAP保険の損害率を頻度と単価に分解し、AI_COMPLETE が作成した訪問準備ブリーフを「マイインサイト」に保存"
+      },
+      {
+        "src": "assets/packs/insurance-sales-agent-4.jpg",
+        "alt": "マイインサイト：ピン留めしたエージェントの回答と訪問ブリーフを担当者メモとともに保存し、エクスポート可能"
+      },
+      {
+        "src": "assets/packs/insurance-sales-agent-5.jpg",
+        "alt": "代理店エクスプローラーの「変動」タブ：前年比で減少・増加が大きい代理店をランキング"
+      },
+      {
+        "src": "assets/packs/insurance-sales-agent-6.jpg",
+        "alt": "担当者ビュー：行アクセスポリシーにより代理店エクスプローラーを1つのテリトリーに限定"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-insurance-sales-agent/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-insurance-sales-agent/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-insurance-sales-agent",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本の保険会社では、代理店営業担当者による代理店の実績分析や訪問準備の効率化、保険業法・監督指針で求められる代理店管理の高度化の出発点として活用できる。日本で利用する際は、米国の自動車ディーラー経由のGAP保険という前提を、国内の代理店チャネル（自動車ディーラー代理店、乗合代理店、銀行窓販など）や国内の保険商品に置き換え、円建て・都道府県や支社単位のテリトリーに合わせた合成データへの調整が必要。"
   },
   {
     "id": "regulatory-audit-time-travel",
-    "title": "Regulatory Reporting with Time Travel",
-    "summary": "Show a regulator exactly what a report said on the filing date, what changed afterward, and who changed it, without restoring backups.",
+    "title": "Time Travel による規制報告の監査対応",
+    "titleEn": "Regulatory Reporting with Time Travel",
+    "summary": "バックアップを復元することなく、提出日時点での報告内容、その後の変更点、変更者を規制当局に正確に示すことを支援。",
+    "summaryEn": "Show a regulator exactly what a report said on the filing date, what changed afterward, and who changed it, without restoring backups.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "prove-compliance",
-    "features": ["Time Travel", "Zero-Copy Cloning", "Streams", "Access History"],
-    "tags": ["regulatory reporting", "audit trail", "capital report", "filings", "undrop"],
+    "features": [
+      "Time Travel",
+      "Zero-Copy Cloning",
+      "Streams",
+      "Access History"
+    ],
+    "tags": [
+      "regulatory reporting",
+      "audit trail",
+      "capital report",
+      "filings",
+      "undrop",
+      "規制報告",
+      "当局報告",
+      "自己資本比率",
+      "監査証跡",
+      "データ改ざん防止",
+      "金融庁検査",
+      "バーゼル規制",
+      "データガバナンス",
+      "BCBS239"
+    ],
     "setup": "snowflake",
     "images": [
-      { "src": "assets/packs/regulatory-audit-time-travel-1.jpg", "alt": "Overview: reproduce a capital report as filed, explain what changed, and show who changed it" },
-      { "src": "assets/packs/regulatory-audit-time-travel-2.jpg", "alt": "Time Travel AT(TIMESTAMP): the report as filed next to today's numbers, by legal entity" },
-      { "src": "assets/packs/regulatory-audit-time-travel-3.jpg", "alt": "Zero-copy clone: a permanent snapshot of the filing that matches Time Travel exactly" },
-      { "src": "assets/packs/regulatory-audit-time-travel-4.jpg", "alt": "Streams: an audit log of every post-filing insert, update, and delete with old and new values" },
-      { "src": "assets/packs/regulatory-audit-time-travel-5.jpg", "alt": "Query history: who changed each row after the filing, with user, role, and statement" },
-      { "src": "assets/packs/regulatory-audit-time-travel-6.jpg", "alt": "UNDROP TABLE: a dropped table recovered instantly, with its history intact" }
+      {
+        "src": "assets/packs/regulatory-audit-time-travel-1.jpg",
+        "alt": "概要：提出時点の自己資本報告を再現し、何がどう変わったか、誰が変更したかを提示"
+      },
+      {
+        "src": "assets/packs/regulatory-audit-time-travel-2.jpg",
+        "alt": "Time Travel AT(TIMESTAMP)：提出時点の報告と現在の数値を法人別に並べて表示"
+      },
+      {
+        "src": "assets/packs/regulatory-audit-time-travel-3.jpg",
+        "alt": "ゼロコピークローン：Time Travel と完全に一致する、提出時点の恒久的なスナップショット"
+      },
+      {
+        "src": "assets/packs/regulatory-audit-time-travel-4.jpg",
+        "alt": "Streams：提出後のすべての挿入・更新・削除を、変更前後の値とともに記録した監査ログ"
+      },
+      {
+        "src": "assets/packs/regulatory-audit-time-travel-5.jpg",
+        "alt": "クエリ履歴：提出後に各行を変更したユーザー・ロール・実行ステートメント"
+      },
+      {
+        "src": "assets/packs/regulatory-audit-time-travel-6.jpg",
+        "alt": "UNDROP TABLE：削除されたテーブルを履歴を保ったまま即座に復元"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-regulatory-audit-time-travel/",
     "demoUrl": "",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-regulatory-audit-time-travel",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本の金融機関では、自己資本比率規制（バーゼル規制）に基づく報告や日本銀行・金融庁への各種報告データについて、提出時点の再現性と変更履歴の説明責任を示す出発点として活用できる。日本で利用する際は、円建ての金額、国内の報告様式や連結子会社構成に合わせた合成データへの調整が必要。Time Travel の保持期間はエディションや設定により異なるため、保存要件に応じてゼロコピークローン等による長期保存を組み合わせる設計の説明が望ましい。"
   },
   {
     "id": "credit-risk-model-studio",
     "featured": 4,
-    "title": "Credit Risk Model Studio",
-    "summary": "Help consumer lending risk teams build, validate, and monitor a default model in Snowflake without moving data to laptops, and act on early warnings.",
+    "title": "信用リスクモデル・スタジオ",
+    "titleEn": "Credit Risk Model Studio",
+    "summary": "個人向け融資のリスク管理チームが、データをローカルPCに移すことなく Snowflake 上でデフォルトモデルを構築・検証・モニタリングし、早期警戒シグナルに基づいて対応することを支援。",
+    "summaryEn": "Help consumer lending risk teams build, validate, and monitor a default model in Snowflake without moving data to laptops, and act on early warnings.",
     "industry": "Banking",
     "function": "Risk",
     "outcome": "manage-risk",
-    "features": ["Feature Store", "Snowflake ML", "Model Registry", "ML Observability", "Model Explainability (Preview)", "AI_COMPLETE", "Dynamic Tables", "Tasks"],
-    "tags": ["credit risk", "consumer lending", "default model", "PD", "model risk management", "MRM", "SR 11-7", "model validation", "drift", "PSI", "champion challenger", "early warning", "reason codes", "SHAP", "XGBoost", "vintage curves", "expected loss"],
+    "features": [
+      "Feature Store",
+      "Snowflake ML",
+      "Model Registry",
+      "ML Observability",
+      "Model Explainability (Preview)",
+      "AI_COMPLETE",
+      "Dynamic Tables",
+      "Tasks"
+    ],
+    "tags": [
+      "credit risk",
+      "consumer lending",
+      "default model",
+      "PD",
+      "model risk management",
+      "MRM",
+      "SR 11-7",
+      "model validation",
+      "drift",
+      "PSI",
+      "champion challenger",
+      "early warning",
+      "reason codes",
+      "SHAP",
+      "XGBoost",
+      "vintage curves",
+      "expected loss",
+      "信用リスク",
+      "与信モデル",
+      "デフォルト予測",
+      "スコアリング",
+      "モデルリスク管理",
+      "早期警戒",
+      "延滞管理",
+      "機械学習"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/credit-risk-model-studio-1.jpg", "alt": "Portfolio overview: active loans, balance, 30+ DPD rate, and expected loss, with a utilization drift alert and vintage loss curves (Snowflake SQL and Model Registry batch scores)" },
-      { "src": "assets/packs/credit-risk-model-studio-2.jpg", "alt": "Monitoring: revolving utilization PSI of 0.34 above the 0.25 alert, PSI by feature over time, and a stability heatmap (ML Observability model monitor)" },
-      { "src": "assets/packs/credit-risk-model-studio-3.jpg", "alt": "Model workbench: champion V1 vs. challenger V2 out-of-time AUC, KS, and Gini, calibration, feature importance, and training runs (Snowflake ML, Feature Store, Model Registry)" },
-      { "src": "assets/packs/credit-risk-model-studio-4.jpg", "alt": "Model card: fairness by segment showing new-to-credit underprediction, registry versions, and an AI_COMPLETE-drafted documentation section labeled as a sample" },
-      { "src": "assets/packs/credit-risk-model-studio-5.jpg", "alt": "Early-warning queue after the validator promotes V2: performing accounts ranked by 3-month change in default probability with SHAP reason codes (model.run and explain)" },
-      { "src": "assets/packs/credit-risk-model-studio-6.jpg", "alt": "Account drill-down: default-probability gauge, SHAP reason codes, 12 months of payments and utilization, and outreach, watchlist, or dismiss actions" }
+      {
+        "src": "assets/packs/credit-risk-model-studio-1.jpg",
+        "alt": "ポートフォリオ概要：有効貸出件数、残高、30日以上延滞率、期待損失に加え、利用率のドリフトアラートとビンテージ別損失カーブ（Snowflake SQL と Model Registry によるバッチスコア）"
+      },
+      {
+        "src": "assets/packs/credit-risk-model-studio-2.jpg",
+        "alt": "モニタリング：リボルビング利用率のPSIが0.34でアラート閾値0.25を超過、特徴量別PSIの推移と安定性ヒートマップ（ML Observability のモデルモニター）"
+      },
+      {
+        "src": "assets/packs/credit-risk-model-studio-3.jpg",
+        "alt": "モデルワークベンチ：チャンピオンV1とチャレンジャーV2のアウトオブタイムでのAUC・KS・Gini、キャリブレーション、特徴量重要度、学習履歴（Snowflake ML、Feature Store、Model Registry）"
+      },
+      {
+        "src": "assets/packs/credit-risk-model-studio-4.jpg",
+        "alt": "モデルカード：信用履歴のない新規顧客での過小予測を示すセグメント別公平性、レジストリのバージョン、サンプルと明示した AI_COMPLETE 作成のドキュメント節"
+      },
+      {
+        "src": "assets/packs/credit-risk-model-studio-5.jpg",
+        "alt": "検証担当者がV2を昇格した後の早期警戒キュー：正常債権を3か月間のデフォルト確率の変化でランク付けし、SHAPによる理由コードを付与（model.run と explain）"
+      },
+      {
+        "src": "assets/packs/credit-risk-model-studio-6.jpg",
+        "alt": "口座ドリルダウン：デフォルト確率ゲージ、SHAP理由コード、12か月分の返済・利用率履歴と、架電・ウォッチリスト登録・却下のアクション"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-credit-risk-model-studio/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-credit-risk-model-studio/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-credit-risk-model-studio",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本では、銀行のカードローンや消費者金融、クレジットカード会社の与信・途上管理モデルの構築と、金融庁「モデル・リスク管理に関する原則」を踏まえたモデル検証・モニタリング態勢の出発点として活用できる。日本で利用する際は、円建て、国内の延滞区分や信用情報機関の情報を想定した特徴量、貸金業法・割賦販売法上の総量規制や支払可能見込額の考え方などに合わせた合成データへの調整が必要。公平性の評価軸も日本の実務に即して見直すことが望ましい。"
   },
   {
     "id": "workforce-intelligence",
     "featured": 3,
-    "title": "Workforce Intelligence",
-    "summary": "Give HR business partners governed, plain-English answers on headcount, attrition risk, and pay equity, with sensitive fields masked by role.",
+    "title": "人材インテリジェンス（ピープルアナリティクス）",
+    "titleEn": "Workforce Intelligence",
+    "summary": "人員数、離職リスク、給与の公平性について、HRビジネスパートナーにガバナンスの効いた平易な回答を提供し、機微な項目はロールに応じてマスキング。",
+    "summaryEn": "Give HR business partners governed, plain-English answers on headcount, attrition risk, and pay equity, with sensitive fields masked by role.",
     "industry": "Financial Services",
     "function": "Human Resources",
     "outcome": "manage-risk",
-    "features": ["Dynamic Data Masking", "Row Access Policies", "Aggregation Policies (Preview)", "Snowflake ML Classification", "Dynamic Tables", "AI_SENTIMENT", "AI_CLASSIFY", "Cortex AI_AGG", "Cortex AI_COMPLETE", "Semantic Views", "Cortex Agents", "Cortex Analyst"],
-    "tags": ["HR", "people analytics", "workforce", "headcount", "attrition", "flight risk", "pay equity", "compensation", "engagement survey", "employee sentiment", "span of control", "time to fill", "PII", "minimum group size", "view as persona", "CHRO", "HRBP"],
+    "features": [
+      "Dynamic Data Masking",
+      "Row Access Policies",
+      "Aggregation Policies (Preview)",
+      "Snowflake ML Classification",
+      "Dynamic Tables",
+      "AI_SENTIMENT",
+      "AI_CLASSIFY",
+      "Cortex AI_AGG",
+      "Cortex AI_COMPLETE",
+      "Semantic Views",
+      "Cortex Agents",
+      "Cortex Analyst"
+    ],
+    "tags": [
+      "HR",
+      "people analytics",
+      "workforce",
+      "headcount",
+      "attrition",
+      "flight risk",
+      "pay equity",
+      "compensation",
+      "engagement survey",
+      "employee sentiment",
+      "span of control",
+      "time to fill",
+      "PII",
+      "minimum group size",
+      "view as persona",
+      "CHRO",
+      "HRBP",
+      "人的資本",
+      "ピープルアナリティクス",
+      "離職予測",
+      "男女間賃金格差",
+      "従業員サーベイ",
+      "エンゲージメント",
+      "人事データ",
+      "マスキング",
+      "人的資本開示"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/workforce-intelligence-1.jpg", "alt": "Workforce overview as the HR business partner: Operations headcount, hires, exits, rolling 12-month attrition, and time to fill, with row access and masking policy chips" },
-      { "src": "assets/packs/workforce-intelligence-2.jpg", "alt": "Attrition risk work queue: Operations teams ranked by modeled voluntary-exit risk with top drivers such as rotating shifts (Snowflake ML Classification, row access policy)" },
-      { "src": "assets/packs/workforce-intelligence-3.jpg", "alt": "Pay equity as the HR business partner: pay masked to $10k bands and gender and ethnicity masked by Snowflake masking policies" },
-      { "src": "assets/packs/workforce-intelligence-4.jpg", "alt": "Voice of employee: survey themes and sentiment over four cycles, schedule complaints concentrated in Payment Operations, and an AI summary (AI_CLASSIFY, AI_SENTIMENT, AI_AGG), labeled as a sample" },
-      { "src": "assets/packs/workforce-intelligence-5.jpg", "alt": "Pay equity as the compensation analyst: raw vs. regression-adjusted gaps by job family and level, with Software Engineering L4 at -6.2% and an AI_COMPLETE explanation" },
-      { "src": "assets/packs/workforce-intelligence-6.jpg", "alt": "CHRO view: risk by job family, location, and level, with groups under 10 people merged into a remainder group by an aggregation policy" },
-      { "src": "assets/packs/workforce-intelligence-7.jpg", "alt": "Ask HR data: a Cortex Agent over a semantic view answers as the HR business partner and explains why people are leaving Payment Operations (shift-change exits and the top exit reason), then that Technology requisitions are hidden by row access" }
+      {
+        "src": "assets/packs/workforce-intelligence-1.jpg",
+        "alt": "HRビジネスパートナーとしての人材概要：オペレーション部門の人員数、採用、退職、直近12か月の離職率、充足までの日数と、行アクセス・マスキングポリシーの表示"
+      },
+      {
+        "src": "assets/packs/workforce-intelligence-2.jpg",
+        "alt": "離職リスクの作業キュー：オペレーション部門のチームを、モデル推定の自発的退職リスクと交代勤務などの主要因でランク付け（Snowflake ML Classification、行アクセスポリシー）"
+      },
+      {
+        "src": "assets/packs/workforce-intelligence-3.jpg",
+        "alt": "HRビジネスパートナーとしての給与公平性：Snowflake のマスキングポリシーにより給与は1万ドル単位の帯に、性別・民族はマスキング"
+      },
+      {
+        "src": "assets/packs/workforce-intelligence-4.jpg",
+        "alt": "従業員の声：4回分のサーベイのテーマと感情、決済オペレーション部門に集中するシフトへの不満、AIによる要約（AI_CLASSIFY、AI_SENTIMENT、AI_AGG、サンプルと明示）"
+      },
+      {
+        "src": "assets/packs/workforce-intelligence-5.jpg",
+        "alt": "報酬アナリストとしての給与公平性：職種・等級別の単純差と回帰調整後の差、ソフトウェアエンジニアリングL4で-6.2%、AI_COMPLETE による説明"
+      },
+      {
+        "src": "assets/packs/workforce-intelligence-6.jpg",
+        "alt": "CHRO ビュー：職種・勤務地・等級別のリスク。10人未満のグループは集約ポリシーにより「その他」に統合"
+      },
+      {
+        "src": "assets/packs/workforce-intelligence-7.jpg",
+        "alt": "人事データに質問：Semantic View 上の Cortex Agent がHRビジネスパートナーとして、決済オペレーション部門の離職理由（シフト変更による退職と最多の退職理由）を説明し、テクノロジー部門の求人は行アクセスにより非表示であることを提示"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-workforce-intelligence/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-workforce-intelligence/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-workforce-intelligence",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本の金融機関では、人的資本開示や女性活躍推進法に基づく男女間賃金差異の公表、従業員エンゲージメント向上の取り組みに向けたピープルアナリティクスの出発点として活用できる。日本で利用する際は、円建ての給与帯、国内の職掌・等級制度や人事異動の慣行、日本語の従業員サーベイ自由記述を用いた合成データへの調整が必要。米国のように民族を扱う前提は日本では一般的でないため分析軸の見直しが必要で、従業員データは個人情報保護法を踏まえたアクセス制御・マスキング設計が望ましい。"
   },
   {
     "id": "aml-transaction-monitoring",
-    "title": "AML Transaction Monitoring",
-    "summary": "Help investigators spot structuring, rapid movement, funnel accounts, and high-risk geographies in transaction data, with a risk-scored alert queue and a draft case summary behind each alert.",
+    "title": "AML 取引モニタリング",
+    "titleEn": "AML Transaction Monitoring",
+    "summary": "取引データから、分割取引（ストラクチャリング）、短期間での資金移動、資金集約口座（ファンネル口座）、高リスク地域を調査担当者が発見できるよう支援。リスクスコア付きのアラートキューと、各アラートの案件要約ドラフトを提供。",
+    "summaryEn": "Help investigators spot structuring, rapid movement, funnel accounts, and high-risk geographies in transaction data, with a risk-scored alert queue and a draft case summary behind each alert.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "catch-financial-crime",
-    "features": ["Dynamic Tables", "Row Access Policies", "Cortex AI", "Snowflake SQL"],
-    "tags": ["anti-money laundering", "financial crime", "transactions", "structuring", "alerts", "case management"],
+    "features": [
+      "Dynamic Tables",
+      "Row Access Policies",
+      "Cortex AI",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "anti-money laundering",
+      "financial crime",
+      "transactions",
+      "structuring",
+      "alerts",
+      "case management",
+      "AML",
+      "マネロン対策",
+      "取引モニタリング",
+      "疑わしい取引の届出",
+      "犯収法",
+      "分割取引",
+      "シナリオ検知",
+      "AML/CFT",
+      "アラート調査"
+    ],
     "setup": "snowflake",
     "images": [
-      { "src": "assets/packs/aml-transaction-monitoring-1.jpg", "alt": "Overview: from 500,000 synthetic transactions to a prioritized, explainable alert queue" },
-      { "src": "assets/packs/aml-transaction-monitoring-2.jpg", "alt": "Structuring rule in SQL: near-threshold cash deposits found with QUALIFY, each with an explanation" },
-      { "src": "assets/packs/aml-transaction-monitoring-3.jpg", "alt": "Risk scoring in a Dynamic Table: alerts ranked 0-100 and refreshed as transactions land" },
-      { "src": "assets/packs/aml-transaction-monitoring-4.jpg", "alt": "Case investigation: every transaction behind a structuring alert, near-threshold deposits flagged" },
-      { "src": "assets/packs/aml-transaction-monitoring-5.jpg", "alt": "Row access policy: investigators see only their region's alerts; managers see both" },
-      { "src": "assets/packs/aml-transaction-monitoring-6.jpg", "alt": "Cortex AI_COMPLETE: draft case summaries shown next to the facts they used" }
+      {
+        "src": "assets/packs/aml-transaction-monitoring-1.jpg",
+        "alt": "概要：50万件の合成取引データから、優先順位付けされ説明可能なアラートキューを生成"
+      },
+      {
+        "src": "assets/packs/aml-transaction-monitoring-2.jpg",
+        "alt": "SQLによる分割取引ルール：QUALIFY で閾値直下の現金入金を抽出し、それぞれに説明を付与"
+      },
+      {
+        "src": "assets/packs/aml-transaction-monitoring-3.jpg",
+        "alt": "Dynamic Table によるリスクスコアリング：アラートを0〜100でランク付けし、取引の到着に応じて更新"
+      },
+      {
+        "src": "assets/packs/aml-transaction-monitoring-4.jpg",
+        "alt": "案件調査：分割取引アラートの根拠となる全取引を表示し、閾値直下の入金にフラグ"
+      },
+      {
+        "src": "assets/packs/aml-transaction-monitoring-5.jpg",
+        "alt": "行アクセスポリシー：調査担当者は自地域のアラートのみ、管理者は両地域を閲覧"
+      },
+      {
+        "src": "assets/packs/aml-transaction-monitoring-6.jpg",
+        "alt": "Cortex AI_COMPLETE：案件要約のドラフトを、根拠となった事実と並べて表示"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-aml-transaction-monitoring/",
     "demoUrl": "",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-aml-transaction-monitoring",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本では、犯罪収益移転防止法に基づく疑わしい取引の届出や、金融庁「マネロン・テロ資金供与対策ガイドライン」が求める取引モニタリングの高度化・アラート調査の効率化の出発点として活用できる。日本で利用する際は、米国の現金取引報告閾値を前提としたシナリオを国内の実務に合わせて見直し、円建て・国内送金や外国送金、ATM取引などを含む合成データ、国内の高リスク国・地域の考え方に合わせた調整が必要。案件要約は疑わしい取引の届出の検討資料として日本語で作成されるよう調整することが望ましい。"
   },
   {
     "id": "card-fraud-console",
-    "title": "Card Fraud Analyst Console",
-    "summary": "Help fraud teams stop stolen-card spending as it happens, with payments scored on arrival, an explainable alert queue, AI case briefings, and a threshold that balances fraud caught against good customers declined.",
+    "title": "クレジットカード不正検知アナリスト・コンソール",
+    "titleEn": "Card Fraud Analyst Console",
+    "summary": "到着時点での決済スコアリング、説明可能なアラートキュー、AIによる案件ブリーフィング、不正の捕捉と正常顧客の拒否のバランスをとる閾値設定により、盗難カードによる不正利用をリアルタイムに阻止できるよう不正対策チームを支援。",
+    "summaryEn": "Help fraud teams stop stolen-card spending as it happens, with payments scored on arrival, an explainable alert queue, AI case briefings, and a threshold that balances fraud caught against good customers declined.",
     "industry": "Payments",
     "function": "Risk",
     "outcome": "catch-financial-crime",
-    "features": ["Streamlit in Snowflake", "Window Functions", "HAVERSINE", "Cortex AI_COMPLETE", "Cortex AI_AGG", "Dynamic Data Masking"],
-    "tags": ["cards", "fraud", "transactions", "card testing", "account takeover", "impossible travel", "false positives", "chargebacks"],
+    "features": [
+      "Streamlit in Snowflake",
+      "Window Functions",
+      "HAVERSINE",
+      "Cortex AI_COMPLETE",
+      "Cortex AI_AGG",
+      "Dynamic Data Masking"
+    ],
+    "tags": [
+      "cards",
+      "fraud",
+      "transactions",
+      "card testing",
+      "account takeover",
+      "impossible travel",
+      "false positives",
+      "chargebacks",
+      "クレジットカード不正",
+      "不正検知",
+      "不正利用",
+      "割賦販売法",
+      "PCI DSS",
+      "カードテスティング",
+      "不正アクセス",
+      "リアルタイム検知",
+      "オーソリ"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/card-fraud-console-1.jpg", "alt": "Overview: today's payments, alerts, dollars at risk, and 30 days of alerts by pattern on synthetic data" },
-      { "src": "assets/packs/card-fraud-console-2.jpg", "alt": "Live feed: payments replayed and scored as they arrive, with window functions and HAVERSINE in SQL" },
-      { "src": "assets/packs/card-fraud-console-3.jpg", "alt": "Alert queue: highest-risk payments first, filterable by card testing, account takeover, and impossible travel" },
-      { "src": "assets/packs/card-fraud-console-4.jpg", "alt": "Case review: each signal behind the score, a map of the card's jump between cities, and a Cortex AI_COMPLETE briefing" },
-      { "src": "assets/packs/card-fraud-console-5.jpg", "alt": "Threshold tuning: fraud dollars caught vs. good payments declined at every threshold, on synthetic labeled history" },
-      { "src": "assets/packs/card-fraud-console-6.jpg", "alt": "Patterns: a common point of purchase across alerted cards, and a Cortex AI_AGG summary of analyst notes" }
+      {
+        "src": "assets/packs/card-fraud-console-1.jpg",
+        "alt": "概要：合成データによる本日の決済件数、アラート、リスク金額、パターン別の30日間のアラート推移"
+      },
+      {
+        "src": "assets/packs/card-fraud-console-2.jpg",
+        "alt": "ライブフィード：決済を再生し、到着時に SQL のウィンドウ関数と HAVERSINE でスコアリング"
+      },
+      {
+        "src": "assets/packs/card-fraud-console-3.jpg",
+        "alt": "アラートキュー：リスクの高い決済から順に表示し、カードテスティング・アカウント乗っ取り・移動不可能な取引で絞り込み可能"
+      },
+      {
+        "src": "assets/packs/card-fraud-console-4.jpg",
+        "alt": "案件レビュー：スコアの根拠となる各シグナル、カードの都市間移動を示す地図、Cortex AI_COMPLETE によるブリーフィング"
+      },
+      {
+        "src": "assets/packs/card-fraud-console-5.jpg",
+        "alt": "閾値チューニング：合成のラベル付き履歴に基づき、各閾値での不正捕捉額と正常決済の拒否件数を比較"
+      },
+      {
+        "src": "assets/packs/card-fraud-console-6.jpg",
+        "alt": "パターン：アラート対象カードに共通する利用加盟店（CPP）と、Cortex AI_AGG によるアナリストメモの要約"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-card-fraud-console/",
     "demoUrl": "https://sfc-gh-jacho.github.io/sfguide-card-fraud-console/try/",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-card-fraud-console",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本のカード会社・決済事業者では、割賦販売法やクレジットカード・セキュリティガイドラインで求められる不正利用対策、増加するEC上の番号盗用被害への対応の出発点として活用できる。日本で利用する際は、円建て、国内の加盟店業種や地名・地理情報、3-Dセキュア（EMV 3-DS）の認証結果などを考慮した合成データへの調整が必要。カード番号等の取り扱いはPCI DSSに準拠した設計とする旨を説明することが望ましい。"
   },
   {
     "id": "claims-intake-assistant",
-    "title": "Claims Intake and Triage Assistant",
-    "summary": "Help claims teams turn first notice of loss (FNOL) emails, forms, photos, and repair estimates into structured, triaged claims with an AI summary for every adjuster.",
+    "title": "保険金請求受付・トリアージ・アシスタント",
+    "titleEn": "Claims Intake and Triage Assistant",
+    "summary": "事故受付（FNOL）のメール、申請書、写真、修理見積書を構造化・トリアージ済みの請求案件に変換し、すべての損害査定担当者にAIによる要約を提供することで、保険金支払部門を支援。",
+    "summaryEn": "Help claims teams turn first notice of loss (FNOL) emails, forms, photos, and repair estimates into structured, triaged claims with an AI summary for every adjuster.",
     "industry": "Insurance",
     "function": "Claims",
     "outcome": "serve-clients",
-    "features": ["Cortex AI_PARSE_DOCUMENT", "Cortex AI_EXTRACT", "Cortex AI_CLASSIFY", "Cortex AI_COMPLETE", "Cortex Search", "Streams",
-      "Tasks", "Directory Tables", "Snowflake SQL"],
-    "tags": ["claims", "first notice of loss", "FNOL", "triage", "adjusters", "document AI", "SIU", "repair estimate", "claims management"],
+    "features": [
+      "Cortex AI_PARSE_DOCUMENT",
+      "Cortex AI_EXTRACT",
+      "Cortex AI_CLASSIFY",
+      "Cortex AI_COMPLETE",
+      "Cortex Search",
+      "Streams",
+      "Tasks",
+      "Directory Tables",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "claims",
+      "first notice of loss",
+      "FNOL",
+      "triage",
+      "adjusters",
+      "document AI",
+      "SIU",
+      "repair estimate",
+      "claims management",
+      "保険金請求",
+      "事故受付",
+      "損害査定",
+      "保険金支払",
+      "書類読取",
+      "OCR",
+      "不正請求",
+      "トリアージ",
+      "自動車保険"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/claims-intake-assistant-1.jpg", "alt": "Intake inbox: every incoming document with its AI_CLASSIFY type, extraction status and lowest AI_EXTRACT confidence, fed by a stage, stream and task" },
-      { "src": "assets/packs/claims-intake-assistant-2.jpg", "alt": "Claim file: the AI_PARSE_DOCUMENT source document with extracted values highlighted, AI_EXTRACT fields with confidence, and an AI_COMPLETE summary with an AI_CLASSIFY tier suggesting an SIU referral" },
-      { "src": "assets/packs/claims-intake-assistant-3.jpg", "alt": "Estimate check: AI_EXTRACT table extraction of repair line items shows the estimate total is $1,250 more than the line items" },
-      { "src": "assets/packs/claims-intake-assistant-4.jpg", "alt": "Triage board: fast track, standard, complex and SIU lanes from AI_CLASSIFY, with red-flag tags, suggested adjusters, adjuster workload and cycle-time charts" },
-      { "src": "assets/packs/claims-intake-assistant-5.jpg", "alt": "Ask the claims file: Cortex Search and AI_COMPLETE trace a claim's medical bills with numbered citations" },
-      { "src": "assets/packs/claims-intake-assistant-6.jpg", "alt": "Damage photo: AI_COMPLETE describes a windshield crack in a synthetic illustration for a fast-track glass claim" }
+      {
+        "src": "assets/packs/claims-intake-assistant-1.jpg",
+        "alt": "受付インボックス：受信した各書類の AI_CLASSIFY による種別、抽出ステータス、AI_EXTRACT の最低信頼度を表示（ステージ、ストリーム、タスクで取り込み）"
+      },
+      {
+        "src": "assets/packs/claims-intake-assistant-2.jpg",
+        "alt": "請求ファイル：AI_PARSE_DOCUMENT で読み込んだ原本書類と抽出値のハイライト、信頼度付きの AI_EXTRACT 項目、AI_COMPLETE による要約と、SIU（特別調査部門）への回付を示唆する AI_CLASSIFY のティア"
+      },
+      {
+        "src": "assets/packs/claims-intake-assistant-3.jpg",
+        "alt": "見積チェック：AI_EXTRACT による修理明細の表抽出で、見積合計が明細合計より1,250ドル多いことを検出"
+      },
+      {
+        "src": "assets/packs/claims-intake-assistant-4.jpg",
+        "alt": "トリアージボード：AI_CLASSIFY による迅速処理・標準・複雑・SIUのレーン、要注意タグ、推奨査定担当者、担当者の業務量と処理日数のチャート"
+      },
+      {
+        "src": "assets/packs/claims-intake-assistant-5.jpg",
+        "alt": "請求ファイルに質問：Cortex Search と AI_COMPLETE が、番号付きの引用とともに請求案件の医療費請求書を追跡"
+      },
+      {
+        "src": "assets/packs/claims-intake-assistant-6.jpg",
+        "alt": "損害写真：迅速処理のガラス破損請求で、AI_COMPLETE が合成イラストのフロントガラスのひび割れを説明"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-claims-intake-assistant/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-claims-intake-assistant/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-claims-intake-assistant",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本の損害保険会社では、事故受付から損害調査・保険金支払までの迅速化や、保険業法・監督指針で求められる適切な保険金支払管理態勢の強化の出発点として活用できる。日本で利用する際は、円建て、日本語の事故報告書・修理見積書・診療報酬明細書などの国内書式、日本語メールを用いた合成データへの調整と、日本語書類での抽出精度の確認が必要。不正請求の疑い案件の回付先も国内の社内調査体制に合わせて見直すことが望ましい。"
   },
   {
     "id": "underwriting-submission-intelligence",
-    "title": "Underwriting Submission Intelligence",
-    "summary": "Help commercial underwriters clear submission backlogs by extracting broker submissions, checking appetite and completeness, and prioritizing the best-fit risks.",
+    "title": "企業保険 引受申込インテリジェンス",
+    "titleEn": "Underwriting Submission Intelligence",
+    "summary": "ブローカーからの引受申込書類の抽出、引受方針（アペタイト）と書類の充足性の確認、適合度の高いリスクの優先順位付けにより、企業保険のアンダーライターが申込の滞留を解消できるよう支援。",
+    "summaryEn": "Help commercial underwriters clear submission backlogs by extracting broker submissions, checking appetite and completeness, and prioritizing the best-fit risks.",
     "industry": "Insurance",
     "function": "Underwriting",
     "outcome": "manage-risk",
@@ -266,255 +723,643 @@
       "loss runs",
       "document extraction",
       "accumulation",
-      "coastal exposure"
+      "coastal exposure",
+      "企業保険",
+      "アンダーライティング",
+      "引受審査",
+      "保険ブローカー",
+      "代理店",
+      "書類読取",
+      "集積リスク",
+      "自然災害",
+      "火災保険"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/underwriting-submission-intelligence-1.jpg",
-        "alt": "Morning docket: 136 waiting submissions with KPIs, intake chart, appetite donut, and a work queue ranked by fit score from AI_EXTRACT, AI_CLASSIFY, and the SUBMISSION_SCORES view"
+        "alt": "朝の案件一覧：未処理の申込136件のKPI、受付件数チャート、アペタイトのドーナツチャート、AI_EXTRACT・AI_CLASSIFY・SUBMISSION_SCORES ビューによる適合スコア順の作業キュー"
       },
       {
         "src": "assets/packs/underwriting-submission-intelligence-2.jpg",
-        "alt": "Submission file: the broker application parsed with AI_PARSE_DOCUMENT, AI_EXTRACT fields, and AI_CLASSIFY flagging a fireworks class as out of appetite, capping the fit score at 15"
+        "alt": "申込ファイル：AI_PARSE_DOCUMENT で解析したブローカーの申込書と AI_EXTRACT の項目。AI_CLASSIFY が花火業種を引受方針外と判定し、適合スコアの上限を15に設定"
       },
       {
         "src": "assets/packs/underwriting-submission-intelligence-3.jpg",
-        "alt": "Underwriting memo drafted by AI_COMPLETE with Cortex Search appetite-guide passages, beside the fit-score breakdown and decision actions"
+        "alt": "AI_COMPLETE が Cortex Search による引受ガイドの該当箇所をもとに作成した引受メモを、適合スコアの内訳と判断アクションの横に表示"
       },
       {
         "src": "assets/packs/underwriting-submission-intelligence-4.jpg",
-        "alt": "Appetite and completeness check with Cortex Search guide passages, a missing five-year loss run, and an editable AI_COMPLETE broker email asking for it"
+        "alt": "Cortex Search のガイド該当箇所による引受方針・充足性チェック。5年分の損害実績（ロスラン）の欠落を検出し、提出を依頼するブローカー宛てメールを AI_COMPLETE で作成・編集可能"
       },
       {
         "src": "assets/packs/underwriting-submission-intelligence-5.jpg",
-        "alt": "Portfolio fit: new coastal hotel locations on an exposure map with distance to coast and coastal TIV share from ST_DISTANCE, ST_DWITHIN, and H3"
+        "alt": "ポートフォリオ適合性：新規の沿岸部ホテル物件をエクスポージャーマップに表示し、ST_DISTANCE・ST_DWITHIN・H3 による海岸からの距離と沿岸部の保険価額（TIV）比率を算出"
       },
       {
         "src": "assets/packs/underwriting-submission-intelligence-6.jpg",
-        "alt": "Ask the desk: a Cortex Agent answers a pipeline question with Cortex Analyst SQL on the SUBMISSIONS_SV semantic view, with the results table"
+        "alt": "デスクに質問：Cortex Agent が SUBMISSIONS_SV Semantic View 上の Cortex Analyst によるSQLでパイプラインに関する質問に回答し、結果表を表示"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-underwriting-submission-intelligence/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-underwriting-submission-intelligence/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-underwriting-submission-intelligence",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本の損害保険会社では、企業向け火災保険・賠償責任保険などの引受審査の効率化や、代理店・ブローカー経由の申込案件の優先順位付けの出発点として活用できる。日本で利用する際は、円建て、日本語の申込書・告知書や国内の業種区分、地震・台風・水災など国内の自然災害リスクを考慮した集積管理（ハザードマップとの組み合わせ等）に合わせた合成データへの調整が必要。日本ではブローカーより代理店経由が主流である点も踏まえてシナリオを見直すことが望ましい。"
   },
   {
     "id": "trade-surveillance",
-    "title": "Trade Surveillance",
-    "summary": "Surface wash trades, spoofing, front-running, and marking the close in a day of orders, with a plain-English explanation behind every alert.",
+    "title": "売買審査（不公正取引監視）",
+    "titleEn": "Trade Surveillance",
+    "summary": "1日分の注文から、仮装売買（ウォッシュトレード）、見せ玉（スプーフィング）、フロントランニング、終値関与を検出し、すべてのアラートに平易な言葉による説明を付与。",
+    "summaryEn": "Surface wash trades, spoofing, front-running, and marking the close in a day of orders, with a plain-English explanation behind every alert.",
     "industry": "Capital Markets",
     "function": "Compliance",
     "outcome": "catch-financial-crime",
-    "features": ["MATCH_RECOGNIZE", "Dynamic Tables", "Dynamic Data Masking", "Snowflake SQL"],
-    "tags": ["market abuse", "trading", "orders", "market conduct", "alerts"],
+    "features": [
+      "MATCH_RECOGNIZE",
+      "Dynamic Tables",
+      "Dynamic Data Masking",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "market abuse",
+      "trading",
+      "orders",
+      "market conduct",
+      "alerts",
+      "売買審査",
+      "不公正取引",
+      "相場操縦",
+      "見せ玉",
+      "仮装売買",
+      "インサイダー取引",
+      "金商法",
+      "取引監視",
+      "証券会社"
+    ],
     "setup": "snowflake",
     "images": [
-      { "src": "assets/packs/trade-surveillance-1.jpg", "alt": "Overview: explainable surveillance of 200,000 orders across four market-abuse rules" },
-      { "src": "assets/packs/trade-surveillance-2.jpg", "alt": "MATCH_RECOGNIZE: spoofing sequences found as a pattern over orders, with a plain-English explanation" },
-      { "src": "assets/packs/trade-surveillance-3.jpg", "alt": "Consolidated alert queue: 200,055 orders reduced to 12 planted cases on this synthetic data" },
-      { "src": "assets/packs/trade-surveillance-4.jpg", "alt": "Case investigation: the exact order-and-cancel timeline behind a spoofing alert" },
-      { "src": "assets/packs/trade-surveillance-5.jpg", "alt": "Dynamic Table: the alert queue refreshes itself as new orders land" },
-      { "src": "assets/packs/trade-surveillance-6.jpg", "alt": "Dynamic Data Masking: analysts see trader IDs; reviewers see consistent pseudonyms" }
+      {
+        "src": "assets/packs/trade-surveillance-1.jpg",
+        "alt": "概要：4つの相場操縦等ルールによる、20万件の注文に対する説明可能な監視"
+      },
+      {
+        "src": "assets/packs/trade-surveillance-2.jpg",
+        "alt": "MATCH_RECOGNIZE：注文に対するパターンとして見せ玉のシーケンスを検出し、平易な説明を付与"
+      },
+      {
+        "src": "assets/packs/trade-surveillance-3.jpg",
+        "alt": "統合アラートキュー：この合成データでは200,055件の注文を、埋め込んだ12件の事例に絞り込み"
+      },
+      {
+        "src": "assets/packs/trade-surveillance-4.jpg",
+        "alt": "案件調査：見せ玉アラートの根拠となる正確な発注・取消のタイムライン"
+      },
+      {
+        "src": "assets/packs/trade-surveillance-5.jpg",
+        "alt": "Dynamic Table：新しい注文の到着に応じてアラートキューが自動更新"
+      },
+      {
+        "src": "assets/packs/trade-surveillance-6.jpg",
+        "alt": "Dynamic Data Masking：アナリストにはトレーダーIDが表示され、レビュアーには一貫した仮名が表示"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-trade-surveillance/",
     "demoUrl": "",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-trade-surveillance",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本の証券会社では、金融商品取引法で禁止される相場操縦（仮装売買・見せ玉等）やフロントランニングの検知など、日本証券業協会の規則や日本取引所自主規制法人の考査を踏まえた売買審査業務の高度化の出発点として活用できる。日本で利用する際は、東証の銘柄コード・呼値単位・取引時間（板寄せ・ザラ場、引け条件）など国内市場の仕組みに合わせた合成データとルール閾値への調整が必要。審査結果の説明文も日本語の審査記録として利用できる形に調整することが望ましい。"
   },
   {
     "id": "client-data-entitlements",
-    "title": "Client Data Entitlements",
-    "summary": "Serve one wealth-management dataset to advisors, branch managers, compliance, and an external research partner, with each audience's access enforced on the data itself.",
+    "title": "顧客データのアクセス権限管理",
+    "titleEn": "Client Data Entitlements",
+    "summary": "1つのウェルスマネジメント用データセットを、アドバイザー、支店長、コンプライアンス部門、外部リサーチパートナーに提供することを支援。各利用者のアクセス制御はデータそのものに適用される。",
+    "summaryEn": "Serve one wealth-management dataset to advisors, branch managers, compliance, and an external research partner, with each audience's access enforced on the data itself.",
     "industry": "Wealth Management",
     "function": "Compliance",
     "outcome": "prove-compliance",
-    "features": ["Row Access Policies", "Dynamic Data Masking", "Tag-based Masking", "Aggregation Policies", "Secure Views"],
-    "tags": ["entitlements", "data governance", "advisors", "client data", "privacy", "research sharing"],
+    "features": [
+      "Row Access Policies",
+      "Dynamic Data Masking",
+      "Tag-based Masking",
+      "Aggregation Policies",
+      "Secure Views"
+    ],
+    "tags": [
+      "entitlements",
+      "data governance",
+      "advisors",
+      "client data",
+      "privacy",
+      "research sharing",
+      "アクセス制御",
+      "データガバナンス",
+      "マスキング",
+      "行レベルセキュリティ",
+      "ウェルスマネジメント",
+      "顧客情報保護",
+      "匿名化",
+      "外部データ共有",
+      "権限管理"
+    ],
     "setup": "snowflake",
     "images": [
-      { "src": "assets/packs/client-data-entitlements-1.jpg", "alt": "Overview: one wealth dataset for advisors, branch managers, compliance, and a research partner" },
-      { "src": "assets/packs/client-data-entitlements-2.jpg", "alt": "Row access policy driven by a mapping table: 50, 100, or 300 clients visible by role" },
-      { "src": "assets/packs/client-data-entitlements-3.jpg", "alt": "Masking and banding: the same client as each role sees them, with net worth banded" },
-      { "src": "assets/packs/client-data-entitlements-4.jpg", "alt": "Tag-based masking: a newly tagged column is protected the moment it arrives" },
-      { "src": "assets/packs/client-data-entitlements-5.jpg", "alt": "Aggregation policy: row-level partner queries blocked, grouped queries of 10+ clients allowed" },
-      { "src": "assets/packs/client-data-entitlements-6.jpg", "alt": "Secure view: de-identified sector exposure for the partner, with direct table access blocked" }
+      {
+        "src": "assets/packs/client-data-entitlements-1.jpg",
+        "alt": "概要：アドバイザー、支店長、コンプライアンス部門、リサーチパートナー向けの1つのウェルスデータセット"
+      },
+      {
+        "src": "assets/packs/client-data-entitlements-2.jpg",
+        "alt": "マッピングテーブルで制御する Row Access Policy：ロールに応じて50・100・300名の顧客が表示"
+      },
+      {
+        "src": "assets/packs/client-data-entitlements-3.jpg",
+        "alt": "マスキングとバンディング：同じ顧客を各ロールから見た表示、純資産はレンジ表示"
+      },
+      {
+        "src": "assets/packs/client-data-entitlements-4.jpg",
+        "alt": "タグベースのマスキング：新たにタグ付けされた列は追加された瞬間から保護"
+      },
+      {
+        "src": "assets/packs/client-data-entitlements-5.jpg",
+        "alt": "Aggregation Policy：パートナーの行レベルの照会はブロックし、10名以上の顧客を集計した照会のみ許可"
+      },
+      {
+        "src": "assets/packs/client-data-entitlements-6.jpg",
+        "alt": "Secure View：パートナー向けに匿名化したセクター別エクスポージャーを提供し、テーブルへの直接アクセスはブロック"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-fsi-client-entitlements/",
     "demoUrl": "",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-fsi-client-entitlements",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "個人情報保護法や金融分野における個人情報保護に関するガイドライン、FISC安全対策基準で求められるアクセス管理・最小権限の考え方を、データ側のポリシーで一元的に実装する例として活用できる。営業店・本部・コンプライアンス・外部委託先といった日本の組織構成に合わせたロール設計や、外部提供時の匿名化・集計制御の説明に適する。日本で利用する際は、顧客名・住所等の日本語データ、円建ての資産額、日本の支店体系に合わせた合成データへの置き換えが必要。"
   },
   {
     "id": "regulatory-qa-mcp",
     "featured": 2,
-    "title": "Regulatory Q&A Desk",
-    "summary": "Help compliance teams check internal policies against regulations through a Snowflake-managed MCP server, with cited answers, AI gap verdicts, control-testing questions, and remediation tickets that a person approves, all governed by each caller's role.",
+    "title": "規制Q&Aデスク（MCP）",
+    "titleEn": "Regulatory Q&A Desk",
+    "summary": "Snowflake-managed MCP サーバーを通じて、コンプライアンス部門が社内規程と規制を照合することを支援。出典付き回答、AIによるギャップ判定、統制テスト用の質問、担当者が承認する是正チケットを提供し、すべて呼び出し元のロールに基づき統制される。",
+    "summaryEn": "Help compliance teams check internal policies against regulations through a Snowflake-managed MCP server, with cited answers, AI gap verdicts, control-testing questions, and remediation tickets that a person approves, all governed by each caller's role.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "prove-compliance",
-    "features": ["Snowflake-managed MCP Server", "Cortex Search", "Cortex Analyst", "Cortex AI_COMPLETE", "Row Access Policies", "Streamlit in Snowflake"],
-    "tags": ["MCP", "model context protocol", "regulations", "policy gaps", "control testing", "remediation", "agents", "AI governance"],
+    "features": [
+      "Snowflake-managed MCP Server",
+      "Cortex Search",
+      "Cortex Analyst",
+      "Cortex AI_COMPLETE",
+      "Row Access Policies",
+      "Streamlit in Snowflake"
+    ],
+    "tags": [
+      "MCP",
+      "model context protocol",
+      "regulations",
+      "policy gaps",
+      "control testing",
+      "remediation",
+      "agents",
+      "AI governance",
+      "規制対応",
+      "コンプライアンス",
+      "社内規程",
+      "ギャップ分析",
+      "RegTech",
+      "監査ログ",
+      "統制テスト",
+      "生成AI"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/regulatory-qa-mcp-1.jpg", "alt": "Overview: one Snowflake-managed MCP server exposing two Cortex Search services, Cortex Analyst, a gap UDF and a ticket procedure" },
-      { "src": "assets/packs/regulatory-qa-mcp-2.jpg", "alt": "Ask the desk: a cited gap verdict, the 72-hour rule beside a 7-day policy, from Cortex Search and an AI_COMPLETE tool" },
-      { "src": "assets/packs/regulatory-qa-mcp-3.jpg", "alt": "MCP inspector: each JSON-RPC tools/call request and streamed response, with status, latency and size" },
-      { "src": "assets/packs/regulatory-qa-mcp-4.jpg", "alt": "Approval gate: a person approves each ticket call, and Snowflake still refuses it for a role without the grant" },
-      { "src": "assets/packs/regulatory-qa-mcp-5.jpg", "alt": "Roles and tool grants: which tools each role can list and call, and the grants behind them" },
-      { "src": "assets/packs/regulatory-qa-mcp-6.jpg", "alt": "Audit: what each tool call returned to the client, call by call, and the MCP audit log" }
+      {
+        "src": "assets/packs/regulatory-qa-mcp-1.jpg",
+        "alt": "概要：2つの Cortex Search サービス、Cortex Analyst、ギャップ判定UDF、チケット作成プロシージャを公開する1つの Snowflake-managed MCP サーバー"
+      },
+      {
+        "src": "assets/packs/regulatory-qa-mcp-2.jpg",
+        "alt": "デスクへの質問：Cortex Search と AI_COMPLETE ツールによる出典付きギャップ判定。72時間ルールと7日間の社内規程を並べて比較"
+      },
+      {
+        "src": "assets/packs/regulatory-qa-mcp-3.jpg",
+        "alt": "MCP インスペクター：各 JSON-RPC tools/call リクエストとストリーミング応答を、ステータス・レイテンシ・サイズとともに表示"
+      },
+      {
+        "src": "assets/packs/regulatory-qa-mcp-4.jpg",
+        "alt": "承認ゲート：各チケット作成の呼び出しを担当者が承認し、権限のないロールの場合は Snowflake 側でも拒否"
+      },
+      {
+        "src": "assets/packs/regulatory-qa-mcp-5.jpg",
+        "alt": "ロールとツール権限：各ロールが一覧表示・呼び出しできるツールと、その根拠となる権限付与"
+      },
+      {
+        "src": "assets/packs/regulatory-qa-mcp-6.jpg",
+        "alt": "監査：各ツール呼び出しがクライアントに返した内容の呼び出し単位の記録と MCP 監査ログ"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jacho.github.io/sfguide-regulatory-qa-mcp/",
     "demoUrl": "https://sfc-gh-jacho.github.io/sfguide-regulatory-qa-mcp/try/",
     "repoUrl": "https://github.com/sfc-gh-jacho/sfguide-regulatory-qa-mcp",
     "author": "Janet Cho",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "金融庁の監督指針やガイドライン、FISC安全対策基準、金融分野におけるサイバーセキュリティに関するガイドラインなどと社内規程の差分確認や、内部監査・統制テストの準備に応用できる。例示の「72時間ルール」のような報告期限は米国規制を想定しているため、日本向けには国内の報告・届出義務等に置き換える必要がある。日本で利用する際は、日本語の規制文書・社内規程を Cortex Search に取り込み、日本語での質問・回答となるよう調整が必要。"
   },
   {
     "id": "wealth-advisor-assistant",
-    "title": "Wealth Advisor Assistant",
-    "summary": "Help advisors start each day with ranked next best actions, prepare for client meetings, and ask an AI coach that only sees their own clients.",
+    "title": "ウェルスアドバイザー・アシスタント",
+    "titleEn": "Wealth Advisor Assistant",
+    "summary": "アドバイザーが優先度順のネクスト・ベスト・アクション（NBA）で1日を始め、顧客面談の準備を行い、自分の担当顧客のみを参照するAIコーチに質問できるよう支援。",
+    "summaryEn": "Help advisors start each day with ranked next best actions, prepare for client meetings, and ask an AI coach that only sees their own clients.",
     "industry": "Wealth Management",
     "function": "Advisory",
     "outcome": "serve-clients",
-    "features": ["Cortex Agents", "Cortex Analyst", "Semantic Views", "Cortex Search", "Cortex AI_COMPLETE", "Sentiment Analysis", "Row Access Policies", "Snowflake SQL"],
-    "tags": ["wealth", "next best action", "advisor", "meeting prep", "attrition", "RMD", "cash drag", "concentration"],
+    "features": [
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Semantic Views",
+      "Cortex Search",
+      "Cortex AI_COMPLETE",
+      "Sentiment Analysis",
+      "Row Access Policies",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "wealth",
+      "next best action",
+      "advisor",
+      "meeting prep",
+      "attrition",
+      "RMD",
+      "cash drag",
+      "concentration",
+      "ウェルスマネジメント",
+      "NBA",
+      "ネクストベストアクション",
+      "営業支援",
+      "富裕層営業",
+      "面談準備",
+      "AIアシスタント",
+      "預り資産",
+      "顧客本位"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/wealth-advisor-assistant-1.jpg", "alt": "Morning brief: top next best actions ranked by priority, from rules materialized in Snowflake SQL" },
-      { "src": "assets/packs/wealth-advisor-assistant-2.jpg", "alt": "Ask as all three: one Cortex Agent question as Advisor A, Advisor B, and the branch manager, each scoped by row access policies" },
-      { "src": "assets/packs/wealth-advisor-assistant-3.jpg", "alt": "Client prep: holdings, concentration, and allocation drift, with an AI_COMPLETE meeting agenda" },
-      { "src": "assets/packs/wealth-advisor-assistant-4.jpg", "alt": "Coach: a Cortex Agent answers book questions through Cortex Analyst on a semantic view, limited to the advisor's own clients" },
-      { "src": "assets/packs/wealth-advisor-assistant-5.jpg", "alt": "Supervision log: append-only record of every AI interaction, with Cortex Guard flags and agent traces" },
-      { "src": "assets/packs/wealth-advisor-assistant-6.jpg", "alt": "Book overview: AUM trend, net flows, segmentation, and allocation drift for one advisor's book" }
+      {
+        "src": "assets/packs/wealth-advisor-assistant-1.jpg",
+        "alt": "モーニングブリーフ：Snowflake SQL でマテリアライズしたルールに基づき、優先度順に並べた上位のネクスト・ベスト・アクション"
+      },
+      {
+        "src": "assets/packs/wealth-advisor-assistant-2.jpg",
+        "alt": "3者として質問：同じ Cortex Agent への質問をアドバイザーA、アドバイザーB、支店長として実行し、それぞれ Row Access Policy で範囲を制限"
+      },
+      {
+        "src": "assets/packs/wealth-advisor-assistant-3.jpg",
+        "alt": "顧客面談の準備：保有資産、集中度、資産配分の乖離と、AI_COMPLETE による面談アジェンダ"
+      },
+      {
+        "src": "assets/packs/wealth-advisor-assistant-4.jpg",
+        "alt": "コーチ：Cortex Agent が Semantic View 上の Cortex Analyst を通じて担当顧客に関する質問に回答（アドバイザー自身の顧客に限定）"
+      },
+      {
+        "src": "assets/packs/wealth-advisor-assistant-5.jpg",
+        "alt": "モニタリングログ：すべてのAIとのやり取りを追記専用で記録し、Cortex Guard のフラグとエージェントのトレースを保持"
+      },
+      {
+        "src": "assets/packs/wealth-advisor-assistant-6.jpg",
+        "alt": "担当顧客の概要：1人のアドバイザーの預り資産（AUM）推移、純資金流入、セグメント、資産配分の乖離"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-wealth-advisor-assistant/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-wealth-advisor-assistant/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-wealth-advisor-assistant",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "証券会社・銀行の富裕層営業やリテール営業における提案準備、顧客本位の業務運営を意識した提案の質向上に活用できる。AIとのやり取りを記録するモニタリングログは、金商法上の適合性原則や勧誘管理の観点での営業モニタリングの説明材料になる。日本で利用する際は、円建て資産、国内の投資信託・株式等の商品体系、日本語の面談メモ・アジェンダに合わせたデータ調整が必要。"
   },
   {
     "id": "cyber-risk-copilot",
-    "title": "Cyber Risk Copilot",
-    "summary": "Help security leaders and control owners ask plain-English questions about cyber posture, exposure, ownership, and remediation status, with answers tied to governed data and cited policy text.",
+    "title": "サイバーリスク・コパイロット",
+    "titleEn": "Cyber Risk Copilot",
+    "summary": "セキュリティ責任者や統制オーナーが、サイバー態勢、エクスポージャー、責任者、是正状況について平易な言葉で質問できるよう支援。回答は統制されたデータと出典付きのポリシー文書に基づく。",
+    "summaryEn": "Help security leaders and control owners ask plain-English questions about cyber posture, exposure, ownership, and remediation status, with answers tied to governed data and cited policy text.",
     "industry": "Financial Services",
     "function": "Risk",
     "outcome": "manage-risk",
-    "features": ["Cortex Agents", "Cortex Analyst", "Cortex Search", "Semantic Views", "Streamlit", "Snowflake SQL"],
-    "tags": ["cybersecurity", "security posture", "copilot", "natural language", "control owners", "vulnerability management", "remediation", "SLA"],
+    "features": [
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Cortex Search",
+      "Semantic Views",
+      "Streamlit",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "cybersecurity",
+      "security posture",
+      "copilot",
+      "natural language",
+      "control owners",
+      "vulnerability management",
+      "remediation",
+      "SLA",
+      "サイバーセキュリティ",
+      "サイバーリスク",
+      "脆弱性管理",
+      "セキュリティ態勢",
+      "経営報告",
+      "生成AI",
+      "ポリシー検索"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/cyber-risk-copilot-1.jpg", "alt": "Posture overview: open findings, open critical, SLA breach rate and age, with headline numbers from a semantic view" },
-      { "src": "assets/packs/cyber-risk-copilot-2.jpg", "alt": "Services and findings: services ranked by open critical findings, with a priority list for the selected service" },
-      { "src": "assets/packs/cyber-risk-copilot-3.jpg", "alt": "Ask the copilot in Snowflake mode: a Cortex Agent answers a remediation-deadline question with policy text found by Cortex Search" },
-      { "src": "assets/packs/cyber-risk-copilot-4.jpg", "alt": "Ask the copilot in sample mode: a ranked data answer and cited policy sources, labelled Sample AI response" }
+      {
+        "src": "assets/packs/cyber-risk-copilot-1.jpg",
+        "alt": "態勢の概要：未対応の検出事項、未対応の重大事項、SLA超過率と経過日数。主要指標は Semantic View から取得"
+      },
+      {
+        "src": "assets/packs/cyber-risk-copilot-2.jpg",
+        "alt": "サービスと検出事項：未対応の重大事項数でランク付けしたサービスと、選択したサービスの優先対応リスト"
+      },
+      {
+        "src": "assets/packs/cyber-risk-copilot-3.jpg",
+        "alt": "Snowflake モードでのコパイロットへの質問：Cortex Agent が是正期限に関する質問に、Cortex Search で検索したポリシー文書を添えて回答"
+      },
+      {
+        "src": "assets/packs/cyber-risk-copilot-4.jpg",
+        "alt": "サンプルモードでのコパイロットへの質問：ランク付けされたデータ回答と出典付きのポリシー情報（Sample AI response と表示）"
+      }
     ],
     "pagesUrl": "https://sfc-gh-siprasad.github.io/sfguide-cyber-risk-copilot/",
     "demoUrl": "https://sfc-gh-siprasad.github.io/sfguide-cyber-risk-copilot/try/",
     "repoUrl": "https://github.com/sfc-gh-siprasad/sfguide-cyber-risk-copilot",
     "author": "Siddharth Prasad",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "金融庁の「金融分野におけるサイバーセキュリティに関するガイドライン」で求められる経営陣によるサイバーリスクの把握や、態勢の可視化・報告の効率化に活用できる。FISC安全対策基準や社内のセキュリティ規程を参照ポリシーとして検索対象にすることで、是正期限などの質問に根拠付きで答える構成にできる。日本で利用する際は、日本語の社内規程・ガイドライン文書、日本の組織名・システム名に合わせた合成データへの置き換えが必要。"
   },
   {
     "id": "cyber-remediation-prioritization",
-    "title": "Cyber Remediation Prioritization",
-    "summary": "Help vulnerability remediation teams decide what to fix first: rank open findings by an explainable risk score that combines severity, exploitability, exposure, business tier and deadline pressure, then plan a week of work around the hours available.",
+    "title": "サイバー脆弱性是正の優先順位付け",
+    "titleEn": "Cyber Remediation Prioritization",
+    "summary": "脆弱性是正チームが何から対処すべきか判断できるよう支援。重大度、悪用可能性、露出度、業務上の重要度、期限の切迫度を組み合わせた説明可能なリスクスコアで未対応の検出事項を順位付けし、利用可能な工数に基づいて1週間の作業を計画する。",
+    "summaryEn": "Help vulnerability remediation teams decide what to fix first: rank open findings by an explainable risk score that combines severity, exploitability, exposure, business tier and deadline pressure, then plan a week of work around the hours available.",
     "industry": "Banking",
     "function": "Risk",
     "outcome": "manage-risk",
-    "features": ["Dynamic Tables", "Cortex AI_COMPLETE", "Streamlit", "Snowflake SQL"],
-    "tags": ["cybersecurity", "vulnerability management", "risk scoring", "remediation", "attack surface", "capacity planning", "known exploited", "SLA"],
+    "features": [
+      "Dynamic Tables",
+      "Cortex AI_COMPLETE",
+      "Streamlit",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "cybersecurity",
+      "vulnerability management",
+      "risk scoring",
+      "remediation",
+      "attack surface",
+      "capacity planning",
+      "known exploited",
+      "SLA",
+      "脆弱性管理",
+      "パッチ管理",
+      "リスクスコアリング",
+      "優先順位付け",
+      "サイバーセキュリティ",
+      "工数計画",
+      "是正対応",
+      "説明可能性"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/cyber-remediation-prioritization-1.jpg", "alt": "Priority queue: open findings ranked by an explainable risk score, with filters, tunable weights and risk by service, kept current by a Dynamic Table" },
-      { "src": "assets/packs/cyber-remediation-prioritization-2.jpg", "alt": "Finding detail in Snowflake mode: points per scoring factor and a recommended next action written by Cortex AI_COMPLETE" },
-      { "src": "assets/packs/cyber-remediation-prioritization-3.jpg", "alt": "Capacity planner: what 80 hours clears when the queue is ordered by severity only, risk score, or risk per hour" },
-      { "src": "assets/packs/cyber-remediation-prioritization-4.jpg", "alt": "Finding detail in sample mode: score breakdown, context and a templated recommendation labelled Sample AI response" }
+      {
+        "src": "assets/packs/cyber-remediation-prioritization-1.jpg",
+        "alt": "優先度キュー：説明可能なリスクスコアで順位付けした未対応の検出事項。フィルター、調整可能な重み、サービス別リスクを備え、Dynamic Table で常に最新化"
+      },
+      {
+        "src": "assets/packs/cyber-remediation-prioritization-2.jpg",
+        "alt": "Snowflake モードでの検出事項の詳細：スコア要素ごとの点数と、Cortex AI_COMPLETE が作成した推奨次アクション"
+      },
+      {
+        "src": "assets/packs/cyber-remediation-prioritization-3.jpg",
+        "alt": "キャパシティプランナー：重大度のみ、リスクスコア、時間当たりリスクの各順序でキューを並べた場合に、80時間で解消できる範囲"
+      },
+      {
+        "src": "assets/packs/cyber-remediation-prioritization-4.jpg",
+        "alt": "サンプルモードでの検出事項の詳細：スコア内訳、背景情報、テンプレートによる推奨事項（Sample AI response と表示）"
+      }
     ],
     "pagesUrl": "https://sfc-gh-siprasad.github.io/sfguide-cyber-remediation-prioritization/",
     "demoUrl": "https://sfc-gh-siprasad.github.io/sfguide-cyber-remediation-prioritization/try/",
     "repoUrl": "https://github.com/sfc-gh-siprasad/sfguide-cyber-remediation-prioritization",
     "author": "Siddharth Prasad",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "「金融分野におけるサイバーセキュリティに関するガイドライン」等で求められる脆弱性管理を、限られた人員でリスクベースに進める際の判断材料として活用できる。業務上の重要度（ビジネスティア）には、勘定系など重要な業務・システムの区分を当てはめると日本の金融機関でも説明しやすい。日本で利用する際は、国内のシステム・サービス名、日本語の推奨アクション文面、自社のSLA基準に合わせたデータ調整が必要。"
   },
   {
     "id": "auto-finance-portfolio-analytics",
     "featured": 1,
-    "title": "Auto Finance Portfolio Analytics",
-    "summary": "Help auto lending teams spot delinquency and vintage losses early, work collections by roll risk, and catch dealer first-payment defaults, all on one governed semantic layer.",
+    "title": "オートローン ポートフォリオ分析",
+    "titleEn": "Auto Finance Portfolio Analytics",
+    "summary": "自動車ローン部門が延滞とビンテージ別損失を早期に把握し、遷移（ロール）リスクに基づいて督促を行い、販売店ごとの初回支払不履行を検知できるよう支援。すべて1つの統制されたセマンティックレイヤー上で実現。",
+    "summaryEn": "Help auto lending teams spot delinquency and vintage losses early, work collections by roll risk, and catch dealer first-payment defaults, all on one governed semantic layer.",
     "industry": "Banking",
     "function": "Risk",
     "outcome": "manage-risk",
-    "features": ["Semantic Views", "Cortex Analyst", "Cortex Agents", "Cortex AI_COMPLETE"],
-    "tags": ["auto finance", "auto lending", "delinquency", "vintage analysis", "roll rates", "collections", "dealer performance", "first-payment default", "operations", "finance"],
+    "features": [
+      "Semantic Views",
+      "Cortex Analyst",
+      "Cortex Agents",
+      "Cortex AI_COMPLETE"
+    ],
+    "tags": [
+      "auto finance",
+      "auto lending",
+      "delinquency",
+      "vintage analysis",
+      "roll rates",
+      "collections",
+      "dealer performance",
+      "first-payment default",
+      "operations",
+      "finance",
+      "オートローン",
+      "オートクレジット",
+      "自動車ローン",
+      "延滞管理",
+      "督促",
+      "ビンテージ分析",
+      "ロールレート",
+      "加盟店管理",
+      "信用リスク"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/auto-finance-portfolio-analytics-1.jpg", "alt": "Portfolio overview: funded contracts, open balance, collections queue size, October 2026 KPIs including 30+ DPD and annualized charge-offs, and trend charts" },
-      { "src": "assets/packs/auto-finance-portfolio-analytics-2.jpg", "alt": "Credit and portfolio risk: cumulative charge-offs by vintage, a used 84-month segment check, a roll-rate matrix, and origination mix" },
-      { "src": "assets/packs/auto-finance-portfolio-analytics-3.jpg", "alt": "Collections work queue: early-delinquency accounts ranked by a transparent roll-risk score, with balance, status history, and loan details" },
-      { "src": "assets/packs/auto-finance-portfolio-analytics-4.jpg", "alt": "Account view: roll-risk score parts, payment history, an AI_COMPLETE call summary, and a form to assign a collector or record a promise to pay" },
-      { "src": "assets/packs/auto-finance-portfolio-analytics-5.jpg", "alt": "Dealer drill-down: first-payment defaults by funded month jumping in 2026, a Flag for review action, and an AI_COMPLETE narrative" },
-      { "src": "assets/packs/auto-finance-portfolio-analytics-6.jpg", "alt": "Ask the portfolio: Cortex Analyst via a Cortex Agent answers which dealers have the highest first-payment default rate, using a verified query" },
-      { "src": "assets/packs/auto-finance-portfolio-analytics-7.jpg", "alt": "Dealer performance: watchlist of first-payment defaults and year-over-year decline-rate rises across 1,500 dealers" }
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-1.jpg",
+        "alt": "ポートフォリオ概要：実行済み契約数、残高、督促キュー件数、30日以上延滞や年率換算の償却を含む2026年10月のKPIと推移グラフ"
+      },
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-2.jpg",
+        "alt": "信用・ポートフォリオリスク：ビンテージ別の累積償却、中古車84か月セグメントの確認、ロールレートマトリクス、実行構成"
+      },
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-3.jpg",
+        "alt": "督促ワークキュー：透明性のあるロールリスクスコアで順位付けした初期延滞口座と、残高、ステータス履歴、ローン詳細"
+      },
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-4.jpg",
+        "alt": "口座ビュー：ロールリスクスコアの内訳、支払履歴、AI_COMPLETE による通話要約、督促担当者の割り当てや支払約束を記録するフォーム"
+      },
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-5.jpg",
+        "alt": "販売店ドリルダウン：2026年に実行月別の初回支払不履行が急増、要確認フラグ操作、AI_COMPLETE によるナラティブ"
+      },
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-6.jpg",
+        "alt": "ポートフォリオへの質問：Cortex Agent 経由の Cortex Analyst が、検証済みクエリを用いて初回支払不履行率の高い販売店を回答"
+      },
+      {
+        "src": "assets/packs/auto-finance-portfolio-analytics-7.jpg",
+        "alt": "販売店パフォーマンス：1,500販売店における初回支払不履行と前年比の否決率上昇のウォッチリスト"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-auto-finance-portfolio-analytics/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-auto-finance-portfolio-analytics/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-auto-finance-portfolio-analytics",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "銀行のマイカーローンや信販会社のオートクレジット（割賦販売法の対象となる個別クレジット）における延滞管理・督促の優先順位付けや、加盟販売店の管理に応用できる。84か月ローンのセグメントや償却（チャージオフ）の考え方は米国の慣行に基づくため、日本の償却・引当の実務や一般的な契約期間に合わせて読み替える必要がある。日本で利用する際は、円建て残高、国内の販売店・車種データ、日本語の通話メモに合わせた合成データへの置き換えが必要。"
   },
   {
     "id": "account-takeover-detection",
-    "title": "Account Takeover Detection",
-    "summary": "Help fraud investigators spot cyber-enabled account takeover: join identity, session and transaction events, flag six explainable patterns such as a credential change, new payee and fast transfer, and review each case in event order with a drafted summary.",
+    "title": "アカウント乗っ取り検知",
+    "titleEn": "Account Takeover Detection",
+    "summary": "不正調査担当者がサイバー起因のアカウント乗っ取りを発見できるよう支援。本人認証、セッション、取引のイベントを結合し、認証情報の変更、新規振込先の登録、短時間での送金など説明可能な6つのパターンを検知して、各事案をイベント順に確認し、要約の下書きを作成する。",
+    "summaryEn": "Help fraud investigators spot cyber-enabled account takeover: join identity, session and transaction events, flag six explainable patterns such as a credential change, new payee and fast transfer, and review each case in event order with a drafted summary.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "catch-financial-crime",
-    "features": ["MATCH_RECOGNIZE", "HAVERSINE", "Window Functions", "Cortex AI_COMPLETE", "Streamlit", "Snowflake SQL"],
-    "tags": ["account takeover", "cybersecurity", "fraud", "identity", "financial crime", "MFA fatigue", "credential stuffing", "impossible travel"],
+    "features": [
+      "MATCH_RECOGNIZE",
+      "HAVERSINE",
+      "Window Functions",
+      "Cortex AI_COMPLETE",
+      "Streamlit",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "account takeover",
+      "cybersecurity",
+      "fraud",
+      "identity",
+      "financial crime",
+      "MFA fatigue",
+      "credential stuffing",
+      "impossible travel",
+      "不正検知",
+      "アカウント乗っ取り",
+      "不正送金",
+      "インターネットバンキング",
+      "不正ログイン",
+      "フィッシング対策",
+      "ルールベース検知",
+      "事案調査"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/account-takeover-detection-1.jpg", "alt": "Alert queue in sample mode: 99 customers with a rule hit, 50 alerts at score 40 or more, and customers ranked by the takeover rules they triggered, with rule filters and tunable weights" },
-      { "src": "assets/packs/account-takeover-detection-2.jpg", "alt": "Case timeline in Snowflake mode: a case summary drafted by Cortex AI_COMPLETE beside the customer's logins, account changes and transfers" },
-      { "src": "assets/packs/account-takeover-detection-3.jpg", "alt": "Rule performance: precision and recall per rule and by alert threshold, against synthetic investigation labels" },
-      { "src": "assets/packs/account-takeover-detection-4.jpg", "alt": "Case timeline in sample mode: rule evidence and a templated case summary labelled Sample AI response" }
+      {
+        "src": "assets/packs/account-takeover-detection-1.jpg",
+        "alt": "サンプルモードのアラートキュー：ルールに該当した顧客99名、スコア40以上のアラート50件、発火した乗っ取りルールで順位付けした顧客一覧とルールフィルター・調整可能な重み"
+      },
+      {
+        "src": "assets/packs/account-takeover-detection-2.jpg",
+        "alt": "Snowflake モードの事案タイムライン：Cortex AI_COMPLETE が作成した事案要約と、顧客のログイン、口座情報変更、送金の記録"
+      },
+      {
+        "src": "assets/packs/account-takeover-detection-3.jpg",
+        "alt": "ルールの性能：合成データの調査ラベルに対する、ルール別およびアラート閾値別の適合率と再現率"
+      },
+      {
+        "src": "assets/packs/account-takeover-detection-4.jpg",
+        "alt": "サンプルモードの事案タイムライン：ルールの根拠とテンプレートによる事案要約（Sample AI response と表示）"
+      }
     ],
     "pagesUrl": "https://sfc-gh-siprasad.github.io/sfguide-account-takeover-detection/",
     "demoUrl": "https://sfc-gh-siprasad.github.io/sfguide-account-takeover-detection/try/",
     "repoUrl": "https://github.com/sfc-gh-siprasad/sfguide-account-takeover-detection",
     "author": "Siddharth Prasad",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "フィッシング等によるインターネットバンキングの不正送金や、証券口座の乗っ取りといった国内でも深刻化している被害への対策として、検知ルールの説明可能性と調査業務の効率化を示せる。金融庁の監督指針で求められる不正取引の防止・モニタリング態勢や、調査記録の整備にも関連付けて説明できる。日本で利用する際は、国内の振込・振込先登録の業務フロー、円建て金額、日本語の事案要約に合わせたデータ調整が必要。"
   },
   {
     "id": "verified-bank-research",
-    "title": "Verified Bank Research",
-    "summary": "Write a grounded one-page research note on a US bank and its peers, where the agent can only cite governed FFIEC/FDIC call-report data and a verifier flags any unsupported or hedged claim.",
+    "title": "検証付き銀行リサーチ",
+    "titleEn": "Verified Bank Research",
+    "summary": "米国の銀行とその比較対象行について、根拠に基づく1ページのリサーチノート作成を支援。エージェントは統制された FFIEC/FDIC のコールレポートデータのみを引用でき、検証機能が根拠のない主張や曖昧な主張を指摘する。",
+    "summaryEn": "Write a grounded one-page research note on a US bank and its peers, where the agent can only cite governed FFIEC/FDIC call-report data and a verifier flags any unsupported or hedged claim.",
     "industry": "Banking",
     "function": "Finance",
     "outcome": "manage-risk",
-    "features": ["Cortex Agents", "Cortex Analyst", "Semantic Views", "Cortex AI_COMPLETE", "Streamlit in Snowflake", "Snowflake SQL"],
-    "tags": ["bank research", "call reports", "FFIEC", "FDIC", "peer analysis", "grounded AI", "verification", "hallucination guardrail"],
+    "features": [
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Semantic Views",
+      "Cortex AI_COMPLETE",
+      "Streamlit in Snowflake",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "bank research",
+      "call reports",
+      "FFIEC",
+      "FDIC",
+      "peer analysis",
+      "grounded AI",
+      "verification",
+      "hallucination guardrail",
+      "銀行分析",
+      "ピア比較",
+      "リサーチノート",
+      "財務分析",
+      "ハルシネーション対策",
+      "検証",
+      "生成AI",
+      "信用調査"
+    ],
     "setup": "snowflake",
     "images": [
-      { "src": "assets/packs/verified-bank-research-1.jpg", "alt": "Gallery of verified research notes with status badges on synthetic data" },
-      { "src": "assets/packs/verified-bank-research-2.jpg", "alt": "A verified peer note: one-line takeaway, comparison table, and a Data Coverage footer" },
-      { "src": "assets/packs/verified-bank-research-3.jpg", "alt": "The verifier flagging a hedged draft as Needs review and listing the removed claims" }
+      {
+        "src": "assets/packs/verified-bank-research-1.jpg",
+        "alt": "合成データ上の検証済みリサーチノートのギャラリー（ステータスバッジ付き）"
+      },
+      {
+        "src": "assets/packs/verified-bank-research-2.jpg",
+        "alt": "検証済みの比較対象行ノート：1行の要点、比較表、データカバレッジのフッター"
+      },
+      {
+        "src": "assets/packs/verified-bank-research-3.jpg",
+        "alt": "検証機能が曖昧な表現を含む下書きを「要レビュー」と判定し、削除した主張を一覧表示"
+      }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-verified-bank-research/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-verified-bank-research/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-verified-bank-research",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "FFIEC/FDIC のコールレポートは米国の銀行データのため、日本では各行の決算資料・ディスクロージャー誌や、全国銀行協会が公表する財務諸表データ等の公開情報に置き換えることが想定される。根拠データのみを引用させ、根拠のない記述を検証で除外する仕組みは、アナリストレポートや与信先調査、取締役会資料の作成支援など、正確性が重視される日本の金融業務で訴求しやすい。日本で利用する際は、国内銀行の合成データ、円建て指標、日本語のノート生成への調整が必要。"
   },
   {
     "id": "cross-border-fx",
-    "title": "Cross-Border & FX",
-    "summary": "Analyze cross-border corridor performance \u2014 volume, FX margin, and PnL by currency pair \u2014 with a grounded, verified summary. The example ships synthetic FX; connect a paid FX feed to go live.",
+    "title": "クロスボーダー送金・FX分析",
+    "titleEn": "Cross-Border & FX",
+    "summary": "通貨ペア別の取扱高、FXマージン、損益など、国際送金コリドーの実績分析を支援。根拠に基づく検証済みの要約を提供。サンプルは合成FXデータを同梱しており、本番利用には有償のFXデータフィードとの接続が必要。",
+    "summaryEn": "Analyze cross-border corridor performance — volume, FX margin, and PnL by currency pair — with a grounded, verified summary. The example ships synthetic FX; connect a paid FX feed to go live.",
     "industry": "Payments",
     "function": "Finance",
     "outcome": "manage-risk",
@@ -531,29 +1376,39 @@
       "FX",
       "currency corridors",
       "margin",
-      "PnL"
+      "PnL",
+      "外国為替",
+      "国際送金",
+      "外為",
+      "通貨ペア",
+      "為替マージン",
+      "収益分析",
+      "コリドー分析"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/cross-border-fx-1.jpg",
-        "alt": "Corridor performance table by currency pair"
+        "alt": "通貨ペア別のコリドー実績テーブル"
       },
       {
         "src": "assets/packs/cross-border-fx-2.jpg",
-        "alt": "Landing guide for the Cross-Border FX pack"
+        "alt": "Cross-Border FX パックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-cross-border-fx/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-cross-border-fx/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-cross-border-fx",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "銀行・資金移動業者の外国送金や外貨両替業務における、通貨ペア・送金コリドー別の収益性分析に活用できる。日本では外為法に基づく報告や、犯罪収益移転防止法に基づく確認等の規制が関わるため、分析用途と規制対応を切り分けて説明するのが望ましい。日本で利用する際は、円を起点とした通貨ペア（USD/JPY等）、国内からの送金先国の構成、日本語の要約に合わせたデータ調整が必要。"
   },
   {
     "id": "dispute-intelligence",
-    "title": "Chargeback & Dispute Intelligence",
-    "summary": "Explain holiday chargeback spikes by reason code and network, quantify friendly fraud and win rates, and cross-reference internal disputes against the real CFPB consumer-complaint benchmark to prioritize remediation.",
+    "title": "チャージバック・紛争分析",
+    "titleEn": "Chargeback & Dispute Intelligence",
+    "summary": "年末商戦期のチャージバック急増を理由コードと国際ブランド別に説明し、フレンドリー詐欺と勝訴率を定量化することを支援。社内の紛争データを実在する CFPB の消費者苦情ベンチマークと照合し、是正の優先順位付けを行う。",
+    "summaryEn": "Explain holiday chargeback spikes by reason code and network, quantify friendly fraud and win rates, and cross-reference internal disputes against the real CFPB consumer-complaint benchmark to prioritize remediation.",
     "industry": "Payments",
     "function": "Risk",
     "outcome": "manage-risk",
@@ -571,29 +1426,40 @@
       "reason codes",
       "friendly fraud",
       "win rate",
-      "CFPB"
+      "CFPB",
+      "チャージバック",
+      "クレジットカード",
+      "不正利用",
+      "フレンドリー詐欺",
+      "苦情分析",
+      "加盟店管理",
+      "国際ブランド",
+      "決済"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/dispute-intelligence-1.jpg",
-        "alt": "Dispute table by reason-code category with CFPB benchmark"
+        "alt": "CFPB ベンチマーク付きの理由コード区分別の紛争テーブル"
       },
       {
         "src": "assets/packs/dispute-intelligence-2.jpg",
-        "alt": "Landing guide for the Dispute Intelligence pack"
+        "alt": "Dispute Intelligence パックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-dispute-intelligence/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-dispute-intelligence/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-dispute-intelligence",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "クレジットカード会社やアクワイアラーにおけるチャージバック対応、割賦販売法で求められる加盟店調査やカード不正利用対策の分析に応用できる。CFPB の苦情データベースは米国のものであるため、日本では社内の苦情・問い合わせデータや業界団体等の公開統計を比較対象とするなどの代替が必要。日本で利用する際は、季節性を国内の繁忙期に合わせ、円建て金額と日本語の苦情テキストを用いた合成データへの置き換えが必要。"
   },
   {
     "id": "macro-stress-testing",
-    "title": "Macro Stress Testing",
-    "summary": "Quantify how holiday payment volume and portfolio health move with the macro backdrop \u2014 CPI, unemployment, Fed funds, consumer sentiment \u2014 and run what-if stress scenarios on approvals, delinquency, and charge-offs.",
+    "title": "マクロストレステスト",
+    "titleEn": "Macro Stress Testing",
+    "summary": "年末商戦期の決済取扱高とポートフォリオの健全性が、CPI、失業率、FF金利、消費者マインドといったマクロ環境とどう連動するかを定量化することを支援。承認率、延滞、償却に対するWhat-ifストレスシナリオを実行できる。",
+    "summaryEn": "Quantify how holiday payment volume and portfolio health move with the macro backdrop — CPI, unemployment, Fed funds, consumer sentiment — and run what-if stress scenarios on approvals, delinquency, and charge-offs.",
     "industry": "Payments",
     "function": "Risk",
     "outcome": "manage-risk",
@@ -611,29 +1477,40 @@
       "delinquency",
       "charge-off",
       "what-if",
-      "sensitivity"
+      "sensitivity",
+      "ストレステスト",
+      "マクロ経済",
+      "シナリオ分析",
+      "統合的リスク管理",
+      "信用リスク",
+      "延滞",
+      "What-if分析",
+      "経済指標"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/macro-stress-testing-1.jpg",
-        "alt": "Portfolio stress table with macro backdrop and what-if sliders"
+        "alt": "マクロ環境とWhat-ifスライダーを備えたポートフォリオのストレステーブル"
       },
       {
         "src": "assets/packs/macro-stress-testing-2.jpg",
-        "alt": "Landing guide for the Macro Stress pack"
+        "alt": "Macro Stress パックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-macro-stress-testing/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-macro-stress-testing/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-macro-stress-testing",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "統合的リスク管理やストレステストの一環として、消費者向け与信・決済ポートフォリオがマクロ環境の変化から受ける影響を簡易に試算する用途に活用できる。FF金利は日本銀行の政策金利、CPI・失業率は総務省統計等の国内指標に置き換える必要がある。日本で利用する際は、季節性を国内の消費動向に合わせ、円建ての取扱高と国内マクロ指標を用いたデータ調整が必要。"
   },
   {
     "id": "market-share-benchmarking",
-    "title": "Market Share & Vertical Benchmarking",
-    "summary": "Benchmark a payments processor's processed volume by merchant category against real US Census retail-sales data to see where it is gaining or losing share \u2014 in basis points, with a grounded note and a verifier that refuses unsupported claims.",
+    "title": "市場シェア・業種別ベンチマーク",
+    "titleEn": "Market Share & Vertical Benchmarking",
+    "summary": "決済代行事業者の加盟店業種別の取扱高を、実在する米国国勢調査局の小売売上高データと比較し、どの業種でシェアを伸ばしているか、または失っているかをベーシスポイント単位で把握することを支援。根拠に基づくノートと、根拠のない主張を拒否する検証機能を備える。",
+    "summaryEn": "Benchmark a payments processor's processed volume by merchant category against real US Census retail-sales data to see where it is gaining or losing share — in basis points, with a grounded note and a verifier that refuses unsupported claims.",
     "industry": "Payments",
     "function": "Sales",
     "outcome": "serve-clients",
@@ -650,29 +1527,40 @@
       "merchant category",
       "benchmarking",
       "Census retail sales",
-      "vertical analysis"
+      "vertical analysis",
+      "市場シェア",
+      "ベンチマーク",
+      "加盟店業種",
+      "決済代行",
+      "アクワイアリング",
+      "小売販売額",
+      "競合分析",
+      "カード決済"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/market-share-benchmarking-1.jpg",
-        "alt": "Gallery of share-benchmark notes by merchant category"
+        "alt": "加盟店業種別のシェアベンチマークノートのギャラリー"
       },
       {
         "src": "assets/packs/market-share-benchmarking-2.jpg",
-        "alt": "Landing guide for the Market Share pack"
+        "alt": "Market Share パックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-market-share-benchmarking/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-market-share-benchmarking/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-market-share-benchmarking",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "カード会社・決済代行事業者が、自社の業種別取扱高を国内市場全体と比べてシェアの増減を把握する分析に応用できる。米国国勢調査局の小売売上高データは、日本では経済産業省の商業動態統計などの公的統計に置き換えることが想定される。日本で利用する際は、国内の業種分類への対応付け、円建て金額、日本語のノート生成への調整が必要。"
   },
   {
     "id": "merchant-attrition",
-    "title": "Merchant Attrition Early-Warning",
-    "summary": "Spot merchants at risk of churning before they leave, using monthly volume decay and net-revenue-retention signals set against real US Census category demand, with a prioritized save-list and a grounded, verified summary.",
+    "title": "加盟店離反の早期警戒",
+    "titleEn": "Merchant Attrition Early-Warning",
+    "summary": "離反リスクのある加盟店を、離脱前に早期発見することを支援。月次取扱高の減衰やネット収益維持率（NRR）のシグナルを、米国国勢調査（US Census）の実データに基づく業種別需要と照らし合わせて評価。優先順位付きの引き留めリストと、根拠に基づき検証済みのサマリーを提供。",
+    "summaryEn": "Spot merchants at risk of churning before they leave, using monthly volume decay and net-revenue-retention signals set against real US Census category demand, with a prioritized save-list and a grounded, verified summary.",
     "industry": "Payments",
     "function": "Sales",
     "outcome": "serve-clients",
@@ -689,29 +1577,40 @@
       "churn",
       "early warning",
       "net revenue retention",
-      "retention"
+      "retention",
+      "加盟店",
+      "離反予測",
+      "解約防止",
+      "アクワイアラー",
+      "カード決済",
+      "チャーン分析",
+      "引き留め施策",
+      "早期警戒"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/merchant-attrition-1.jpg",
-        "alt": "At-risk merchant table with save-list priority"
+        "alt": "引き留め優先度付きの離反リスク加盟店テーブル"
       },
       {
         "src": "assets/packs/merchant-attrition-2.jpg",
-        "alt": "Landing guide for the Merchant Attrition pack"
+        "alt": "加盟店離反パックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-merchant-attrition/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-merchant-attrition/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-merchant-attrition",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "国内のアクワイアラーや決済代行事業者にとって、取扱高の減少から加盟店の離反や他社への乗り換えの兆候をつかむ施策に応用できます。日本で利用する際は、米国国勢調査データを経済センサスや商業動態統計などの国内統計に置き換え、円建ての取扱高と日本の業種分類（MCCとの対応を含む）で合成データを作り直す必要があります。"
   },
   {
     "id": "merchant-risk",
-    "title": "Merchant Risk & Underwriting",
-    "summary": "Score and triage new merchant applications \u2014 approve, decline, or refer with a reserve recommendation \u2014 and cross-reference each category against real CFPB consumer-complaint intensity, with a verifier that flags any unsupported claim.",
+    "title": "加盟店リスク評価・審査",
+    "titleEn": "Merchant Risk & Underwriting",
+    "summary": "新規加盟店申込のスコアリングと振り分けを支援。承認・否決・保証金（リザーブ）付き要確認の判断を推奨。各業種を米国CFPBの消費者苦情の実データに基づく苦情発生度と照合し、根拠のない主張はベリファイアがフラグ付け。",
+    "summaryEn": "Score and triage new merchant applications — approve, decline, or refer with a reserve recommendation — and cross-reference each category against real CFPB consumer-complaint intensity, with a verifier that flags any unsupported claim.",
     "industry": "Payments",
     "function": "Underwriting",
     "outcome": "manage-risk",
@@ -728,29 +1627,40 @@
       "risk scoring",
       "reserves",
       "CFPB complaints",
-      "onboarding"
+      "onboarding",
+      "加盟店審査",
+      "加盟店管理",
+      "割賦販売法",
+      "アクワイアラー",
+      "リスク評価",
+      "与信審査",
+      "保証金",
+      "カード決済"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/merchant-risk-1.jpg",
-        "alt": "Underwriting table by category and credit tier with a CFPB benchmark"
+        "alt": "業種・信用ランク別の審査テーブル（CFPBベンチマーク付き）"
       },
       {
         "src": "assets/packs/merchant-risk-2.jpg",
-        "alt": "Landing guide for the Merchant Risk pack"
+        "alt": "加盟店リスクパックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-merchant-risk/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-merchant-risk/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-merchant-risk",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "日本では割賦販売法に基づき、アクワイアラーや決済代行業者に加盟店調査・加盟店管理の措置が求められており、加盟店審査の効率化と根拠の記録にこの考え方を応用できます。CFPBの苦情データは日本に同等の公開データがないため、国民生活センターの相談情報や自社の苦情・チャージバック実績などに置き換え、円建ての合成データと日本の業種区分で作り直す必要があります。"
   },
   {
     "id": "site-selection",
-    "title": "Geographic Expansion & Site Selection",
-    "summary": "Rank metros and merchant categories by white-space opportunity, blending real US Census category demand with portfolio coverage to find where to expand next, with a grounded, verified recommendation.",
+    "title": "地域展開・出店エリア選定",
+    "titleEn": "Geographic Expansion & Site Selection",
+    "summary": "都市圏と加盟店業種を未開拓（ホワイトスペース）の機会でランク付けすることを支援。米国国勢調査の実データに基づく業種別需要とポートフォリオのカバー状況を組み合わせ、次に展開すべき地域を特定。根拠に基づき検証済みの推奨を提示。",
+    "summaryEn": "Rank metros and merchant categories by white-space opportunity, blending real US Census category demand with portfolio coverage to find where to expand next, with a grounded, verified recommendation.",
     "industry": "Payments",
     "function": "Sales",
     "outcome": "serve-clients",
@@ -767,52 +1677,105 @@
       "expansion",
       "white space",
       "market penetration",
-      "geography"
+      "geography",
+      "出店戦略",
+      "エリアマーケティング",
+      "店舗網",
+      "ホワイトスペース分析",
+      "地域展開",
+      "加盟店開拓",
+      "商圏分析"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/site-selection-1.jpg",
-        "alt": "Ranked metro x category white-space table"
+        "alt": "都市圏×業種のホワイトスペース・ランキング表"
       },
       {
         "src": "assets/packs/site-selection-2.jpg",
-        "alt": "Landing guide for the Site Selection pack"
+        "alt": "出店エリア選定パックのランディングガイド"
       }
     ],
     "pagesUrl": "https://sfc-gh-jsoliz.github.io/sfguide-site-selection/",
     "demoUrl": "https://sfc-gh-jsoliz.github.io/sfguide-site-selection/try/",
     "repoUrl": "https://github.com/sfc-gh-jsoliz/sfguide-site-selection",
     "author": "Javier Soliz",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "銀行・信金の店舗網再編や、カード会社・決済事業者の加盟店開拓エリアの優先順位付けに応用できます。日本で利用する際は、米国の都市圏（Metro）を都道府県・市区町村や商圏単位に、国勢調査データを国内の統計（経済センサス、国勢調査など）に置き換え、円建ての合成データで作り直す必要があります。"
   },
   {
     "id": "client-account-views",
-    "title": "Client Account Views at App Speed",
-    "summary": "Help firms serve advisor- and client-facing account views directly from their analytics data, avoiding a duplicate operational reporting database.",
+    "title": "アプリ並みの速度で顧客口座ビューを提供",
+    "titleEn": "Client Account Views at App Speed",
+    "summary": "アドバイザー向け・顧客向けの口座ビューを分析データから直接提供することを支援。重複する業務用レポーティングデータベースを不要に。",
+    "summaryEn": "Help firms serve advisor- and client-facing account views directly from their analytics data, avoiding a duplicate operational reporting database.",
     "industry": "Wealth Management",
     "function": "Operations",
     "outcome": "serve-clients",
-    "features": ["Interactive Tables", "Interactive Warehouses", "Dynamic Tables", "Cortex AI_COMPLETE", "Snowflake SQL"],
-    "tags": ["account summary", "positions", "holdings", "advisor platform", "low latency", "concurrency", "load test", "reconciliation", "reporting database", "API"],
+    "features": [
+      "Interactive Tables",
+      "Interactive Warehouses",
+      "Dynamic Tables",
+      "Cortex AI_COMPLETE",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "account summary",
+      "positions",
+      "holdings",
+      "advisor platform",
+      "low latency",
+      "concurrency",
+      "load test",
+      "reconciliation",
+      "reporting database",
+      "API",
+      "口座照会",
+      "顧客ポータル",
+      "ウェルスマネジメント",
+      "営業員支援",
+      "Interactive Tables",
+      "低レイテンシ",
+      "データ基盤統合",
+      "コスト削減"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/client-account-views-1.jpg", "alt": "Account desk: an advisor's book beside the Hollis Family Trust account page, each widget showing its interactive table and captured latency" },
-      { "src": "assets/packs/client-account-views-2.jpg", "alt": "Call prep: a brief for the next client call drafted with Cortex AI_COMPLETE from the rows on the page, labeled as a sample AI response" },
-      { "src": "assets/packs/client-account-views-3.jpg", "alt": "Architecture compare: nightly ETL to a reporting database versus serving from Snowflake with dynamic and interactive tables, with the accounts where the copy disagrees" },
-      { "src": "assets/packs/client-account-views-4.jpg", "alt": "Load lab: a market-open replay of concurrent advisor sessions on an interactive warehouse, with p50, p95, p99 latency and throughput" },
-      { "src": "assets/packs/client-account-views-5.jpg", "alt": "Cost model: monthly cost of a duplicate reporting database versus serving from Snowflake, computed only from the numbers the reader enters" }
+      {
+        "src": "assets/packs/client-account-views-1.jpg",
+        "alt": "口座デスク：アドバイザーの担当顧客一覧とHollis Family Trustの口座ページ。各ウィジェットに対応するInteractive Tableと計測されたレイテンシを表示"
+      },
+      {
+        "src": "assets/packs/client-account-views-2.jpg",
+        "alt": "面談準備：ページ上の行データからCortex AI_COMPLETEで作成した次回顧客面談用のブリーフ（サンプルAI応答と表示）"
+      },
+      {
+        "src": "assets/packs/client-account-views-3.jpg",
+        "alt": "アーキテクチャ比較：夜間ETLでレポーティングDBへ複製する方式と、Dynamic TablesおよびInteractive TablesでSnowflakeから直接提供する方式の比較。複製データに不一致がある口座も表示"
+      },
+      {
+        "src": "assets/packs/client-account-views-4.jpg",
+        "alt": "負荷テスト：市場オープン時のアドバイザー同時セッションをInteractive Warehouse上で再現し、p50・p95・p99レイテンシとスループットを計測"
+      },
+      {
+        "src": "assets/packs/client-account-views-5.jpg",
+        "alt": "コストモデル：重複レポーティングDBとSnowflakeからの直接提供の月額コスト比較。利用者が入力した数値のみで算出"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-client-account-views/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-client-account-views/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-client-account-views",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "証券会社やプライベートバンキングで、営業員（FA）向け顧客ポートフォリオ画面やインターネット取引の口座照会画面を、分析基盤から直接提供してデータ複製やETLを減らす構成の検討に活用できます。日本で利用する際は、円建て資産、国内株式・投資信託・NISA口座など日本の商品・口座区分を含む合成データと日本語の画面・面談メモへの置き換えが必要で、個人情報保護法を踏まえたアクセス制御の説明も加えると効果的です。"
   },
   {
     "id": "governed-context-layer",
-    "title": "One Answer Across Agents",
-    "summary": "Help institutions give consistent answers when several AI agents touch the same data, by capturing business context once in governed semantic views and reusing it everywhere.",
+    "title": "エージェント間で一貫した回答",
+    "titleEn": "One Answer Across Agents",
+    "summary": "複数のAIエージェントが同じデータを扱う際に、一貫した回答を返せるよう支援。ビジネス上の定義をガバナンスされたSemantic Viewsに一度だけ定義し、あらゆる場所で再利用。",
+    "summaryEn": "Help institutions give consistent answers when several AI agents touch the same data, by capturing business context once in governed semantic views and reusing it everywhere.",
     "industry": "Financial Services",
     "function": "Operations",
     "outcome": "manage-risk",
@@ -836,49 +1799,60 @@
       "verified queries",
       "orchestrator agent",
       "evaluation",
-      "account operations"
+      "account operations",
+      "データガバナンス",
+      "セマンティックレイヤー",
+      "Semantic Views",
+      "Cortex Agents",
+      "指標定義の統一",
+      "用語集",
+      "生成AI活用",
+      "データマネジメント"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/governed-context-layer-1.jpg",
-        "alt": "Veritome overview: two agents give 120,402 and 98,115 active accounts, a governed answer from a semantic view awaits owner approval, with agreement KPIs and open conflicts"
+        "alt": "Veritome概要：2つのエージェントがアクティブ口座数を120,402件と98,115件と回答。Semantic Viewに基づくガバナンス済み回答がオーナー承認待ちで、一致率KPIと未解決の不整合を表示"
       },
       {
         "src": "assets/packs/governed-context-layer-2.jpg",
-        "alt": "Side by side: ungoverned agents disagree on active accounts while governed Cortex Agents give the same number and cite the Accounts semantic view"
+        "alt": "並列比較：ガバナンスなしのエージェントはアクティブ口座数で食い違い、ガバナンス済みのCortex Agentsは同じ数値を返しAccounts Semantic Viewを引用"
       },
       {
         "src": "assets/packs/governed-context-layer-3.jpg",
-        "alt": "Conflict resolver: two wiki definitions mined with AI_EXTRACT side by side, with an AI_COMPLETE explanation of how they differ"
+        "alt": "不整合解消：AI_EXTRACTで抽出した2つのWiki上の定義を並べ、AI_COMPLETEで相違点を説明"
       },
       {
         "src": "assets/packs/governed-context-layer-4.jpg",
-        "alt": "Context inventory: glossary of governed terms with a drawer showing the active account definition, semantic view expression, synonyms and owner"
+        "alt": "コンテキスト一覧：ガバナンス済み用語集と、アクティブ口座の定義・Semantic Viewの式・同義語・オーナーを示す詳細パネル"
       },
       {
         "src": "assets/packs/governed-context-layer-5.jpg",
-        "alt": "After owner approval: all governed agents agree and the story rail shows every step done"
+        "alt": "オーナー承認後：すべてのガバナンス済みエージェントの回答が一致し、ストーリーレールで全ステップ完了を表示"
       },
       {
         "src": "assets/packs/governed-context-layer-6.jpg",
-        "alt": "Domain composer: one orchestrator Cortex Agent routes a three-part question to the Accounts, Service and Advisors semantic views"
+        "alt": "ドメイン構成：1つのオーケストレーターCortex Agentが3部構成の質問をAccounts、Service、AdvisorsのSemantic Viewsに振り分け"
       },
       {
         "src": "assets/packs/governed-context-layer-7.jpg",
-        "alt": "Consistency monitor: AI_COMPLETE-judged agreement, 100 percent for governed agents and 33 percent for ungoverned on the latest run"
+        "alt": "一貫性モニター：AI_COMPLETEで判定した一致率。最新実行でガバナンス済みエージェントは100%、ガバナンスなしは33%"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-governed-context-layer/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-governed-context-layer/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-governed-context-layer",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "「有効口座数」や「預り資産」など部門ごとに定義が異なりがちな指標を一元管理し、行内・社内の複数の生成AIエージェントで回答を揃える取り組みに応用できます。データの正確性・一貫性は金融機関のデータガバナンスやリスクデータ集計（BCBS 239）の観点でも重視されるため、説明の切り口になります。日本で利用する際は、日本語の業務用語集・社内規程の定義文書と、日本の口座・商品区分に合わせた合成データへの置き換えが必要です。"
   },
   {
     "id": "market-data-discovery",
-    "title": "Market Data Discovery Agent",
-    "summary": "Help research and data teams find, understand, and query licensed market and reference data in plain English, from a provider share, without copying it into pipelines.",
+    "title": "マーケットデータ探索エージェント",
+    "titleEn": "Market Data Discovery Agent",
+    "summary": "リサーチ・データチームが、ライセンス契約済みのマーケットデータやリファレンスデータを自然言語で検索・理解・クエリできるよう支援。プロバイダーのデータ共有から直接利用し、パイプラインへの複製は不要。",
+    "summaryEn": "Help research and data teams find, understand, and query licensed market and reference data in plain English, from a provider share, without copying it into pipelines.",
     "industry": "Wealth Management",
     "function": "Investments",
     "outcome": "serve-clients",
@@ -899,45 +1873,56 @@
       "adjusted close",
       "license usage",
       "ESG",
-      "concentration"
+      "concentration",
+      "マーケットデータ",
+      "リファレンスデータ",
+      "データシェアリング",
+      "Snowflake Marketplace",
+      "株価データ",
+      "ライセンス管理",
+      "自然言語検索",
+      "Cortex Agents"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/market-data-discovery-1.jpg",
-        "alt": "Dataset catalog: KPI tiles for 7 licensed datasets, 1,067,800 rows, 0 vendor tables copied and $296K annual license spend, a dictionary search showing CLOSE_UNADJ and CLOSE_ADJ, and the Guide panel docked on the right"
+        "alt": "データセットカタログ：ライセンス済み7データセット、1,067,800行、複製したベンダーテーブル0件、年間ライセンス費用$296KのKPIタイル。CLOSE_UNADJとCLOSE_ADJを表示する辞書検索と、右側に固定されたGuideパネル"
       },
       {
         "src": "assets/packs/market-data-discovery-2.jpg",
-        "alt": "The Guide, a Cortex Agent, answering a split-adjusted price history question with a Sample AI response label, a chart of adjusted and unadjusted close, and dictionary sources found with Cortex Search"
+        "alt": "Cortex AgentであるGuideが、株式分割調整済みの価格履歴に関する質問に回答（サンプルAI応答と表示）。調整済み・未調整終値のチャートと、Cortex Searchで見つけた辞書の出典を表示"
       },
       {
         "src": "assets/packs/market-data-discovery-3.jpg",
-        "alt": "Daily prices dataset page: adjusted versus as-printed close read from the provider tables behind the share, with a dashed line marking a 4-for-1 split"
+        "alt": "日次価格データセットのページ：共有の裏にあるプロバイダーテーブルから読んだ調整済み終値と公表値ベースの終値。破線で1株→4株の株式分割を表示"
       },
       {
         "src": "assets/packs/market-data-discovery-4.jpg",
-        "alt": "Join to my book: client holdings joined to vendor prices in a view, with Technology share, accounts over 10% and before-and-after sector bars around a merger"
+        "alt": "自社ポートフォリオとの結合：顧客保有銘柄とベンダー価格をビューで結合。テクノロジー比率、10%超の口座、合併前後のセクター別棒グラフを表示"
       },
       {
         "src": "assets/packs/market-data-discovery-5.jpg",
-        "alt": "Review queue of accounts over a 10% single-name guideline, with a drawer showing where one client's weight came from and a confirmation that it was sent to the advisor"
+        "alt": "単一銘柄10%ガイドライン超過口座のレビューキュー。ある顧客の比率の算出根拠を示す詳細パネルと、アドバイザーへの送付確認"
       },
       {
         "src": "assets/packs/market-data-discovery-6.jpg",
-        "alt": "Usage and value: 2 of 7 licensed datasets barely used, $76K a year on them, a weekly query chart from a synthetic usage log, with one live ACCESS_HISTORY column in Live mode, and upcoming renewals"
+        "alt": "利用状況と価値：ライセンス済み7データセット中2つがほぼ未使用で年間$76K。合成利用ログによる週次クエリチャート、LiveモードでのACCESS_HISTORY列（1列）、今後の契約更新を表示"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-market-data-discovery/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-market-data-discovery/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-market-data-discovery",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "証券会社や運用会社で、契約中の市場データ・参照データの所在や定義を自然言語で探し、データ複製を減らすとともに利用実績に基づきライセンス費用を見直す取り組みに応用できます。日本で利用する際は、国内株式の株価・株式分割、銘柄コード（証券コード）などを含む日本市場のデータと円建てのライセンス費用、日本語のデータ辞書への置き換えが必要です。単一銘柄の集中度チェックは、顧客本位の業務運営や適合性の観点での活用例として紹介できます。"
   },
   {
     "id": "continuous-control-testing",
-    "title": "Continuous Control Testing",
-    "summary": "Help risk and audit teams test entire populations instead of samples, triage exceptions with an AI assistant, and keep evidence for every run.",
+    "title": "継続的コントロールテスト",
+    "titleEn": "Continuous Control Testing",
+    "summary": "リスク管理・監査チームが、サンプルではなく母集団全件をテストできるよう支援。AIアシスタントで例外をトリアージし、すべての実行結果について証跡を保持。",
+    "summaryEn": "Help risk and audit teams test entire populations instead of samples, triage exceptions with an AI assistant, and keep evidence for every run.",
     "industry": "Banking",
     "function": "Risk",
     "outcome": "prove-compliance",
@@ -964,41 +1949,52 @@
       "audit evidence",
       "second line",
       "orphaned access",
-      "dual approval"
+      "dual approval",
+      "内部統制",
+      "J-SOX",
+      "内部監査",
+      "全件テスト",
+      "継続的監査",
+      "コントロールテスト",
+      "監査証跡",
+      "3線管理"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/continuous-control-testing-1.jpg",
-        "alt": "Control coverage: 1,930 records tested in October and 8 of 25 controls automated by Snowflake Tasks, with an exceptions-per-control heatmap from data metric functions and a quarterly sample vs. full population chart"
+        "alt": "コントロールのカバレッジ：10月に1,930件をテストし、25のコントロールのうち8つをSnowflake Tasksで自動化。Data Metric Functionsによるコントロール別例外ヒートマップと、四半期ごとのサンプル対全件チャート"
       },
       {
         "src": "assets/packs/continuous-control-testing-2.jpg",
-        "alt": "Exception queue: 383 open exceptions in 169 clusters from a Dynamic Table, with a data metric function flagging feed batch WIRE-202608-03 as a likely data issue"
+        "alt": "例外キュー：Dynamic Tableによる169クラスタ・383件の未解決例外。Data Metric Functionが送金フィードバッチWIRE-202608-03をデータ品質問題の可能性としてフラグ付け"
       },
       {
         "src": "assets/packs/continuous-control-testing-3.jpg",
-        "alt": "Exception detail: the failed wire record, second-approver nulls by feed batch from a data metric function, and an AI_COMPLETE explanation suggesting Data issue for a reviewer to confirm"
+        "alt": "例外の詳細：失敗した送金レコード、Data Metric Functionによるフィードバッチ別の第二承認者欠損状況、レビュー担当者の確認用に「データ問題」を示唆するAI_COMPLETEの説明"
       },
       {
         "src": "assets/packs/continuous-control-testing-4.jpg",
-        "alt": "Triage: a ticket backlog where AI_CLASSIFY and AI_SIMILARITY run first, then a Cortex Agent with Cortex Analyst, Cortex Search and a data-quality tool drafts a finding and route, with Approve, Edit and Reject"
+        "alt": "トリアージ：チケットのバックログに対しまずAI_CLASSIFYとAI_SIMILARITYを実行し、続いてCortex Analyst、Cortex Search、データ品質ツールを備えたCortex Agentが指摘事項と回付先を起案。承認・編集・却下の操作"
       },
       {
         "src": "assets/packs/continuous-control-testing-5.jpg",
-        "alt": "Evidence pack: each August test run with its query ID, counts and dispositions, and a Time Travel recount of the source table as of the run"
+        "alt": "証跡パック：8月の各テスト実行のクエリID、件数、処理結果と、実行時点のソーステーブルをTime Travelで再集計した結果"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-continuous-control-testing/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-continuous-control-testing/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-continuous-control-testing",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "J-SOX（財務報告に係る内部統制）の運用評価や内部監査、第2線のモニタリングで、サンプリングに代えて全件テストを行い、例外対応と証跡の保存を効率化する取り組みに応用できます。日本で利用する際は、送金承認などのコントロールを日本の業務フロー（全銀システム経由の振込、稟議・ダブルチェック等）に合わせた合成データに置き換え、日本語の監査調書・指摘事項の文面にする必要があります。"
   },
   {
     "id": "trade-reporting-validation",
-    "title": "Regulatory Trade Reporting Validation",
-    "summary": "Help broker-dealer reporting teams catch errors before submission, reconcile against the books, and work regulator feedback faster, for the Consolidated Audit Trail (CAT) and Customer and Account Information System (CAIS).",
+    "title": "規制当局向け取引報告の検証",
+    "titleEn": "Regulatory Trade Reporting Validation",
+    "summary": "ブローカーディーラーの報告チームが、提出前にエラーを検出し、帳簿と突合し、規制当局からのフィードバックに迅速に対応できるよう支援。対象はConsolidated Audit Trail（CAT）およびCustomer and Account Information System（CAIS）。",
+    "summaryEn": "Help broker-dealer reporting teams catch errors before submission, reconcile against the books, and work regulator feedback faster, for the Consolidated Audit Trail (CAT) and Customer and Account Information System (CAIS).",
     "industry": "Capital Markets",
     "function": "Compliance",
     "outcome": "prove-compliance",
@@ -1024,45 +2020,56 @@
       "books and records",
       "entity matching",
       "order lifecycle",
-      "evidence"
+      "evidence",
+      "取引報告",
+      "規制報告",
+      "金融商品取引法",
+      "データ品質",
+      "報告データ検証",
+      "注文ライフサイクル",
+      "名寄せ",
+      "証券会社"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/trade-reporting-validation-1.jpg",
-        "alt": "Cadrel submission health for trade date October 29: a reject-spike banner reading 38 rejects against a 7.8 per-day average with 26 LNK-01 linkage breaks from ALGO-X, KPI tiles for 542 events, 38 check failures, 38 rejects, 100 percent caught before submission and a repair backlog of 68, and a stacked bar chart of rejects by error code that spikes on October 29"
+        "alt": "取引日10月29日のCadrel提出状況：1日平均7.8件に対し38件のリジェクト（うちALGO-X由来のLNK-01リンク切れ26件）を示す急増バナー、542イベント・チェック失敗38件・リジェクト38件・提出前検出率100%・修正バックログ68件のKPIタイル、10月29日に急増したエラーコード別リジェクトの積み上げ棒グラフ"
       },
       {
         "src": "assets/packs/trade-reporting-validation-2.jpg",
-        "alt": "Rule library for October 29: six rule tiles with pass or fail status, R-LNK-01 selected with 26 failures out of 52 routes and R-SEQ-02 with 12, and a table of failing records from ALGO-X program trading routed to NW-ATS with PT-prefixed routed order IDs"
+        "alt": "10月29日のルールライブラリ：合否付きの6つのルールタイル。R-LNK-01を選択（52件の回送中26件失敗）、R-SEQ-02は12件失敗。ALGO-Xのプログラム取引からNW-ATSへ回送された、PTで始まる回送注文IDの失敗レコード表"
       },
       {
         "src": "assets/packs/trade-reporting-validation-3.jpg",
-        "alt": "Order lifecycle for O-261029-03543: a swimlane timeline across the firm CAT feed, the destination ATS and the books with the ROUTE event flagged in coral, and a route linkage panel showing the firm routed order ID PT-261029-03543 against the ATS ID 261029-03543"
+        "alt": "注文O-261029-03543のライフサイクル：自社CATフィード、回送先ATS、帳簿をまたぐスイムレーン形式のタイムライン（ROUTEイベントをコーラル色で強調）と、自社回送注文ID PT-261029-03543とATS側ID 261029-03543を対比する回送リンクパネル"
       },
       {
         "src": "assets/packs/trade-reporting-validation-4.jpg",
-        "alt": "Reject workbench: root-cause clusters with LNK-01 ALGO-X program trading selected, 30 rejects all caught by a check, an AI explanation labeled Sample AI response with what happened, the likely root cause and three suggested repair steps, and three cited FAQ sources from Cortex Search"
+        "alt": "リジェクト対応ワークベンチ：根本原因クラスタ（LNK-01 ALGO-Xプログラム取引を選択、30件のリジェクトはすべてチェックで検出済み）、発生事象・想定される根本原因・3つの修正手順を示すAIの説明（サンプルAI応答と表示）、Cortex Searchで引用した3件のFAQ出典"
       },
       {
         "src": "assets/packs/trade-reporting-validation-5.jpg",
-        "alt": "CAIS customers: three account records for Elena Marchetti with similarity scores of 0.977 and 0.956, conflicting customer ID, name, date of birth and address in coral, and a proposed canonical record with one dropdown per field, an approval note and an approve button"
+        "alt": "CAIS顧客：Elena Marchettiの3件の口座レコード（類似度0.977および0.956）。顧客ID・氏名・生年月日・住所の不一致をコーラル色で表示し、項目ごとのドロップダウン付き統合レコード案、承認メモ、承認ボタン"
       },
       {
         "src": "assets/packs/trade-reporting-validation-6.jpg",
-        "alt": "Anomaly monitor: 15 flagged days across source systems, and small charts of regulator rejects per day for ALGO-X, MANUAL, OMS-A and OMS-B with a shaded expected range and amber anomaly points, including ALGO-X rejecting 26 on October 29 against an expected 0 to 1"
+        "alt": "異常検知モニター：ソースシステム全体で15日がフラグ付け。ALGO-X、MANUAL、OMS-A、OMS-Bごとの日次リジェクト件数の小型チャート（想定範囲を網掛け、異常点をアンバー色で表示）。10月29日にALGO-Xが想定0〜1件に対し26件のリジェクト"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-trade-reporting-validation/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-trade-reporting-validation/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-trade-reporting-validation",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "CATやCAISは米国固有の制度で日本に直接対応する仕組みはないため、日本では証券会社が取引所や当局向けに行う各種報告・届出データの提出前チェック、帳簿との突合、リジェクト原因分析といったデータ品質管理の汎用的な取り組みとして読み替えて紹介するのが適切です。顧客レコードの名寄せは、顧客管理や本人確認データの整備にも応用できます。日本で利用する際は、国内の注文・約定データ形式、銘柄コード、日本語氏名・住所（カナ・漢字の表記揺れ）を含む合成データへの置き換えが必要です。"
   },
   {
     "id": "complaints-intelligence",
-    "title": "Complaints Intelligence",
-    "summary": "Help complaint teams classify every complaint across channels, spot emerging conduct-risk themes early, and evidence timely resolution.",
+    "title": "苦情インテリジェンス",
+    "titleEn": "Complaints Intelligence",
+    "summary": "苦情対応チームが、チャネルを横断してすべての苦情を分類し、新たなコンダクトリスクのテーマを早期に発見し、適時の解決を証跡として示せるよう支援。",
+    "summaryEn": "Help complaint teams classify every complaint across channels, spot emerging conduct-risk themes early, and evidence timely resolution.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "prove-compliance",
@@ -1085,46 +2092,56 @@
       "conduct risk",
       "PII masking",
       "duplicates",
-      "emerging themes"
+      "emerging themes",
+      "苦情処理",
+      "お客さまの声",
+      "VOC分析",
+      "顧客本位の業務運営",
+      "金融ADR",
+      "コンダクトリスク",
+      "テキスト分析",
+      "コールセンター"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/complaints-intelligence-1.jpg",
-        "alt": "Overview: 40,141 complaints, 41.2 percent flagged high-risk, 94.0 percent resolved on time, weekly volume by product, and UDAAP, fair-lending and servicing flags from AI_CLASSIFY in a Dynamic Table"
+        "alt": "概要：苦情40,141件、高リスク判定41.2%、期限内解決94.0%、商品別の週次件数、Dynamic Table上でAI_CLASSIFYが付与したUDAAP・公正融資・サービシングのフラグ"
       },
       {
         "src": "assets/packs/complaints-intelligence-2.jpg",
-        "alt": "Emerging themes: a six-week heatmap with overdraft fee complaints up 1,013 percent in week 3, and an AI_AGG root-cause summary citing example complaints masked by AI_REDACT"
+        "alt": "新たなテーマ：6週間のヒートマップで当座貸越手数料の苦情が第3週に1,013%増加。AI_REDACTでマスキングした苦情例を引用したAI_AGGによる根本原因サマリー"
       },
       {
         "src": "assets/packs/complaints-intelligence-3.jpg",
-        "alt": "Complaint queue on the fair-lending review filter, with a quick-view drawer showing the AI_REDACT masked text and AI classification for one complaint"
+        "alt": "公正融資レビューのフィルターを適用した苦情キュー。1件の苦情についてAI_REDACTでマスキングしたテキストとAI分類を示すクイックビューパネル"
       },
       {
         "src": "assets/packs/complaints-intelligence-4.jpg",
-        "alt": "Case file: a mortgage application-denied complaint flagged as a possible fair-lending concern, with masked text, AI_CLASSIFY and AI_SENTIMENT results, and an AI_COMPLETE response draft labeled as a sample response"
+        "alt": "案件ファイル：公正融資上の懸念の可能性としてフラグ付けされた住宅ローン否決に関する苦情。マスキング済みテキスト、AI_CLASSIFYとAI_SENTIMENTの結果、サンプル応答と表示されたAI_COMPLETEによる回答案"
       },
       {
         "src": "assets/packs/complaints-intelligence-5.jpg",
-        "alt": "Case file: an unauthorized-transaction complaint with two earlier complaints from the same customer marked as likely duplicates by AI_EMBED and VECTOR_COSINE_SIMILARITY"
+        "alt": "案件ファイル：不正取引に関する苦情。同一顧客による過去の2件の苦情をAI_EMBEDとVECTOR_COSINE_SIMILARITYで重複の可能性ありと表示"
       },
       {
         "src": "assets/packs/complaints-intelligence-6.jpg",
-        "alt": "Regulatory view: AI subcategories rolled up to a regulator-style product and issue list, with on-time resolution by product and CSV export"
+        "alt": "規制当局向けビュー：AIによるサブカテゴリを当局形式の商品・論点リストに集約し、商品別の期限内解決率とCSVエクスポート"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-complaints-intelligence/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-complaints-intelligence/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-complaints-intelligence",
     "author": "Oz Oral",
-    "updated": "2026-11"
-  }
-,
+    "updated": "2026-11",
+    "jpNote": "銀行・保険・証券の苦情処理態勢やお客さまの声（VOC）分析で、全件の自動分類、新たな問題の早期検知、対応期限管理に応用でき、顧客本位の業務運営や金融ADR制度への対応状況の説明にもつながります。UDAAPや公正融資（fair lending）は米国固有の概念のため、日本では適合性原則、説明義務、不適切な販売・手数料に関する論点などの分類軸に置き換えるのが適切です。日本語の苦情テキストと、個人情報保護法を踏まえたマスキングの確認を含む合成データでの作り直しが必要です。"
+  },
   {
     "id": "payment-fraud-workbench",
-    "title": "Payment Fraud Investigation Workbench",
-    "summary": "Help fraud analysts score card and real-time payments, see linked accounts and devices, and close cases faster with an AI case summary.",
+    "title": "決済不正調査ワークベンチ",
+    "titleEn": "Payment Fraud Investigation Workbench",
+    "summary": "不正対策アナリストが、カード決済と即時決済をスコアリングし、関連する口座や端末を可視化し、AIによる案件サマリーで案件を迅速にクローズできるよう支援。",
+    "summaryEn": "Help fraud analysts score card and real-time payments, see linked accounts and devices, and close cases faster with an AI case summary.",
     "industry": "Payments",
     "function": "Risk",
     "outcome": "catch-financial-crime",
@@ -1151,49 +2168,60 @@
       "XGBoost",
       "link analysis",
       "alert queue",
-      "case management"
+      "case management",
+      "不正検知",
+      "カード不正",
+      "不正送金",
+      "マネーミュール",
+      "アカウント乗っ取り",
+      "即時決済",
+      "機械学習",
+      "不正調査"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/payment-fraud-workbench-1.jpg",
-        "alt": "Fraud overview: fraud rate of 14.0 bps, losses, alerts raised and precision, a daily alert and fraud-rate chart from Snowflake SQL, and the top reason codes"
+        "alt": "不正概要：不正率14.0bps、損失額、アラート発生件数と適合率、Snowflake SQLによる日次アラート・不正率チャート、主な理由コード"
       },
       {
         "src": "assets/packs/payment-fraud-workbench-2.jpg",
-        "alt": "Alert queue: XGBoost scores with reason codes, overdue SLA pills and actions, and a detail drawer with the payment's Feature Store inputs and a re-score from the Model Registry, labeled Sample model response"
+        "alt": "アラートキュー：理由コード付きのXGBoostスコア、SLA超過表示と操作、決済のFeature Store入力値とModel Registryによる再スコアを示す詳細パネル（サンプルモデル応答と表示）"
       },
       {
         "src": "assets/packs/payment-fraud-workbench-3.jpg",
-        "alt": "Account takeover case: an AI case summary with signals and a recommended next step from AI_COMPLETE, labeled Sample AI response, beside the analyst decision checklist"
+        "alt": "アカウント乗っ取り案件：AI_COMPLETEによるシグナルと推奨される次のアクションを含むAI案件サマリー（サンプルAI応答と表示）と、アナリストの判断チェックリスト"
       },
       {
         "src": "assets/packs/payment-fraud-workbench-4.jpg",
-        "alt": "Mule-ring case: a link graph of 13 accounts, 4 devices and 3 IPs from a recursive CTE, a map of where the card was used, and the alert timeline"
+        "alt": "ミュールリング案件：再帰CTEで抽出した13口座・4端末・3IPのリンクグラフ、カード利用場所の地図、アラートのタイムライン"
       },
       {
         "src": "assets/packs/payment-fraud-workbench-5.jpg",
-        "alt": "Impossible travel case: a map path from a Boston swipe to a flagged Miami swipe 28 minutes later, 2,019 km apart at 4,400 km/h by ST_DISTANCE, beside a single-account link graph"
+        "alt": "物理的に不可能な移動の案件：ボストンでの利用から28分後にマイアミでフラグ付けされた利用までの地図上の経路。ST_DISTANCEにより2,019km・時速4,400km。単一口座のリンクグラフを併記"
       },
       {
         "src": "assets/packs/payment-fraud-workbench-6.jpg",
-        "alt": "Model and rules: threshold slider at 0.80 with precision, recall, alerts per day and fraud caught on labeled synthetic payments"
+        "alt": "モデルとルール：閾値スライダー0.80での適合率・再現率・1日あたりアラート件数・不正検知件数（ラベル付き合成決済データ）"
       },
       {
         "src": "assets/packs/payment-fraud-workbench-7.jpg",
-        "alt": "Ask: a Cortex Agent over Cortex Analyst answers which merchants had card-testing patterns this week, labeled Sample AI response, with the SQL it ran"
+        "alt": "質問：Cortex Analyst上のCortex Agentが今週カードテスティングのパターンが見られた加盟店を回答（サンプルAI応答と表示）。実行したSQLも表示"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-payment-fraud-workbench/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-payment-fraud-workbench/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-payment-fraud-workbench",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "カード会社の不正利用モニタリングや、銀行のインターネットバンキング不正送金・不正口座（マネーミュール）対策の調査業務に応用できます。即時決済は全銀システムやことら送金などに読み替え、日本で利用する際は、円建て金額、国内の地名・加盟店、日本の口座番号体系を含む合成データへの置き換えが必要です。不正利用対策は割賦販売法上のカード番号等の不正利用防止措置やマネロン・テロ資金供与対策の文脈でも説明できます。"
   },
   {
     "id": "loan-file-review",
-    "title": "Mortgage Loan File Review",
-    "summary": "Help loan processors and QC reviewers extract borrower documents, verify them against the application, and clear conditions faster.",
+    "title": "住宅ローン審査ファイルレビュー",
+    "titleEn": "Mortgage Loan File Review",
+    "summary": "ローン事務担当者と品質管理（QC）レビュー担当者が、借入人の書類からデータを抽出し、申込内容と照合し、融資条件の充足確認を迅速に進められるよう支援。",
+    "summaryEn": "Help loan processors and QC reviewers extract borrower documents, verify them against the application, and clear conditions faster.",
     "industry": "Banking",
     "function": "Operations",
     "outcome": "manage-risk",
@@ -1203,7 +2231,8 @@
       "Cortex AI_CLASSIFY",
       "Cortex AI_COMPLETE",
       "Cortex Search",
-      "Streams", "Tasks"
+      "Streams",
+      "Tasks"
     ],
     "tags": [
       "mortgage",
@@ -1212,49 +2241,60 @@
       "income verification",
       "quality control",
       "document AI",
-      "lending"
+      "lending",
+      "住宅ローン",
+      "ローン審査",
+      "書類チェック",
+      "OCR",
+      "AI_EXTRACT",
+      "融資事務",
+      "審査業務効率化",
+      "品質管理"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/loan-file-review-1.jpg",
-        "alt": "Pipeline: 54 active loans by stage, 51 open conditions, 512 of 512 documents extracted, a sortable work queue and the files with a mismatch, from a stage, stream and task pipeline"
+        "alt": "パイプライン：ステージ別の進行中ローン54件、未充足条件51件、書類512件中512件を抽出済み、並べ替え可能な作業キューと不一致のあるファイル。Stage・Stream・Taskによるパイプライン"
       },
       {
         "src": "assets/packs/loan-file-review-2.jpg",
-        "alt": "Loan file: stated monthly income of $9,440 fails against $8,000.01 verified from the pay stub by AI_EXTRACT and a SQL tolerance rule, beside the parsed pay stub and its extracted fields"
+        "alt": "ローンファイル：申告月収$9,440が、AI_EXTRACTで給与明細から確認した$8,000.01とSQLの許容誤差ルールで照合し不合格。解析した給与明細と抽出項目を併記"
       },
       {
         "src": "assets/packs/loan-file-review-3.jpg",
-        "alt": "Loan file: an $18,500 mobile check deposit pulled from a bank statement with AI_EXTRACT table extraction fails the 50 percent of monthly income threshold"
+        "alt": "ローンファイル：AI_EXTRACTの表抽出で銀行取引明細から取り出した$18,500のモバイル小切手入金が、月収の50%という閾値に抵触"
       },
       {
         "src": "assets/packs/loan-file-review-4.jpg",
-        "alt": "Borrower request: an editable email drafted with AI_COMPLETE for the open income condition, labeled as a sample response"
+        "alt": "借入人への依頼：未充足の収入条件についてAI_COMPLETEで作成した編集可能なメール（サンプル応答と表示）"
       },
       {
         "src": "assets/packs/loan-file-review-5.jpg",
-        "alt": "QC sampling: findings by type against 158 post-closing reviews, the share of loans with a finding over time, the pre-closing sample, and an AI_COMPLETE QC narrative"
+        "alt": "QCサンプリング：融資実行後レビュー158件に対する種類別指摘、指摘のあるローン比率の推移、融資実行前サンプル、AI_COMPLETEによるQCナラティブ"
       },
       {
         "src": "assets/packs/loan-file-review-6.jpg",
-        "alt": "Ask the file: Cortex Search and AI_COMPLETE answer the borrower's verified monthly income with the arithmetic and six numbered citations"
+        "alt": "ファイルへの質問：Cortex SearchとAI_COMPLETEが借入人の確認済み月収を計算過程と6つの番号付き引用で回答"
       },
       {
         "src": "assets/packs/loan-file-review-7.jpg",
-        "alt": "Pipeline in dark mode: the same stage line, KPI tiles and work queue"
+        "alt": "ダークモードのパイプライン：同じステージライン、KPIタイル、作業キュー"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-loan-file-review/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-loan-file-review/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-loan-file-review",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "銀行の住宅ローン審査で、源泉徴収票・課税証明書・給与明細・通帳コピーなどの提出書類から項目を抽出し、申込内容と自動照合する事務効率化に応用できます。日本で利用する際は、書類を日本の様式（源泉徴収票、住民税決定通知書、売買契約書・重要事項説明書など）の日本語書類に、金額を円建てに置き換える必要があり、団体信用生命保険（団信）の加入要件や返済負担率の確認ルールなど国内の審査実務に合わせた調整が必要です。"
   },
   {
     "id": "collections-copilot",
-    "title": "Collections Prioritization Copilot",
-    "summary": "Help collections teams contact the right delinquent customers first, with the right offer and a compliant, empathetic conversation guide.",
+    "title": "債権回収優先度コパイロット",
+    "titleEn": "Collections Prioritization Copilot",
+    "summary": "回収チームが、優先して連絡すべき延滞顧客に、適切な提案と、法令を遵守した配慮ある会話ガイドで対応できるよう支援。",
+    "summaryEn": "Help collections teams contact the right delinquent customers first, with the right offer and a compliant, empathetic conversation guide.",
     "industry": "Banking",
     "function": "Operations",
     "outcome": "manage-risk",
@@ -1279,45 +2319,56 @@
       "call QA",
       "debt collection compliance",
       "auto loans",
-      "XGBoost"
+      "XGBoost",
+      "債権回収",
+      "延滞管理",
+      "督促",
+      "貸金業法",
+      "取立て規制",
+      "返済猶予",
+      "通話モニタリング",
+      "コールセンター"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/collections-copilot-1.jpg",
-        "alt": "Calvessa portfolio screen: a dusk-gradient header, KPI tiles with sparklines for 1,999 delinquent loans, a 4.15% 30+ DPD rate, $2.11M past due, a 77% roll rate, a 20% cure rate and a 45% promise-kept rate, four story cards, the daily delinquency-rate chart and the roll ladder"
+        "alt": "Calvessaポートフォリオ画面：夕暮れ調のグラデーションヘッダー、延滞ローン1,999件・30日超延滞率4.15%・延滞額$2.11M・ロールレート77%・キュアレート20%・約束履行率45%のスパークライン付きKPIタイル、4枚のストーリーカード、日次延滞率チャート、ロールラダー"
       },
       {
         "src": "assets/packs/collections-copilot-2.jpg",
-        "alt": "Today's queue filtered to borrowers who text back in the evening, with the first row selected and a side drawer open showing days past due, past due, roll risk, the best way to reach (text in the evening) against their usual morning calls, the suggested offer and calls used out of 7"
+        "alt": "夜間にテキストで返信する借入人に絞り込んだ本日のキュー。先頭行を選択し、延滞日数、延滞額、ロールリスク、普段の朝の電話に対する最適な連絡手段（夜間のテキスト）、提案するオファー、7回中の架電使用回数を示すサイドパネル"
       },
       {
         "src": "assets/packs/collections-copilot-3.jpg",
-        "alt": "Account workspace for a borrower 42 days past due with a 95% roll risk and two broken promises: profile header, reach heatmap by channel and time of day, and a conversation guide panel labeled Sample AI response with its sources"
+        "alt": "延滞42日・ロールリスク95%・約束不履行2回の借入人の口座ワークスペース：プロフィールヘッダー、チャネル別・時間帯別の連絡可能性ヒートマップ、出典付きの会話ガイドパネル（サンプルAI応答と表示）"
       },
       {
         "src": "assets/packs/collections-copilot-4.jpg",
-        "alt": "Account workspace for a flood-area borrower in ZIP 70502 tagged Severe flooding (synthetic event): eligible for disaster forbearance, the Hardship action tab and the confirmation Enrollment requested for review"
+        "alt": "深刻な洪水（合成イベント）のタグが付いたZIP 70502の洪水被災地域の借入人の口座ワークスペース：災害時の返済猶予の対象、困窮支援アクションタブ、「申込をレビューに回付」の確認表示"
       },
       {
         "src": "assets/packs/collections-copilot-5.jpg",
-        "alt": "Call QA: 381 calls reviewed, 33 flagged, 12 high risk; the transcript TR900001 shown as chat bubbles where the agent threatens arrest and a workplace visit, with high-risk flags and a coaching note labeled Sample AI response"
+        "alt": "通話QA：381件の通話をレビューし33件をフラグ付け、12件が高リスク。担当者が逮捕や勤務先訪問をほのめかすトランスクリプトTR900001をチャット形式で表示し、高リスクフラグとコーチングメモ（サンプルAI応答と表示）"
       },
       {
         "src": "assets/packs/collections-copilot-6.jpg",
-        "alt": "Ask screen: the question Which accounts broke promises twice this month? in a dusk chat bubble, answered with a count of accounts and a table, labeled Sample AI response, with the generated SQL and sources"
+        "alt": "質問画面：「今月2回約束を破った口座は？」という質問を夕暮れ調のチャットバブルで表示し、口座数と表で回答（サンプルAI応答と表示）。生成されたSQLと出典を表示"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-collections-copilot/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-collections-copilot/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-collections-copilot",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "カード会社・消費者金融・銀行の延滞債権管理で、連絡の優先順位付け、最適な連絡手段・時間帯の選定、督促通話の品質チェックに応用できます。日本では貸金業法などで取立て行為の規制（不適切な時間帯の連絡や勤務先への訪問、威迫の禁止等）があるため、通話QAのルールや会話ガイドはこれら国内規制や業界の自主規制に合わせて定義し直す必要があります。日本で利用する際は、円建ての延滞額、日本語の通話テキスト、国内の災害（地震・豪雨等）を想定した返済猶予・条件変更のシナリオを含む合成データへの置き換えが必要です。"
   },
   {
     "id": "regulatory-change-tracker",
-    "title": "Regulatory Change Tracker",
-    "summary": "Help compliance teams read new rules and guidance, map obligations to internal policies and controls, and track the gaps to closure.",
+    "title": "規制変更トラッカー",
+    "titleEn": "Regulatory Change Tracker",
+    "summary": "コンプライアンス部門による新たな規則・ガイダンスの読解を支援。義務事項を社内規程・統制にマッピングし、ギャップを解消まで追跡。",
+    "summaryEn": "Help compliance teams read new rules and guidance, map obligations to internal policies and controls, and track the gaps to closure.",
     "industry": "Financial Services",
     "function": "Compliance",
     "outcome": "prove-compliance",
@@ -1328,7 +2379,8 @@
       "Cortex AI_EMBED",
       "Cortex Search",
       "Cortex Agents",
-      "Streams", "Tasks"
+      "Streams",
+      "Tasks"
     ],
     "tags": [
       "regulatory change",
@@ -1337,380 +2389,718 @@
       "controls",
       "gap tracking",
       "horizon scanning",
-      "document AI"
+      "document AI",
+      "規制変更管理",
+      "法令改正対応",
+      "義務事項管理",
+      "規程マッピング",
+      "内部統制",
+      "ギャップ管理",
+      "ホライズンスキャニング",
+      "ドキュメントAI",
+      "コンプライアンス"
     ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/regulatory-change-tracker-1.jpg",
-        "alt": "Change inbox with five KPI tiles, an effective-date runway chart with gap months in red, a by-regulator bar list, and a three-pane docket showing notice RCN-2026-004 with its AI applicability assessment and obligations"
+        "alt": "変更受信箱：5つのKPIタイル、ギャップのある月を赤で示した施行日ランウェイチャート、規制当局別の棒グラフリスト、通知RCN-2026-004とそのAI適用性評価・義務事項を表示する3ペインのドケット"
       },
       {
         "src": "assets/packs/regulatory-change-tracker-2.jpg",
-        "alt": "Full notice RCN-2026-004 with each numbered requirement highlighted, requirement 3.2 marked Requirement not met, beside the AI assessment, decision panel and mapped obligations"
+        "alt": "通知RCN-2026-004の全文：番号付きの各要件がハイライトされ、要件3.2が「要件未充足」と表示。横にAI評価、判断パネル、マッピング済み義務事項"
       },
       {
         "src": "assets/packs/regulatory-change-tracker-3.jpg",
-        "alt": "Obligation map filtered to gaps, with KPI tiles, a similarity score histogram, a coverage verdict donut, and a details drawer showing candidate policies, the closest control and the AI verdict"
+        "alt": "ギャップで絞り込んだ義務マップ：KPIタイル、類似度スコアのヒストグラム、カバレッジ判定のドーナツチャート、候補規程・最も近い統制・AI判定を表示する詳細ドロワー"
       },
       {
         "src": "assets/packs/regulatory-change-tracker-4.jpg",
-        "alt": "Gap tracker with KPI tiles, a gaps-by-owner-team chart, and a board with Open, In progress, Ready for review and Closed columns of gap cards showing owner and due date"
+        "alt": "ギャップトラッカー：KPIタイル、担当チーム別ギャップのチャート、未着手・対応中・レビュー待ち・完了の列に担当者と期限付きのギャップカードを並べたボード"
       },
       {
         "src": "assets/packs/regulatory-change-tracker-5.jpg",
-        "alt": "Ask the rulebook answering how long complaint records must be kept, labeled Sample AI response, with citation chips in the text and index cards for the notice, two policies and a control"
+        "alt": "規則集への質問：苦情記録の保存期間に回答する「AI応答サンプル」。本文中に引用チップ、通知・2つの規程・1つの統制のインデックスカードを表示"
       },
       {
         "src": "assets/packs/regulatory-change-tracker-6.jpg",
-        "alt": "Annuity suitability notice RCN-2026-016 in the inbox reading pane, with a fresh AI assessment saying it does not apply because the bank sells no insurance or annuities"
+        "alt": "受信箱の閲覧ペインに表示された年金保険の適合性に関する通知RCN-2026-016。当行は保険・年金商品を販売していないため適用外とする最新のAI評価"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-regulatory-change-tracker/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-regulatory-change-tracker/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-regulatory-change-tracker",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "金融庁の監督指針・告示改正やパブリックコメント案、業界団体ガイドラインの更新を取り込み、社内規程・統制とのギャップ管理に活用するシナリオに置き換えやすいパックです。日本で利用する際は、合成データの通知・規程・統制を日本語の文書に差し替え、日本語文書に対する抽出・分類・検索の精度を事前に検証する必要があります。規制当局名や施行日の構成も日本の制度に合わせて調整が必要です。"
   },
   {
     "id": "institutional-client-reporting",
-    "title": "Institutional Client Reporting",
-    "summary": "Give each institutional client performance, holdings and fee reporting from one governed source, with an AI-drafted quarterly letter, and deliver the same data to them as a Snowflake share.",
+    "title": "機関投資家向けレポーティング",
+    "titleEn": "Institutional Client Reporting",
+    "summary": "機関投資家の顧客ごとに、パフォーマンス・保有資産・報酬のレポーティングを単一のガバナンスされたデータソースから提供することを支援。AIが四半期レターを下書きし、同じデータをSnowflakeのシェアとして顧客に提供。",
+    "summaryEn": "Give each institutional client performance, holdings and fee reporting from one governed source, with an AI-drafted quarterly letter, and deliver the same data to them as a Snowflake share.",
     "industry": "Asset Management",
     "function": "Investments",
     "outcome": "serve-clients",
-    "features": ["Row Access Policies", "Dynamic Tables", "Secure Data Sharing", "Secure Views", "Cortex AI_COMPLETE", "Semantic Views", "Cortex Analyst", "Cortex Agents"],
-    "tags": ["client reporting", "performance attribution", "pension", "endowment", "insurer", "quarterly letter", "fee billing", "investment guidelines", "mandates"],
+    "features": [
+      "Row Access Policies",
+      "Dynamic Tables",
+      "Secure Data Sharing",
+      "Secure Views",
+      "Cortex AI_COMPLETE",
+      "Semantic Views",
+      "Cortex Analyst",
+      "Cortex Agents"
+    ],
+    "tags": [
+      "client reporting",
+      "performance attribution",
+      "pension",
+      "endowment",
+      "insurer",
+      "quarterly letter",
+      "fee billing",
+      "investment guidelines",
+      "mandates",
+      "運用報告",
+      "顧客レポーティング",
+      "パフォーマンス要因分析",
+      "年金基金",
+      "機関投資家",
+      "四半期レポート",
+      "運用報酬",
+      "運用ガイドライン",
+      "投資一任"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/institutional-client-reporting-1.jpg",
-        "alt": "Firm view: $2.39B AUM across 8 mandates, 4 of 8 ahead of benchmark, one guideline breach, one fee exception and one report past SLA, above the mandate table with Q3 returns versus benchmarks from Dynamic Tables"
+        "alt": "会社ビュー：8マンデートで運用資産残高23.9億ドル、8件中4件がベンチマーク超過、ガイドライン違反1件、報酬例外1件、SLA超過レポート1件。その下にDynamic Tablesによる第3四半期リターンとベンチマーク比較のマンデート表"
       },
       {
         "src": "assets/packs/institutional-client-reporting-2.jpg",
-        "alt": "Client view Q3 attribution, queried as the client role under a row access policy: Tessavane Biologics contributed +1.08 pp of +1.14 pp active return (95%), with sector allocation and selection bars and a top-contributor table"
+        "alt": "行アクセスポリシーのもと顧客ロールでクエリした顧客ビューの第3四半期要因分析：アクティブリターン+1.14ppのうちTessavane Biologicsが+1.08pp（95%）を寄与。セクター配分・銘柄選択の棒グラフと上位寄与銘柄の表"
       },
       {
         "src": "assets/packs/institutional-client-reporting-3.jpg",
-        "alt": "Mandate drill-down for Fenwarren US Growth Equity: Q3 return +12.99% versus +11.75%, and guideline checks with Technology at 33.26% flagged as a breach of its 30% limit"
+        "alt": "Fenwarren US Growth Equityのマンデート詳細：第3四半期リターン+12.99%（ベンチマーク+11.75%）。ガイドラインチェックではテクノロジーが33.26%で上限30%違反として警告"
       },
       {
         "src": "assets/packs/institutional-client-reporting-4.jpg",
-        "alt": "Quarterly letter drafted with Cortex AI_COMPLETE for Halvestone Foundation, labeled Sample AI response, with the report stage bar, a figure check showing 14 of 14 figures matching, and the fact pack"
+        "alt": "Cortex AI_COMPLETEでHalvestone Foundation向けに下書きした四半期レター（「AI応答サンプル」）。レポート工程バー、14件中14件の数値が一致した数値チェック、ファクトパック"
       },
       {
         "src": "assets/packs/institutional-client-reporting-5.jpg",
-        "alt": "Deliver as a share: ICR_C02_SHARE with 10 secure views, 411 rows for the client of 2,740 across all clients, rows per view counted as firm and as client, and the share's grants"
+        "alt": "シェアとして提供：10個のセキュアビューを含むICR_C02_SHARE、全顧客2,740行のうち当該顧客分411行、ビューごとの行数を会社・顧客それぞれで集計、シェアの権限付与"
       },
       {
         "src": "assets/packs/institutional-client-reporting-6.jpg",
-        "alt": "Client question answered by a Cortex Agent with Cortex Analyst as the client role: the three holdings that contributed most to Q3 excess return, with a result table, labeled Sample AI response"
+        "alt": "Cortex AnalystとCortex Agentが顧客ロールで回答した顧客の質問：第3四半期の超過リターンに最も寄与した保有3銘柄と結果表（「AI応答サンプル」）"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-institutional-client-reporting/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-institutional-client-reporting/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-institutional-client-reporting",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "年金基金・保険会社・学校法人などの機関投資家向けに、運用報告書、パフォーマンス要因分析、ガイドライン遵守状況の報告を行う資産運用会社・信託銀行のシナリオに応用できます。日本で利用する際は、ドル建ての合成データを円建てに置き換え、ベンチマーク（TOPIX等）、四半期レターの日本語化、顧客側でのデータ受領方法（Secure Data Sharing の活用可否）などを調整する必要があります。"
   },
   {
     "id": "real-time-payments-lakehouse",
-    "title": "Real-Time Payments Lakehouse",
-    "summary": "Stream payment events into Snowflake in seconds, keep them in open Iceberg tables other engines can read, and monitor volumes, failures and unusual spikes live.",
+    "title": "リアルタイム決済レイクハウス",
+    "titleEn": "Real-Time Payments Lakehouse",
+    "summary": "決済イベントを数秒でSnowflakeにストリーミング取り込みすることを支援。他のエンジンからも読めるオープンなIceberg Tablesに保持し、取引量・失敗・異常な急増をリアルタイムに監視。",
+    "summaryEn": "Stream payment events into Snowflake in seconds, keep them in open Iceberg tables other engines can read, and monitor volumes, failures and unusual spikes live.",
     "industry": "Payments",
     "function": "Operations",
     "outcome": "manage-risk",
-    "features": ["Snowpipe Streaming", "Apache Iceberg Tables", "Dynamic Tables", "Alerts", "Cortex Agents", "Cortex Analyst", "Semantic Views"],
-    "tags": ["streaming", "lakehouse", "open table format", "payment rails", "processor outage", "decline rate", "settlement latency", "returns", "card testing", "incidents"],
+    "features": [
+      "Snowpipe Streaming",
+      "Apache Iceberg Tables",
+      "Dynamic Tables",
+      "Alerts",
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Semantic Views"
+    ],
+    "tags": [
+      "streaming",
+      "lakehouse",
+      "open table format",
+      "payment rails",
+      "processor outage",
+      "decline rate",
+      "settlement latency",
+      "returns",
+      "card testing",
+      "incidents",
+      "リアルタイム決済",
+      "ストリーミング",
+      "レイクハウス",
+      "Iceberg",
+      "決済モニタリング",
+      "拒否率",
+      "決済障害",
+      "カードテスティング",
+      "インシデント管理"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/real-time-payments-lakehouse-1.jpg",
-        "alt": "Live monitor: events per second, approval and decline rate KPIs and five rail tiles, with the digital wallet tile flagged as a breach at 40% declines, above a 60-minute events chart; Dynamic Tables over a streamed Iceberg table"
+        "alt": "ライブモニター：毎秒イベント数、承認率・拒否率のKPIと5つの決済レールのタイル。デジタルウォレットのタイルが拒否率40%で閾値超過として警告され、その下に60分間のイベントチャート。ストリーミング取り込みされたIceberg Table上のDynamic Tables"
       },
       {
         "src": "assets/packs/real-time-payments-lakehouse-2.jpg",
-        "alt": "Live monitor charts: decline rate by rail over 24 hours with the wallet spike above the 15% threshold, settlement latency with instant credit climbing past 8 seconds, and the merchants with the most declines in the last hour"
+        "alt": "ライブモニターのチャート：決済レール別の24時間の拒否率（ウォレットが閾値15%を超えて急増）、即時入金が8秒超まで上昇する決済レイテンシ、直近1時間で拒否が最も多い加盟店"
       },
       {
         "src": "assets/packs/real-time-payments-lakehouse-3.jpg",
-        "alt": "Pipeline: producer, Snowpipe Streaming pipe, Snowflake-managed Iceberg table, Dynamic Tables and Alert as a flow, with ingest freshness, Dynamic Table lag, and the Iceberg catalog, storage and metadata version"
+        "alt": "パイプライン：プロデューサー、Snowpipe Streamingのパイプ、Snowflake管理のIceberg Table、Dynamic Tables、Alertの流れ。取り込み鮮度、Dynamic Tableの遅延、Icebergのカタログ・ストレージ・メタデータバージョン"
       },
       {
         "src": "assets/packs/real-time-payments-lakehouse-4.jpg",
-        "alt": "Incidents: five incidents opened by a Snowflake Alert, with the ACH AC01 return spike selected, its hourly returns chart above the threshold, top merchants, and the payee validation change logged just before it"
+        "alt": "インシデント：Snowflake Alertが起票した5件のインシデント。ACH AC01返却の急増を選択し、閾値を超える時間別返却チャート、上位加盟店、その直前に記録された受取人検証の変更を表示"
       },
       {
         "src": "assets/packs/real-time-payments-lakehouse-5.jpg",
-        "alt": "Run alert now: a sample run result above a wallet decline-rate incident opened by the scheduled Alert from streamed events, with its 5-minute decline-rate chart and the merchants affected"
+        "alt": "今すぐアラートを実行：サンプル実行結果と、ストリーミングイベントから定期実行のAlertが起票したウォレット拒否率インシデント、5分間隔の拒否率チャート、影響を受けた加盟店"
       },
       {
         "src": "assets/packs/real-time-payments-lakehouse-6.jpg",
-        "alt": "Ask payments: a Cortex Agent answer, labeled Sample AI response, naming Quillmarsh Digital as the merchant with the most authorizations under $5 today, with a results table from Cortex Analyst"
+        "alt": "決済への質問：Cortex Agentの回答（「AI応答サンプル」）。本日5ドル未満のオーソリが最も多い加盟店としてQuillmarsh Digitalを挙げ、Cortex Analystによる結果表を表示"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-real-time-payments-lakehouse/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-real-time-payments-lakehouse/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-real-time-payments-lakehouse",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "全銀システムやことら、カード・QRコード決済、デビットなど複数の決済手段の取引を即時に監視し、障害や不正の兆候を早期検知するシナリオに置き換えられます。日本で利用する際は、ACHや米国の返却コードなどの米国固有の決済レール・用語を国内の決済手段に読み替え、金額を円建てに、加盟店名等を日本語の合成データに差し替える必要があります。"
   },
   {
     "id": "reconciliation-exceptions-agent",
-    "title": "Reconciliation and Exceptions Agent",
-    "summary": "Match ledger, bank and custodian records automatically, explain every break from the supporting documents, and route what remains to the right team with a suggested fix.",
+    "title": "照合・例外処理エージェント",
+    "titleEn": "Reconciliation and Exceptions Agent",
+    "summary": "元帳・銀行・カストディアンの記録の自動照合を支援。各不一致の原因を裏付け書類から説明し、残った例外を修正案とともに適切なチームへ振り分け。",
+    "summaryEn": "Match ledger, bank and custodian records automatically, explain every break from the supporting documents, and route what remains to the right team with a suggested fix.",
     "industry": "Financial Services",
     "function": "Operations",
     "outcome": "manage-risk",
-    "features": ["Dynamic Tables", "JAROWINKLER_SIMILARITY", "Cortex AI_EXTRACT", "Cortex AI_CLASSIFY", "Cortex AI_COMPLETE", "Tasks", "Semantic Views", "Cortex Agents"],
-    "tags": ["reconciliation", "breaks", "exceptions", "matching", "settlements", "custody", "bank statements", "trade confirmations"],
+    "features": [
+      "Dynamic Tables",
+      "JAROWINKLER_SIMILARITY",
+      "Cortex AI_EXTRACT",
+      "Cortex AI_CLASSIFY",
+      "Cortex AI_COMPLETE",
+      "Tasks",
+      "Semantic Views",
+      "Cortex Agents"
+    ],
+    "tags": [
+      "reconciliation",
+      "breaks",
+      "exceptions",
+      "matching",
+      "settlements",
+      "custody",
+      "bank statements",
+      "trade confirmations",
+      "勘定照合",
+      "突合",
+      "不一致",
+      "例外処理",
+      "決済",
+      "カストディ",
+      "銀行明細",
+      "約定照合",
+      "バックオフィス"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/reconciliation-exceptions-agent-1.jpg",
-        "alt": "Overview: 98.5% match rate, 49 pairs matched beyond the exact pass, 58 open breaks worth $4.51M, matches by day from the Dynamic Tables, breaks by age, planted stories and AI_CLASSIFY break types"
+        "alt": "概要：照合率98.5%、完全一致以外で照合された49ペア、未解消の不一致58件（451万ドル）、Dynamic Tablesによる日次照合件数、経過日数別の不一致、仕込まれたシナリオ、AI_CLASSIFYによる不一致タイプ"
       },
       {
         "src": "assets/packs/reconciliation-exceptions-agent-2.jpg",
-        "alt": "Matching after a rerun with tolerance 1.00, a one-day window and name threshold 80: tolerance pairs 32, fuzzy pairs 23 and open breaks down by 6 to 52, replayed as a Sample run"
+        "alt": "許容差1.00、1日の時間幅、名前閾値80で再実行した後の照合：許容差ペア32件、あいまい一致ペア23件、未解消の不一致は6件減の52件（サンプル実行として再現）"
       },
       {
         "src": "assets/packs/reconciliation-exceptions-agent-3.jpg",
-        "alt": "Exception queue: open breaks for four teams with SLA breaches and value, an ask-the-queue box powered by a Cortex Agent, and a sortable list of breaks with type, age and SLA status"
+        "alt": "例外キュー：4チームの未解消不一致とSLA超過・金額、Cortex Agentによるキューへの質問ボックス、タイプ・経過日数・SLA状況で並べ替え可能な不一致リスト"
       },
       {
         "src": "assets/packs/reconciliation-exceptions-agent-4.jpg",
-        "alt": "Break for trade T7004418: ledger 1,248,600.00 EUR against statement and AI_EXTRACT confirm net 1,246,850.00, with a Sample AI response root cause suggesting GL_CORRECTED_TO_CONFIRM"
+        "alt": "取引T7004418の不一致：元帳1,248,600.00ユーロに対し、明細およびAI_EXTRACTで読み取ったコンファメーションの純額は1,246,850.00。GL_CORRECTED_TO_CONFIRMを提案する根本原因の「AI応答サンプル」"
       },
       {
         "src": "assets/packs/reconciliation-exceptions-agent-5.jpg",
-        "alt": "An 18,400.00 USD incoming wire with no ledger entry: audit trail of five reassignments between Cash Operations and Securities Settlements, and a Sample AI response suggesting ESCALATE_SINGLE_OWNER"
+        "alt": "元帳記帳のない18,400.00ドルの被仕向送金：資金オペレーション部門と証券決済部門の間で5回担当が付け替えられた監査証跡と、ESCALATE_SINGLE_OWNERを提案する「AI応答サンプル」"
       },
       {
         "src": "assets/packs/reconciliation-exceptions-agent-6.jpg",
-        "alt": "Name-mismatch break for Brennick Ridge Capital: same amount and date on both sides, statement text BRNCK RDG CAPITAL MGT scoring 86 on JAROWINKLER_SIMILARITY against a threshold of 90"
+        "alt": "Brennick Ridge Capitalの名義不一致：双方で金額と日付は同一だが、明細上の表記BRNCK RDG CAPITAL MGTのJAROWINKLER_SIMILARITYスコアが86で閾値90に届かない"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-reconciliation-exceptions-agent/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-reconciliation-exceptions-agent/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-reconciliation-exceptions-agent",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "銀行・証券・信託銀行のバックオフィスで行う勘定照合、カストディ残高照合、約定・決済照合の例外処理効率化に応用できます。日本で利用する際は、通貨を円建て中心にし、全角・半角カナを含む日本語の名義表記ゆれへの対応（名前類似度の閾値設計）や、日本語の帳票・コンファメーションからの抽出を検証・調整する必要があります。"
   },
   {
     "id": "data-product-publisher",
-    "title": "Data Product Publisher",
-    "summary": "Turn a proprietary dataset into a governed data product: package it in tiers, publish a listing with sample questions, and see which consumers use what so you can price and upsell.",
+    "title": "データプロダクト・パブリッシャー",
+    "titleEn": "Data Product Publisher",
+    "summary": "独自データセットをガバナンスされたデータプロダクトに変えることを支援。ティア別にパッケージ化し、サンプル質問付きのリスティングを公開。どの利用者が何を使っているかを把握し、価格設定やアップセルに活用。",
+    "summaryEn": "Turn a proprietary dataset into a governed data product: package it in tiers, publish a listing with sample questions, and see which consumers use what so you can price and upsell.",
     "industry": "Capital Markets",
     "function": "Sales",
     "outcome": "serve-clients",
-    "features": ["Secure Data Sharing", "Secure Views", "Dynamic Data Masking", "Semantic Views", "Cortex Analyst", "Cortex Agents", "Cortex AI_COMPLETE"],
-    "tags": ["data products", "data monetization", "data provider", "tiers", "entitlements", "private listing", "upsell", "renewal", "usage analytics", "ESG data", "fundamentals"],
+    "features": [
+      "Secure Data Sharing",
+      "Secure Views",
+      "Dynamic Data Masking",
+      "Semantic Views",
+      "Cortex Analyst",
+      "Cortex Agents",
+      "Cortex AI_COMPLETE"
+    ],
+    "tags": [
+      "data products",
+      "data monetization",
+      "data provider",
+      "tiers",
+      "entitlements",
+      "private listing",
+      "upsell",
+      "renewal",
+      "usage analytics",
+      "ESG data",
+      "fundamentals",
+      "データプロダクト",
+      "データ販売",
+      "データ利活用",
+      "データ外部提供",
+      "プラン設計",
+      "利用権限",
+      "プライベートリスティング",
+      "利用状況分析",
+      "ESGデータ"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/data-product-publisher-1.jpg",
-        "alt": "Product catalog with four KPI tiles, Basic, Standard and Premium tier cards showing list price, table and column counts, share and database role, and the first dataset freshness cards"
+        "alt": "プロダクトカタログ：4つのKPIタイル、定価・テーブル数・カラム数・シェア・データベースロールを示すBasic・Standard・Premiumのティアカード、先頭のデータセット鮮度カード"
       },
       {
         "src": "assets/packs/data-product-publisher-2.jpg",
-        "alt": "Consumer preview as a Premium subscriber: Cortex Analyst ranks five Energy issuers by carbon intensity, labeled Sample AI response, with the results table"
+        "alt": "Premium契約者としての利用者プレビュー：Cortex Analystがエネルギーセクターの発行体5社を炭素強度でランク付けした「AI応答サンプル」と結果表"
       },
       {
         "src": "assets/packs/data-product-publisher-3.jpg",
-        "alt": "Masking preview of ESG scores as Basic and Standard: Dynamic Data Masking hides the pillar scores and carbon intensity for Basic and only carbon intensity for Standard"
+        "alt": "BasicおよびStandardでのESGスコアのマスキングプレビュー：Dynamic Data MaskingによりBasicでは柱別スコアと炭素強度を、Standardでは炭素強度のみを非表示"
       },
       {
         "src": "assets/packs/data-product-publisher-4.jpg",
-        "alt": "Usage and revenue with reads, contract value, upsell potential and renewal at risk, and signal cards for two upsells, a churn risk, an unused table and APAC concentration"
+        "alt": "利用状況と収益：参照回数、契約金額、アップセル余地、更新リスク。2件のアップセル、解約リスク、未使用テーブル、APAC集中を示すシグナルカード"
       },
       {
         "src": "assets/packs/data-product-publisher-5.jpg",
-        "alt": "Subscriber drill-down for Torvane Partners: weekly reads falling sharply from late September, most-read columns, and a renewal-risk note with 49 days to renewal"
+        "alt": "Torvane Partnersの契約者詳細：9月下旬から週次参照回数が急減、よく参照されるカラム、更新まで49日の更新リスクメモ"
       },
       {
         "src": "assets/packs/data-product-publisher-6.jpg",
-        "alt": "Consumer preview as a Basic subscriber: the agent explains carbon intensity is not included in the tier instead of ranking issuers"
+        "alt": "Basic契約者としての利用者プレビュー：発行体をランク付けする代わりに、炭素強度は当該ティアに含まれていないとエージェントが説明"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-data-product-publisher/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-data-product-publisher/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-data-product-publisher",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "金融機関や情報ベンダーが保有する市場・ESG・企業財務・決済統計などのデータを外部提供・販売するデータ利活用ビジネスのシナリオに応用できます。日本で利用する際は、価格を円建てに、データセットやサンプル質問を日本語に置き換え、個人情報を含むデータの外部提供にあたっては個人情報保護法上の取扱い（統計化・匿名加工等）を前提とした設計が必要です。"
   },
   {
     "id": "exam-ready-data-governance",
-    "title": "Exam-Ready Data Governance",
-    "summary": "Show an examiner, in minutes, where sensitive data lives, who can see it, where every reported number came from, and that quality checks ran on it.",
+    "title": "検査対応データガバナンス",
+    "titleEn": "Exam-Ready Data Governance",
+    "summary": "機微データの所在、閲覧可能な人、報告数値の出所、品質チェックの実施状況を、検査官に数分で示すことを支援。",
+    "summaryEn": "Show an examiner, in minutes, where sensitive data lives, who can see it, where every reported number came from, and that quality checks ran on it.",
     "industry": "Banking",
     "function": "Compliance",
     "outcome": "prove-compliance",
-    "features": ["Sensitive Data Classification", "Object Tagging", "Tag-based Masking", "Row Access Policies", "Data Lineage", "Access History", "Data Metric Functions", "Cortex AI_COMPLETE"],
-    "tags": ["data governance", "examination", "PII", "data quality", "lineage", "masking", "audit evidence", "regulatory reporting"],
+    "features": [
+      "Sensitive Data Classification",
+      "Object Tagging",
+      "Tag-based Masking",
+      "Row Access Policies",
+      "Data Lineage",
+      "Access History",
+      "Data Metric Functions",
+      "Cortex AI_COMPLETE"
+    ],
+    "tags": [
+      "data governance",
+      "examination",
+      "PII",
+      "data quality",
+      "lineage",
+      "masking",
+      "audit evidence",
+      "regulatory reporting",
+      "データガバナンス",
+      "金融庁検査",
+      "モニタリング",
+      "個人情報",
+      "データ品質",
+      "データリネージ",
+      "マスキング",
+      "監査証跡",
+      "当局報告",
+      "BCBS239"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/exam-ready-data-governance-1.jpg",
-        "alt": "Inventory: 9 sensitive columns, 8 masked by tag-based masking, 1 unprotected, 3 of 10 tables with a row access policy, 3 of 4 roles matching policy, and four open findings from classification, role checks and filing checks"
+        "alt": "インベントリ：機微カラム9件のうちタグベースマスキング済み8件・未保護1件、10テーブル中3テーブルに行アクセスポリシー、4ロール中3ロールがポリシーに適合、分類・ロールチェック・提出物チェックによる未解決の指摘4件"
       },
       {
         "src": "assets/packs/exam-ready-data-governance-2.jpg",
-        "alt": "Who sees what: the same query under the credit risk analyst role, with masked tax IDs, and the marketing analyst role, with unmasked values highlighted and an over-granted stamp, plus a Revoke inherited role button"
+        "alt": "誰が何を見られるか：同じクエリを信用リスクアナリストのロールで実行すると税番号がマスキングされ、マーケティングアナリストのロールではマスキングされていない値がハイライトされ過剰付与のスタンプ。継承ロールの剥奪ボタン"
       },
       {
         "src": "assets/packs/exam-ready-data-governance-3.jpg",
-        "alt": "Lineage: Varnell Holdings net exposure of $176.3M, 14.69% of Tier 1 and above 10%, traced with GET_LINEAGE from the report column to the curated table to raw balance and collateral columns, with collateral flagged 36.25% null"
+        "alt": "リネージ：Varnell Holdingsの純エクスポージャー1億7,630万ドル（Tier 1の14.69%で10%超）を、GET_LINEAGEでレポートのカラムから整備済みテーブル、元の残高・担保カラムまで追跡。担保カラムはNULL率36.25%として警告"
       },
       {
         "src": "assets/packs/exam-ready-data-governance-4.jpg",
-        "alt": "Evidence pack: 6 of 9 data metric expectations met, 3 violations, 2 of 4 filings flagged, 8 of 9 columns masked, and the expectations table with feed_on_time and collateral_null_under_2pct violated"
+        "alt": "エビデンスパック：データメトリクスの期待値9件中6件充足・違反3件、提出物4件中2件に警告、9カラム中8カラムがマスキング済み。feed_on_timeとcollateral_null_under_2pctが違反となった期待値表"
       },
       {
         "src": "assets/packs/exam-ready-data-governance-5.jpg",
-        "alt": "One-page examiner summary drafted with AI_COMPLETE and labeled Sample AI response: scope, controls in place, four numbered findings and remediation steps, with Print and Download Markdown buttons"
+        "alt": "AI_COMPLETEで下書きした1ページの検査官向けサマリー（「AI応答サンプル」）：範囲、実施中の統制、番号付きの4件の指摘と是正手順、印刷およびMarkdownダウンロードボタン"
       },
       {
         "src": "assets/packs/exam-ready-data-governance-6.jpg",
-        "alt": "Column drawer for RAW.RAW_ACCOUNTS.LEGACY_REF: unprotected, classified TAX_IDENTIFIER with no PII_TYPE tag, and a sample SYSTEM$CLASSIFY result listing LEGACY_REF as TAX_IDENTIFIER with high confidence"
+        "alt": "RAW.RAW_ACCOUNTS.LEGACY_REFのカラムドロワー：未保護でTAX_IDENTIFIERに分類されるがPII_TYPEタグなし。LEGACY_REFを高い確度でTAX_IDENTIFIERと判定したSYSTEM$CLASSIFYのサンプル結果"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-exam-ready-data-governance/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-exam-ready-data-governance/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-exam-ready-data-governance",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "金融庁の検査・モニタリングや内部監査において、顧客情報の所在・アクセス権限・当局報告数値の根拠と品質を説明するシナリオに応用でき、BCBS239（リスクデータ集計・報告）の考え方とも親和性があります。日本で利用する際は、税番号をマイナンバー等の国内の機微情報に置き換え、ドル建て金額や大口与信の指標を国内の規制枠組みに合わせ、検査官向けサマリーを日本語で生成するよう調整が必要です。"
   },
   {
     "id": "partner-data-clean-room",
-    "title": "Partner Data Clean Room",
-    "summary": "Measure audience overlap and campaign lift with a merchant or co-brand partner without either side seeing the other's customer records.",
+    "title": "パートナー・データクリーンルーム",
+    "titleEn": "Partner Data Clean Room",
+    "summary": "加盟店や提携カードのパートナーとの間で、双方が相手の顧客レコードを見ることなく、オーディエンスの重複やキャンペーンのリフトを測定することを支援。",
+    "summaryEn": "Measure audience overlap and campaign lift with a merchant or co-brand partner without either side seeing the other's customer records.",
     "industry": "Banking",
     "function": "Sales",
     "outcome": "serve-clients",
-    "features": ["Aggregation Policies", "Projection Policies", "Secure Views", "Secure Data Sharing", "Stored Procedures", "Cortex AI_COMPLETE"],
-    "tags": ["clean room", "data collaboration", "co-brand card", "merchant partner", "audience overlap", "campaign lift", "holdout", "minimum group size", "activation", "privacy"],
+    "features": [
+      "Aggregation Policies",
+      "Projection Policies",
+      "Secure Views",
+      "Secure Data Sharing",
+      "Stored Procedures",
+      "Cortex AI_COMPLETE"
+    ],
+    "tags": [
+      "clean room",
+      "data collaboration",
+      "co-brand card",
+      "merchant partner",
+      "audience overlap",
+      "campaign lift",
+      "holdout",
+      "minimum group size",
+      "activation",
+      "privacy",
+      "データクリーンルーム",
+      "データ連携",
+      "提携カード",
+      "加盟店連携",
+      "顧客重複分析",
+      "キャンペーン効果測定",
+      "プライバシー保護",
+      "最小集計単位",
+      "共同マーケティング"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/partner-data-clean-room-1.jpg",
-        "alt": "Overlap: 60,000 bank cardholders, 40,000 partner customers and 18,000 shared, a note that Premier is 4.0% of shared customers but 23.7% of their home and garden spend, and a segment by region grid where the Private client row is hatched below 50 by an aggregation policy"
+        "alt": "重複：銀行のカード会員60,000人、パートナー顧客40,000人、共通顧客18,000人。Premierは共通顧客の4.0%だがホーム＆ガーデン支出の23.7%を占めるという注記と、集計ポリシーにより50未満のPrivate client行がハッチ表示される地域別セグメントグリッド"
       },
       {
         "src": "assets/packs/partner-data-clean-room-2.jpg",
-        "alt": "Lift for Spring Home Refresh by region: overall +9.9%, 13,557 exposed and 4,443 control customers, and a bar chart with 95% intervals where only the West (+32.9%) is significant; the partner's aggregation policy applies to both arms"
+        "alt": "Spring Home Refreshの地域別リフト：全体+9.9%、接触群13,557人と対照群4,443人、95%区間付きの棒グラフでは西部（+32.9%）のみが有意。パートナーの集計ポリシーは両群に適用"
       },
       {
         "src": "assets/packs/partner-data-clean-room-3.jpg",
-        "alt": "Queries the room stops, run as the bank: selecting the match key is refused by a projection policy, reading joined rows is refused with aggregation required, and a Private client breakdown returns one remainder row with a NULL region"
+        "alt": "銀行として実行した際にクリーンルームが拒否するクエリ：マッチキーの選択は射影ポリシーで拒否、結合行の参照は集計が必要として拒否、Private clientの内訳はNULL地域の残余1行を返す"
       },
       {
         "src": "assets/packs/partner-data-clean-room-4.jpg",
-        "alt": "Activation acting as the bank: the R-103 export blocked below the minimum group size of 50, and R-101 Premier overlap approved by both parties and exported, with the bank seeing a count of 722 and the partner receiving its own 722 customer ids"
+        "alt": "銀行としてのアクティベーション：R-103のエクスポートは最小グループサイズ50未満でブロック、R-101のPremier重複は双方が承認しエクスポート。銀行には件数722が表示され、パートナーは自社の顧客ID 722件を受領"
       },
       {
         "src": "assets/packs/partner-data-clean-room-5.jpg",
-        "alt": "Setup: the bank and partner side by side with their row counts, each registered secure view with its join-only match key, allowed and withheld columns, and the aggregation and projection policies Snowflake reports on it"
+        "alt": "セットアップ：銀行とパートナーを並べて行数を表示。登録された各セキュアビューと結合専用のマッチキー、許可・非公開のカラム、Snowflakeが報告する集計ポリシーと射影ポリシー"
       },
       {
         "src": "assets/packs/partner-data-clean-room-6.jpg",
-        "alt": "AI explanation labeled Sample AI response from Cortex AI_COMPLETE, with a check that all 27 figures match the results, summarizing where the campaign lift is concentrated and which results are not significant"
+        "alt": "Cortex AI_COMPLETEによるAI解説（「AI応答サンプル」）。27件すべての数値が結果と一致することを確認し、キャンペーンリフトが集中している箇所と有意でない結果を要約"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-partner-data-clean-room/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-partner-data-clean-room/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-partner-data-clean-room",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "カード会社・銀行と小売・EC・航空などの提携先が、顧客データを相互に開示せずに重複分析や販促効果測定を行うシナリオに応用できます。日本では個人情報保護法上の第三者提供・共同利用・仮名加工情報などの整理を前提に、Data Clean Rooms の集計ポリシー等の制御をどう位置付けるか検討が必要です。日本で利用する際は、顧客セグメント・地域を国内向けの合成データに、金額を円建てに置き換える必要があります。"
   },
   {
     "id": "cfo-intelligence",
-    "title": "CFO Intelligence",
-    "summary": "Give finance one source of truth for P&L, balance sheet and budget versus actual across entities, with AI-drafted variance commentary and a chat for the CFO's questions.",
+    "title": "CFOインテリジェンス",
+    "titleEn": "CFO Intelligence",
+    "summary": "財務部門に、エンティティ横断の損益計算書・貸借対照表・予実比較の単一の信頼できる情報源を提供することを支援。AIによる差異コメントの下書きと、CFOの質問に答えるチャットを提供。",
+    "summaryEn": "Give finance one source of truth for P&L, balance sheet and budget versus actual across entities, with AI-drafted variance commentary and a chat for the CFO's questions.",
     "industry": "Banking",
     "function": "Finance",
     "outcome": "manage-risk",
-    "features": ["Dynamic Tables", "Row Access Policies", "Snowpark", "Cortex AI_COMPLETE", "Semantic Views", "Cortex Agents", "Cortex Analyst"],
-    "tags": ["FP&A", "consolidation", "budget versus actual", "variance commentary", "eliminations", "intercompany", "FX translation", "net interest income", "forecast", "month-end close"],
+    "features": [
+      "Dynamic Tables",
+      "Row Access Policies",
+      "Snowpark",
+      "Cortex AI_COMPLETE",
+      "Semantic Views",
+      "Cortex Agents",
+      "Cortex Analyst"
+    ],
+    "tags": [
+      "FP&A",
+      "consolidation",
+      "budget versus actual",
+      "variance commentary",
+      "eliminations",
+      "intercompany",
+      "FX translation",
+      "net interest income",
+      "forecast",
+      "month-end close",
+      "連結決算",
+      "予実管理",
+      "差異分析",
+      "内部取引消去",
+      "為替換算",
+      "資金利益",
+      "業績予測",
+      "月次決算",
+      "経営管理"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/cfo-intelligence-1.jpg", "alt": "Consolidated results for Q3 2026 from Dynamic Tables: revenue, NII, non-interest expense (-$18.2M vs budget), pre-tax income and efficiency ratio, an alert that $1.8M of intercompany revenue is not eliminated, and the P&L by entity, eliminations and group" },
-      { "src": "assets/packs/cfo-intelligence-2.jpg", "alt": "Budget versus actual filtered to non-interest expense: variance bridge by P&L line, NII rate versus volume by entity, and the ranked list led by Card Processing Vendor Services at -$8.9M" },
-      { "src": "assets/packs/cfo-intelligence-3.jpg", "alt": "US bank drill-down: cost centers ranked by variance, the outsourced Card Processing Vendor Services line first at -$8.9M with no staff (0 of 0 FTE)" },
-      { "src": "assets/packs/cfo-intelligence-4.jpg", "alt": "Euro entity drill-down: revenue -$0.2M vs budget as reported but -$8.4M at budget FX rates, with a callout that FX translation added $8.3M and is masking a miss" },
-      { "src": "assets/packs/cfo-intelligence-5.jpg", "alt": "Intercompany matches: Q3 Shared Services billings all matched except ICB-202609-UK, billed $4.22M and booked $2.42M, leaving a $1.80M unreconciled difference" },
-      { "src": "assets/packs/cfo-intelligence-6.jpg", "alt": "Variance commentary: an editable AI_COMPLETE draft for Q3 2026, labeled Sample AI response, with a figure check showing all 42 dollar figures match the fact pack" },
-      { "src": "assets/packs/cfo-intelligence-7.jpg", "alt": "Ask finance: a Cortex Agent explains why non-interest expense missed plan in Q3, with supporting rows by entity and cost center from Cortex Analyst" },
-      { "src": "assets/packs/cfo-intelligence-8.jpg", "alt": "Full-year outlook: January to October actuals plus a Snowpark driver-based forecast for November and December against FY budget by P&L line, with a Run forecast button" }
+      {
+        "src": "assets/packs/cfo-intelligence-1.jpg",
+        "alt": "Dynamic Tablesによる2026年第3四半期の連結業績：収益、資金利益、非金利費用（予算比-1,820万ドル）、税引前利益、経費率。内部取引収益180万ドルが未消去であるアラートと、エンティティ別・消去・グループの損益"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-2.jpg",
+        "alt": "非金利費用で絞り込んだ予実比較：損益項目別の差異ブリッジ、エンティティ別の資金利益の金利要因・ボリューム要因、カード処理ベンダーサービス（-890万ドル）を筆頭とするランキング"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-3.jpg",
+        "alt": "米国銀行の詳細：差異でランク付けしたコストセンター。外部委託のカード処理ベンダーサービスが-890万ドルで首位、人員なし（0/0 FTE）"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-4.jpg",
+        "alt": "ユーロ圏エンティティの詳細：報告ベースの収益は予算比-20万ドルだが予算為替レートでは-840万ドル。為替換算が830万ドル押し上げ未達を覆い隠しているという注記"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-5.jpg",
+        "alt": "内部取引の照合：第3四半期のシェアードサービス請求はICB-202609-UKを除きすべて一致。請求額422万ドルに対し計上額242万ドルで、180万ドルの未照合差額"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-6.jpg",
+        "alt": "差異コメント：2026年第3四半期の編集可能なAI_COMPLETEによる下書き（「AI応答サンプル」）。42件すべての金額がファクトパックと一致することを示す数値チェック"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-7.jpg",
+        "alt": "財務への質問：第3四半期に非金利費用が計画未達となった理由をCortex Agentが説明し、Cortex Analystによるエンティティ・コストセンター別の裏付け行を表示"
+      },
+      {
+        "src": "assets/packs/cfo-intelligence-8.jpg",
+        "alt": "通期見通し：1〜10月の実績に、Snowparkによるドライバーベースの11・12月予測を加え、損益項目別に通期予算と比較。予測実行ボタン付き"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-cfo-intelligence/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-cfo-intelligence/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-cfo-intelligence",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "金融グループの連結決算・予実管理において、内部取引消去や海外子会社の為替換算影響を含めた差異分析と経営報告の効率化に応用できます。日本で利用する際は、円を報告通貨とし、IFRSまたはJ-GAAPの勘定体系・用語、四半期・年度（3月決算等）の区切りに合わせて合成データを作り直し、差異コメントも日本語で生成するよう調整が必要です。"
   },
   {
     "id": "customer-360-next-best-action",
-    "title": "Customer 360 and Next Best Action",
-    "summary": "Give relationship and marketing teams one view of every customer and household across deposits, cards, loans and digital activity, with churn and propensity scores and a ranked next best offer for each.",
+    "title": "顧客360とネクストベストアクション",
+    "titleEn": "Customer 360 and Next Best Action",
+    "summary": "リレーションシップ部門とマーケティング部門に、預金・カード・ローン・デジタル行動をまたいだ顧客と世帯の統合ビューを提供することを支援。解約スコアや購買傾向スコアと、顧客ごとにランク付けした次の最適オファーを提示。",
+    "summaryEn": "Give relationship and marketing teams one view of every customer and household across deposits, cards, loans and digital activity, with churn and propensity scores and a ranked next best offer for each.",
     "industry": "Banking",
     "function": "Sales",
     "outcome": "serve-clients",
-    "features": ["Dynamic Tables", "Feature Store", "Model Registry", "Model Explainability (Preview)", "Cortex AI_CLASSIFY", "Cortex AI_COMPLETE", "Dynamic Data Masking", "Semantic Views", "Cortex Analyst", "Cortex Agents"],
-    "tags": ["customer 360", "household", "next best action", "propensity", "churn", "attrition", "cross-sell", "campaign fatigue", "relationship banking", "marketing"],
+    "features": [
+      "Dynamic Tables",
+      "Feature Store",
+      "Model Registry",
+      "Model Explainability (Preview)",
+      "Cortex AI_CLASSIFY",
+      "Cortex AI_COMPLETE",
+      "Dynamic Data Masking",
+      "Semantic Views",
+      "Cortex Analyst",
+      "Cortex Agents"
+    ],
+    "tags": [
+      "customer 360",
+      "household",
+      "next best action",
+      "propensity",
+      "churn",
+      "attrition",
+      "cross-sell",
+      "campaign fatigue",
+      "relationship banking",
+      "marketing",
+      "顧客360",
+      "世帯分析",
+      "ネクストベストアクション",
+      "購買傾向スコア",
+      "解約予測",
+      "離反防止",
+      "クロスセル",
+      "キャンペーン最適化",
+      "リテール営業",
+      "顧客本位"
+    ],
     "setup": "local",
     "images": [
-      { "src": "assets/packs/customer-360-next-best-action-1.jpg", "alt": "Portfolio: 3,683 active households, $147.2M deposits, 7.9% attrition and 200 at-risk households, with spotlights on falling balances, hidden value, offer fatigue and an untargeted life event, built on Dynamic Tables" },
-      { "src": "assets/packs/customer-360-next-best-action-2.jpg", "alt": "Household view of a household leaving for an outside brokerage: deposits down 50%, a 0.99 churn score with SHAP drivers from the Model Registry, and an AI_COMPLETE relationship summary labeled as a sample" },
-      { "src": "assets/packs/customer-360-next-best-action-3.jpg", "alt": "Hidden value: one member loses $133 a year at account level while the household earns $5,859 and sits in the top profit decile" },
-      { "src": "assets/packs/customer-360-next-best-action-4.jpg", "alt": "Next best action queue: households ranked by expected value of their best eligible offer, with reason, channel and assign, suppress and export actions" },
-      { "src": "assets/packs/customer-360-next-best-action-5.jpg", "alt": "Campaign insight: 1,120 premium card emails to one segment with none accepted, 9 life-event households no campaign targets, and a response heatmap by segment and offer" },
-      { "src": "assets/packs/customer-360-next-best-action-6.jpg", "alt": "A Cortex Agent over a semantic view answers which households with falling balances should get a CD offer, labeled as a sample response" },
-      { "src": "assets/packs/customer-360-next-best-action-7.jpg", "alt": "The same household view as a marketing analyst: Dynamic Data Masking reduces names to initials and hides email, phone and birth date" }
+      {
+        "src": "assets/packs/customer-360-next-best-action-1.jpg",
+        "alt": "ポートフォリオ：アクティブ世帯3,683、預金1億4,720万ドル、離反率7.9%、リスク世帯200。残高減少、隠れた価値、オファー疲れ、未対応のライフイベントのスポットライト。Dynamic Tables上に構築"
+      },
+      {
+        "src": "assets/packs/customer-360-next-best-action-2.jpg",
+        "alt": "外部の証券会社へ流出しつつある世帯の世帯ビュー：預金50%減、Model RegistryのSHAP要因付き解約スコア0.99、サンプルと表示されたAI_COMPLETEによるリレーションシップ要約"
+      },
+      {
+        "src": "assets/packs/customer-360-next-best-action-3.jpg",
+        "alt": "隠れた価値：口座単位では年間133ドルの赤字となる構成員がいる一方、世帯全体では5,859ドルの利益を上げ、利益上位10%に位置"
+      },
+      {
+        "src": "assets/packs/customer-360-next-best-action-4.jpg",
+        "alt": "ネクストベストアクションのキュー：最適な適格オファーの期待値でランク付けした世帯と、理由・チャネル、および担当割当・抑制・エクスポートのアクション"
+      },
+      {
+        "src": "assets/packs/customer-360-next-best-action-5.jpg",
+        "alt": "キャンペーンインサイト：1セグメントへのプレミアムカードのメール1,120通で成約ゼロ、どのキャンペーンも対象としていないライフイベント世帯9件、セグメント×オファー別の反応ヒートマップ"
+      },
+      {
+        "src": "assets/packs/customer-360-next-best-action-6.jpg",
+        "alt": "セマンティックビュー上のCortex Agentが、残高が減少している世帯のうち定期預金オファーを提示すべき世帯を回答（サンプル応答と表示）"
+      },
+      {
+        "src": "assets/packs/customer-360-next-best-action-7.jpg",
+        "alt": "マーケティングアナリストとして見た同じ世帯ビュー：Dynamic Data Maskingにより氏名はイニシャルに、メール・電話番号・生年月日は非表示"
+      }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-customer-360-next-best-action/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-customer-360-next-best-action/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-customer-360-next-best-action",
     "author": "Oz Oral",
-    "updated": "2026-11"
+    "updated": "2026-11",
+    "jpNote": "銀行のリテール営業やカード会社のマーケティングで、預金・カード・ローン・アプリ利用を統合した顧客・世帯理解とNBAによる提案最適化に応用でき、顧客本位の業務運営の観点から過剰な勧誘の抑制にも活用できます。日本で利用する際は、定期預金・投資信託・NISA等の国内商品への置き換え、円建て化、氏名・住所など日本語の合成データ作成、個人情報保護法に沿ったマスキング設計の調整が必要です。"
   },
   {
     "id": "private-markets-deal-room",
-    "title": "Private Markets Deal Room",
-    "summary": "Give private-markets teams one workspace for deal flow and portfolio monitoring: read terms and KPIs from deal documents and company reports, flag covenant breaches and missed plans, and ask questions across every file.",
+    "title": "プライベートマーケット・ディールルーム",
+    "titleEn": "Private Markets Deal Room",
+    "summary": "プライベートマーケット部門に、案件パイプラインとポートフォリオモニタリングのための単一のワークスペースを提供することを支援。案件資料や投資先レポートから条件やKPIを読み取り、コベナンツ違反や計画未達を検知し、すべてのファイルを横断して質問。",
+    "summaryEn": "Give private-markets teams one workspace for deal flow and portfolio monitoring: read terms and KPIs from deal documents and company reports, flag covenant breaches and missed plans, and ask questions across every file.",
     "industry": "Asset Management",
     "function": "Investments",
     "outcome": "manage-risk",
-    "features": ["Cortex AI_PARSE_DOCUMENT", "Cortex AI_EXTRACT", "Directory Tables", "Cortex Search", "Semantic Views", "Cortex Analyst", "Cortex Agents", "Snowflake SQL"],
-    "tags": ["private equity", "private markets", "deal pipeline", "portfolio monitoring", "covenants", "term sheets", "IC memos", "fund metrics", "IRR", "TVPI", "sector concentration"],
+    "features": [
+      "Cortex AI_PARSE_DOCUMENT",
+      "Cortex AI_EXTRACT",
+      "Directory Tables",
+      "Cortex Search",
+      "Semantic Views",
+      "Cortex Analyst",
+      "Cortex Agents",
+      "Snowflake SQL"
+    ],
+    "tags": [
+      "private equity",
+      "private markets",
+      "deal pipeline",
+      "portfolio monitoring",
+      "covenants",
+      "term sheets",
+      "IC memos",
+      "fund metrics",
+      "IRR",
+      "TVPI",
+      "sector concentration",
+      "プライベートエクイティ",
+      "プライベートマーケット",
+      "PEファンド",
+      "案件パイプライン",
+      "投資先モニタリング",
+      "コベナンツ",
+      "投資委員会",
+      "セクター集中"
+    ],
     "setup": "local",
     "images": [
       {
         "src": "assets/packs/private-markets-deal-room-1.jpg",
-        "alt": "Funds and pipeline: a Needs attention banner with 1 covenant breach, 1 holding that missed EBITDA plan twice and Healthcare Services at 39% of Fund III, $2,250M commitments and $1,665M NAV, net IRR, TVPI and DPI for three funds, and sector concentration against a 35% limit"
+        "alt": "ファンドとパイプライン：コベナンツ違反1件、EBITDA計画を2回未達の投資先1件、Fund IIIのヘルスケアサービス比率39%を示す要注意バナー、コミットメント22億5,000万ドル、NAV16億6,500万ドル、3ファンドのネットIRR・TVPI・DPI、上限35%に対するセクター集中度"
       },
       {
         "src": "assets/packs/private-markets-deal-room-2.jpg",
-        "alt": "Project Wren at IC review: $410M enterprise value, $185M equity check and 47.2% Healthcare Services if closed, memo fields from AI_EXTRACT, and Cortex Search ranking Project Marlow first among similar past deals, written down and exited at 0.32x"
+        "alt": "投資委員会審議中のProject Wren：企業価値4億1,000万ドル、エクイティ出資1億8,500万ドル、クローズ時のヘルスケアサービス比率47.2%、AI_EXTRACTによるメモ項目、評価減の後0.32倍でエグジットしたProject Marlowを類似過去案件の首位に挙げたCortex Searchの結果"
       },
       {
         "src": "assets/packs/private-markets-deal-room-3.jpg",
-        "alt": "Document intake: the Brenvale Dental Partners Q3 2026 report beside the fields AI_EXTRACT read from it, with adjusted EBITDA of 9.8 highlighted on the page by its citation box (Preview)"
+        "alt": "書類取り込み：Brenvale Dental Partnersの2026年第3四半期レポートと、そこからAI_EXTRACTが読み取った項目。調整後EBITDA 9.8が引用ボックスでページ上にハイライト（プレビュー）"
       },
       {
         "src": "assets/packs/private-markets-deal-room-4.jpg",
-        "alt": "Portfolio monitoring: 1 covenant breach, 1 holding that missed plan twice, 28 of 28 reports extracted exactly, and holdings led by Ostrem Packaging Solutions at 5.29x net leverage against a 5.00x maximum"
+        "alt": "ポートフォリオモニタリング：コベナンツ違反1件、計画を2回未達の投資先1件、28件中28件のレポートを正確に抽出。上限5.00倍に対しネットレバレッジ5.29倍のOstrem Packaging Solutionsを筆頭とする投資先一覧"
       },
       {
         "src": "assets/packs/private-markets-deal-room-5.jpg",
-        "alt": "Ask the deal room: a Cortex Agent answer, labeled Sample AI response, using Cortex Analyst on DEAL_ROOM_SV and Cortex Search to explain why Brenvale Dental Partners missed EBITDA plan by 14.5% and 18.3%, citing the quarterly report PDFs"
+        "alt": "ディールルームへの質問：DEAL_ROOM_SV上のCortex AnalystとCortex Searchを使ったCortex Agentの回答（「AI応答サンプル」）。Brenvale Dental PartnersがEBITDA計画を14.5%と18.3%下回った理由を四半期レポートPDFを引用して説明"
       }
     ],
     "pagesUrl": "https://sfc-gh-ooral.github.io/sfguide-private-markets-deal-room/",
     "demoUrl": "https://sfc-gh-ooral.github.io/sfguide-private-markets-deal-room/try/",
     "repoUrl": "https://github.com/sfc-gh-ooral/sfguide-private-markets-deal-room",
     "author": "Oz Oral",
-    "updated": "2026-12"
+    "updated": "2026-12",
+    "jpNote": "PE/VCファンド運営会社や、LPとしてオルタナティブ投資を行う生命保険会社・銀行・年金基金が、投資先の月次・四半期報告やLPAに基づくファンド報告を集約し、コベナンツや計画との乖離をモニタリングするシナリオに応用できます。日本で利用する際は、円建て化、日本語の投資先レポート・投資委員会資料からの項目抽出精度の検証、国内の案件・セクター構成に合わせた合成データの作成が必要です。"
   }
 ]

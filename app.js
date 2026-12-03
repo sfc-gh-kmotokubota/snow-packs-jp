@@ -19,11 +19,25 @@
 
   // Business outcomes shown as tiles above the filters. Each pack's `outcome` must be one of these ids.
   const OUTCOMES = [
-    { id: "catch-financial-crime", title: "Catch financial crime", blurb: "Spot suspicious activity faster and explain every alert.", icon: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5" },
-    { id: "prove-compliance", title: "Prove compliance", blurb: "Answer regulators and govern sensitive data with confidence.", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
-    { id: "manage-risk", title: "Manage risk", blurb: "See exposures, reserves, and early warning signals sooner.", icon: "M4 17a8 8 0 0 1 16 0M12 17l4-5M3 21h18" },
-    { id: "serve-clients", title: "Serve clients better", blurb: "Understand customers and help teams act on insight.", icon: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M16 14a6 6 0 0 1 6 6" },
+    { id: "catch-financial-crime", title: "金融犯罪を見抜く", titleEn: "Catch financial crime", blurb: "不審な取引をより早く発見し、すべてのアラートを説明可能に。", icon: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5" },
+    { id: "prove-compliance", title: "コンプライアンスを証明する", titleEn: "Prove compliance", blurb: "当局対応と機微データのガバナンスに自信を持って。", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
+    { id: "manage-risk", title: "リスクを管理する", titleEn: "Manage risk", blurb: "エクスポージャー、準備金、早期警戒シグナルをいち早く把握。", icon: "M4 17a8 8 0 0 1 16 0M12 17l4-5M3 21h18" },
+    { id: "serve-clients", title: "顧客サービスを高める", titleEn: "Serve clients better", blurb: "お客さまを理解し、インサイトを現場の行動につなげる。", icon: "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M16 14a6 6 0 0 1 6 6" },
   ];
+
+  // Display labels for the English industry/function keys in packs.json. Keys stay English so
+  // shared URLs and the upstream catalog keep working; unknown values show as-is.
+  const LABELS = {
+    "Banking": "銀行", "Insurance": "保険", "Capital Markets": "証券・市場", "Wealth Management": "ウェルスマネジメント",
+    "Asset Management": "資産運用", "Payments": "決済・カード", "Financial Services": "金融横断",
+    "Compliance": "コンプライアンス", "Risk": "リスク管理", "Operations": "業務・オペレーション", "Sales": "営業・マーケティング",
+    "Finance": "財務・経理", "Investments": "投資", "Underwriting": "引受審査", "Human Resources": "人事",
+    "Claims": "保険金支払", "Advisory": "アドバイザリー",
+  };
+  const label = value => LABELS[value] || value;
+  // Filter menus follow the LABELS order (a curated order for Japanese readers); unknown values go last.
+  const LABEL_ORDER = Object.keys(LABELS);
+  const rank = value => (LABEL_ORDER.includes(value) ? LABEL_ORDER.indexOf(value) : LABEL_ORDER.length);
 
   // Color and icon per industry, for card headers. Unknown industries fall back to the Snowflake blue hexagon.
   const INDUSTRIES = {
@@ -50,7 +64,7 @@
     // Every catalog link leaves the site, so it opens in a new tab and says so to screen readers.
     node.target = "_blank";
     node.rel = "noopener noreferrer";
-    node.setAttribute("aria-label", `${accessibleLabel || text.replace(/[↗▶]/g, "").trim()} (opens in a new tab)`);
+    node.setAttribute("aria-label", `${accessibleLabel || text.replace(/[↗▶]/g, "").trim()}（新しいタブで開きます）`);
     return node;
   }
 
@@ -108,11 +122,11 @@
 
   function ownerName(pack) {
     if (!pack.authorUrl) return element("span", "owner-name", pack.author);
-    return link(pack.author, pack.authorUrl, "owner-name", `${pack.author} on LinkedIn`);
+    return link(pack.author, pack.authorUrl, "owner-name", `${pack.author}の LinkedIn`);
   }
 
   function byline(pack, className) {
-    const node = element("p", className, "By ");
+    const node = element("p", className, "作成：");
     node.append(ownerName(pack));
     return node;
   }
@@ -132,7 +146,7 @@
       .sort((a, b) => b.count - a.count || a.pack.author.localeCompare(b.pack.author))
       .forEach(({ pack, count }) => {
         const item = element("li", "contributor");
-        item.append(ownerName(pack), element("span", "contributor-count", `${count} ${count === 1 ? "pack" : "packs"}`));
+        item.append(ownerName(pack), element("span", "contributor-count", `${count} パック`));
         list.append(item);
       });
     strip.hidden = !people.size;
@@ -143,6 +157,7 @@
     const ids = new Set();
     const featured = new Set();
     const requiredText = ["id", "title", "summary", "industry", "function", "author", "updated"];
+    const optionalText = ["titleEn", "summaryEn", "jpNote"];
     const outcomeIds = new Set(OUTCOMES.map(outcome => outcome.id));
     for (const pack of data) {
       if (!pack || requiredText.some(key => typeof pack[key] !== "string" || !pack[key].trim())) {
@@ -154,6 +169,7 @@
       const placeholder = pack.workInProgress === true;
       if (!Array.isArray(pack.features) || (!placeholder && !pack.features.length) || pack.features.some(tag => typeof tag !== "string" || !tag.trim())) throw new Error("Invalid feature tags.");
       if (placeholder && (pack.features.length || [pack.pagesUrl, pack.repoUrl, pack.demoUrl].some(url => url !== ""))) throw new Error("Placeholders must not claim capabilities or link to unfinished resources.");
+      if (optionalText.some(key => pack[key] !== undefined && typeof pack[key] !== "string")) throw new Error("Invalid localized text.");
       if (pack.tags !== undefined && (!Array.isArray(pack.tags) || pack.tags.some(tag => typeof tag !== "string"))) throw new Error("Invalid search tags.");
       if (!safeUrl(pack.pagesUrl, placeholder) || !safeUrl(pack.repoUrl, placeholder) || !safeUrl(pack.demoUrl, true)) throw new Error("Pack links must be HTTPS.");
       if (pack.setup !== undefined && !(!placeholder && ["local", "snowflake"].includes(pack.setup))) throw new Error("Invalid setup mode.");
@@ -227,7 +243,7 @@
     pause.addEventListener("click", () => {
       const paused = art.classList.toggle("wall-paused");
       pause.setAttribute("aria-pressed", String(paused));
-      pause.textContent = paused ? "Play animation" : "Pause animation";
+      pause.textContent = paused ? "アニメーションを再生" : "アニメーションを停止";
       clearTimeout(timer);
       if (!paused) timer = setTimeout(() => cycle(!art.classList.contains("show-wall")), WALL_ART_MS);
     });
@@ -255,18 +271,18 @@
 
   function buildFilters() {
     filters.replaceChildren();
-    for (const [key, label, all] of [["industry", "Industry", "All industries"], ["function", "Function", "All functions"]]) {
+    for (const [key, name_, all] of [["industry", "業種", "すべての業種"], ["function", "業務領域", "すべての業務領域"]]) {
       const wrap = element("div", "filter-select");
       const select = element("select");
       select.id = `filter-${key}`;
       select.dataset.filter = key;
-      const name = element("label", "sr-only", label);
+      const name = element("label", "sr-only", name_);
       name.htmlFor = select.id;
-      const choices = [...new Set(packs.map(pack => pack[key]))].sort();
+      const choices = [...new Set(packs.map(pack => pack[key]))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
       select.append(new Option(all, ""));
       for (const value of choices) {
         const count = packs.filter(pack => matchesFilter(pack, key, value)).length;
-        select.append(new Option(`${value} (${count})`, value));
+        select.append(new Option(`${label(value)} (${count})`, value));
       }
       select.value = selection[key];
       select.addEventListener("change", () => {
@@ -299,7 +315,7 @@
     card.setAttribute("aria-labelledby", headingId);
     const badges = element("div", "card-top");
     const labels = element("span", "card-badges");
-    labels.append(element("span", "badge", pack.industry), element("span", "badge function-badge", pack.function));
+    labels.append(element("span", "badge", label(pack.industry)), element("span", "badge function-badge", label(pack.function)));
     badges.append(labels);
     const heading = element("h3");
     heading.id = headingId;
@@ -307,8 +323,8 @@
     if (pack.workInProgress) {
       heading.textContent = pack.title;
       card.classList.add("wip-card");
-      card.insertBefore(element("p", "wip-label", "Work in progress"), card.firstChild.nextSibling);
-      card.append(element("p", "wip-note", "Planned concept. Example and code are not yet available."));
+      card.insertBefore(element("p", "wip-label", "準備中"), card.firstChild.nextSibling);
+      card.append(element("p", "wip-note", "構想段階のパックです。サンプルとコードはまだ公開されていません。"));
       return card;
     }
     card.classList.add("available-card");
@@ -320,33 +336,33 @@
     const quick = element("span", "card-quick");
     // A working app beats screenshots: cards with a hosted example show Try it! instead of Preview.
     // The details drawer still has the full screenshot gallery.
-    if (pack.demoUrl) quick.append(link("▶ Try it!", pack.demoUrl, "try-link", `Try ${pack.title}${internal ? "; employee sign-in required" : ""}`));
+    if (pack.demoUrl) quick.append(link("▶ 試す", pack.demoUrl, "try-link", `${pack.title}を試す${internal ? "（社員サインインが必要）" : ""}`));
     else if (pack.images) quick.append(previewToggle(pack, card));
     if (quick.childElementCount) badges.append(quick);
     if (hasOwner(pack)) card.append(byline(pack, "pack-owner"));
-    if (internal) card.append(element("p", "access-note", "Internal · Snowflake employees only"));
+    if (internal) card.append(element("p", "access-note", "社内限定 · Snowflake 社員のみ"));
     const features = element("ul", "feature-tags");
-    features.setAttribute("aria-label", "Snowflake features and capabilities");
+    features.setAttribute("aria-label", "Snowflake の機能");
     pack.features.forEach(feature => features.append(element("li", "", feature)));
     card.append(features);
     const actions = element("div", "card-actions");
-    const accessLabel = internal ? "; employee sign-in required" : "";
-    actions.append(link("View pack ↗", pack.pagesUrl, "button primary", `View ${pack.title}${accessLabel}`));
-    const details = element("button", "details-link", "Details");
+    const accessLabel = internal ? "（社員サインインが必要）" : "";
+    actions.append(link("パックを見る ↗", pack.pagesUrl, "button primary", `${pack.title}のパックを見る${accessLabel}`));
+    const details = element("button", "details-link", "詳細");
     details.type = "button";
     details.setAttribute("aria-haspopup", "dialog");
-    details.setAttribute("aria-label", `${pack.title} details`);
+    details.setAttribute("aria-label", `${pack.title}の詳細`);
     details.addEventListener("click", () => openDetails(pack.id, details));
-    actions.append(details, link("View code ↗", pack.repoUrl, "repo-link", `${pack.title} repository${accessLabel}`));
+    actions.append(details, link("コードを見る ↗", pack.repoUrl, "repo-link", `${pack.title}のリポジトリ${accessLabel}`));
     card.append(actions);
     if (!pack.demoUrl) {
       const note = element("p", "example-note");
       if (internal) {
-        note.textContent = "Access-controlled showcase. Not a public customer deployment template.";
+        note.textContent = "アクセス制限付きのショーケースです。顧客向けの公開デプロイテンプレートではありません。";
       } else if (pack.setup === "snowflake") {
-        note.append(link("Try this example in your Snowflake account", pack.repoUrl, "", `Setup instructions for ${pack.title}`), " with synthetic data using the guide's SQL script.");
+        note.append("ガイドの SQL スクリプトで合成データを作成し、", link("ご自身の Snowflake アカウントで試せます", pack.repoUrl, "", `${pack.title}のセットアップ手順`), "。");
       } else {
-        note.append(link("Try this example locally", pack.repoUrl, "", `Local setup instructions for ${pack.title}`), " with sample data using the Quick Start.");
+        note.append("Quick Start の手順で、サンプルデータを使って", link("ローカルで試せます", pack.repoUrl, "", `${pack.title}のローカルセットアップ手順`), "。");
       }
       card.append(note);
     }
@@ -363,14 +379,14 @@
     toggle.setAttribute("aria-controls", panelId);
     const play = element("span", "preview-icon", "▶");
     play.setAttribute("aria-hidden", "true");
-    toggle.append(play, " Preview");
-    toggle.setAttribute("aria-label", `Preview ${pack.title} screenshots`);
+    toggle.append(play, " プレビュー");
+    toggle.setAttribute("aria-label", `${pack.title}のスクリーンショットをプレビュー`);
 
     const panel = element("div", "preview-panel");
     panel.id = panelId;
     panel.hidden = true;
     panel.setAttribute("role", "region");
-    panel.setAttribute("aria-label", `${pack.title} screenshots`);
+    panel.setAttribute("aria-label", `${pack.title}のスクリーンショット`);
     let slides = [];
     let dots = [];
     let caption;
@@ -403,7 +419,7 @@
       dots = pack.images.map((image, n) => {
         const dot = element("button", "preview-dot");
         dot.type = "button";
-        dot.setAttribute("aria-label", `Screenshot ${n + 1} of ${pack.images.length}: ${image.alt}`);
+        dot.setAttribute("aria-label", `スクリーンショット ${n + 1}/${pack.images.length}：${image.alt}`);
         dot.addEventListener("click", () => { stopCycle(); show(n); });
         nav.append(dot);
         return dot;
@@ -485,9 +501,10 @@
 
   function cocoPrompt(pack) {
     const where = pack.setup === "snowflake"
-      ? "in my Snowflake account using a least-privilege role and its synthetic data"
-      : "on its synthetic sample data without connecting to my Snowflake account";
-    return `Clone ${pack.repoUrl} and follow its README to run the ${pack.title} example ${where}. Then explain the data model and propose how to map it to my own development tables. Show me the plan before creating or changing anything.`;
+      ? "最小権限のロールを使い、私の Snowflake アカウント上で合成データを使って"
+      : "私の Snowflake アカウントには接続せず、同梱の合成サンプルデータで";
+    const name = pack.titleEn ? `${pack.title}（${pack.titleEn}）` : pack.title;
+    return `${pack.repoUrl} をクローンし、README に従って「${name}」のサンプルを${where}動かしてください。次にデータモデルを日本語で説明し、日本の金融機関の業務・規制（円建て、日本語の項目名・テキストを含む）に合わせて、私の開発用テーブルへどうマッピングするかを提案してください。何かを作成・変更する前に、必ず計画を見せてください。`;
   }
 
   function copyButton(label, getText, className = "button secondary") {
@@ -495,8 +512,8 @@
     button.type = "button";
     button.addEventListener("click", async () => {
       const ok = await copyText(getText());
-      button.textContent = ok ? "Copied" : "Copy failed";
-      copyStatus.textContent = ok ? `${label}: copied to clipboard.` : "Copy failed. Select the text and copy it manually.";
+      button.textContent = ok ? "コピーしました" : "コピーに失敗しました";
+      copyStatus.textContent = ok ? `${label}：クリップボードにコピーしました。` : "コピーに失敗しました。テキストを選択して手動でコピーしてください。";
       setTimeout(() => { button.textContent = label; }, 1800);
     });
     return button;
@@ -537,7 +554,7 @@
     pack.images.forEach((image, n) => {
       const thumb = element("button", "drawer-thumb");
       thumb.type = "button";
-      thumb.setAttribute("aria-label", `Show screenshot ${n + 1}: ${image.alt}`);
+      thumb.setAttribute("aria-label", `スクリーンショット ${n + 1} を表示：${image.alt}`);
       const img = element("img");
       img.src = image.src;
       img.alt = "";
@@ -563,11 +580,13 @@
     const outcome = OUTCOMES.find(item => item.id === pack.outcome);
     const badges = element("div", "card-top");
     const labels = element("span", "card-badges");
-    labels.append(element("span", "badge", pack.industry), element("span", "badge function-badge", pack.function));
+    labels.append(element("span", "badge", label(pack.industry)), element("span", "badge function-badge", label(pack.function)));
     badges.append(labels);
     const title = element("h2", "drawer-title", pack.title);
     title.id = "drawer-title";
-    const parts = [industryBand(pack, "drawer-visual"), badges, title, element("p", "drawer-summary", pack.summary)];
+    const parts = [industryBand(pack, "drawer-visual"), badges, title];
+    if (pack.titleEn) parts.push(element("p", "drawer-title-en", pack.titleEn));
+    parts.push(element("p", "drawer-summary", pack.summary));
     if (hasOwner(pack)) parts.push(byline(pack, "drawer-owner"));
     if (outcome) {
       const chip = element("p", "drawer-outcome");
@@ -575,26 +594,27 @@
       parts.push(chip);
     }
     if (pack.images) parts.push(gallery(pack));
+    if (pack.jpNote) parts.push(section("日本での活用ポイント", element("p", "jp-note", pack.jpNote)));
     const features = element("ul", "feature-tags");
     pack.features.forEach(feature => features.append(element("li", "", feature)));
-    parts.push(section("Snowflake capabilities", features));
+    parts.push(section("Snowflake の機能", features));
     const runs = pack.demoUrl
-      ? "Opens in your browser on synthetic data, with no account or install. To run it in your own Snowflake account, follow the repository's deploy steps."
+      ? "ブラウザ上で合成データを使って動きます。アカウントやインストールは不要です。ご自身の Snowflake アカウントで動かす場合は、リポジトリのデプロイ手順に従ってください。"
       : pack.setup === "snowflake"
-      ? "Runs in your own Snowflake account on synthetic data, using the guide's SQL script. Review permissions and costs first."
-      : "Runs on bundled sample data without a Snowflake account. Follow the Quick Start in the repository.";
-    parts.push(section("Try it", element("p", "", runs)));
+      ? "ガイドの SQL スクリプトで、ご自身の Snowflake アカウント上に合成データを作成して動かします。事前に権限とコストを確認してください。"
+      : "同梱のサンプルデータで動くため、Snowflake アカウントは不要です。リポジトリの Quick Start に従ってください。";
+    parts.push(section("試してみる", element("p", "", runs), element("p", "drawer-lang-note", "※ リンク先のパック本体（画面・手順・データ）は英語です。")));
     const prompt = element("pre", "coco-prompt");
     prompt.textContent = cocoPrompt(pack);
-    parts.push(section("Make it yours with Cortex Code", element("p", "", "Open Cortex Code and paste this prompt to get started:"), prompt, copyButton("Copy prompt", () => cocoPrompt(pack))));
+    parts.push(section("Cortex Code で自社向けに", element("p", "", "Cortex Code を開き、このプロンプトを貼り付けて始めましょう："), prompt, copyButton("プロンプトをコピー", () => cocoPrompt(pack))));
     const actions = element("div", "drawer-actions");
-    if (pack.demoUrl) actions.append(link("▶ Try it!", pack.demoUrl, "button primary", `Try ${pack.title}`));
+    if (pack.demoUrl) actions.append(link("▶ 試す", pack.demoUrl, "button primary", `${pack.title}を試す`));
     actions.append(
-      link("View pack ↗", pack.pagesUrl, pack.demoUrl ? "button secondary" : "button primary", `View ${pack.title}`),
-      link("View code ↗", pack.repoUrl, "button secondary", `${pack.title} repository`),
-      copyButton("Copy link", () => shareUrl({ pack: pack.id }), "button secondary"),
+      link("パックを見る ↗", pack.pagesUrl, pack.demoUrl ? "button secondary" : "button primary", `${pack.title}のパックを見る`),
+      link("コードを見る ↗", pack.repoUrl, "button secondary", `${pack.title}のリポジトリ`),
+      copyButton("リンクをコピー", () => shareUrl({ pack: pack.id }), "button secondary"),
     );
-    parts.push(actions, element("p", "drawer-note", "An illustrative starting point on synthetic data, not a production-ready solution."));
+    parts.push(actions, element("p", "drawer-note", "合成データによる説明用の出発点であり、本番運用向けのソリューションではありません。"));
     drawer.replaceChildren(...parts);
   }
 
@@ -694,13 +714,13 @@
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const matches = packs.filter(pack => {
       const outcome = OUTCOMES.find(item => item.id === pack.outcome);
-      const content = [pack.title, pack.summary, pack.industry, pack.function, outcome?.title || "", ...pack.features, ...(pack.tags || [])].join(" ").toLocaleLowerCase();
+      const content = [pack.title, pack.titleEn || "", pack.summary, pack.summaryEn || "", pack.jpNote || "", pack.industry, label(pack.industry), pack.function, label(pack.function), outcome?.title || "", outcome?.titleEn || "", ...pack.features, ...(pack.tags || [])].join(" ").toLocaleLowerCase();
       return terms.every(term => content.includes(term)) && Object.entries(selection).every(([key, value]) => matchesFilter(pack, key, value));
     });
     grid.replaceChildren(...catalogOrder(matches).map(packCard));
     empty.hidden = matches.length !== 0;
     const planned = matches.filter(pack => pack.workInProgress).length;
-    status.textContent = `${matches.length} ${matches.length === 1 ? "pack" : "packs"} shown · ${packs.length} in the collection${planned ? ` · ${planned} work in progress` : ""}`;
+    status.textContent = `${matches.length} パックを表示中 · 全 ${packs.length} パック${planned ? ` · 準備中 ${planned}` : ""}`;
     document.querySelector("#wip-note").hidden = !packs.some(pack => pack.workInProgress);
     syncUrl();
   }
@@ -716,7 +736,7 @@
   async function load() {
     error.hidden = true;
     empty.hidden = true;
-    status.textContent = "Loading the collection…";
+    status.textContent = "コレクションを読み込み中…";
     search.disabled = true;
     document.querySelector("#reset-filters").disabled = true;
     document.querySelector("#copy-view").disabled = true;
@@ -741,7 +761,7 @@
       if (pack) openDetails(pack);
     } catch (failure) {
       error.hidden = false;
-      status.textContent = "Collection unavailable.";
+      status.textContent = "コレクションを読み込めません。";
       console.error("Snow Packs:", failure.message);
     } finally {
       document.querySelector("#retry-load").disabled = false;
@@ -750,11 +770,11 @@
 
   const copyView = document.querySelector("#copy-view");
   copyView.addEventListener("click", async () => {
-    const label = "Copy link to this view";
+    const text = "この表示のリンクをコピー";
     const ok = await copyText(shareUrl({ pack: "" }));
-    copyView.textContent = ok ? "Link copied" : "Copy failed";
-    copyStatus.textContent = ok ? "Link to this view copied to clipboard." : "Copy failed.";
-    setTimeout(() => { copyView.textContent = label; }, 1800);
+    copyView.textContent = ok ? "リンクをコピーしました" : "コピーに失敗しました";
+    copyStatus.textContent = ok ? "この表示のリンクをクリップボードにコピーしました。" : "コピーに失敗しました。";
+    setTimeout(() => { copyView.textContent = text; }, 1800);
   });
   search.addEventListener("input", render);
   document.querySelector("#reset-filters").addEventListener("click", reset);

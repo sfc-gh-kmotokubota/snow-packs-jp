@@ -1,51 +1,51 @@
 ---
-name: Propose a Snow Pack
-about: Suggest an industry showcase for the catalog
+name: Snow Pack を提案する
+about: カタログに掲載する業界ショーケースを提案します
 title: '[Pack proposal] '
 ---
 
-## Use case and business outcome
+## ユースケースとビジネス成果
 
-What decision or workflow does this improve? Describe the problem without customer names or identifying details.
+どの意思決定や業務フローを改善しますか？ 顧客名や特定につながる情報を含めずに課題を説明してください。
 
-## Industry
+## 業界（Industry）
 
-## Function
+## 業務機能（Function）
 
-## Snowflake features
+## Snowflake の機能
 
-List verified capabilities and distinguish proposed features from working ones.
+検証済みの機能を列挙し、提案段階の機能と動作確認済みの機能を区別してください。
 
-## Progress
+## 進捗
 
-Describe what exists today and what remains to be built or tested.
+現時点で存在するものと、これから構築・テストが必要なものを説明してください。
 
-## Owner
+## オーナー
 
-Name and GitHub handle:
+氏名と GitHub ハンドル：
 
-## Links
+## リンク
 
-Landing page:
-Example (hosted or local instructions):
-Repository:
+ランディングページ：
+サンプル（ホスト版、またはローカル実行手順）：
+リポジトリ：
 
-Use permanent URLs without tokens or authentication nonces. Clearly flag employee-only destinations.
+トークンや認証用ノンスを含まない恒久的な URL を使用してください。社員限定のリンク先は明確に示してください。
 
-## Contribution guide checklist
+## コントリビューションガイドのチェックリスト
 
-See [CONTRIBUTING.md](https://github.com/sfc-gh-ooral/snow-packs/blob/main/CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/sfc-gh-ooral/snow-packs/blob/main/CONTRIBUTING.md) を参照してください。
 
-- [ ] Business vision and screenshots of the running app
-- [ ] App with a no-account mode on synthetic data, plus a live Snowflake mode
-- [ ] In-app Snowflake capability callouts
-- [ ] Deploy README and Customize with Cortex Code prompts
-- [ ] Apache 2.0 license and least-privilege option
-- [ ] No customer identifiers, data, logic, logos, or secrets
-- [ ] Named owner and last-reviewed date
+- [ ] ビジネス上のビジョンと、動作中のアプリのスクリーンショット
+- [ ] 合成データで動くアカウント不要モードと、Snowflake に接続するライブモードを備えたアプリ
+- [ ] アプリ内での Snowflake 機能の明示
+- [ ] デプロイ手順の README と Customize with Cortex Code のプロンプト
+- [ ] Apache 2.0 ライセンスと最小権限のオプション
+- [ ] 顧客の識別子、データ、ロジック、ロゴ、秘密情報を含まない
+- [ ] オーナー名と最終レビュー日
 
-## Known gaps and next steps
+## 既知のギャップと次のステップ
 
-Last reviewed:
-Access restrictions:
-Validation evidence:
+最終レビュー日：
+アクセス制限：
+検証の根拠：
